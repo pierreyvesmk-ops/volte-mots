@@ -32,6 +32,10 @@ const carte=`<svg class="hero" viewBox="0 0 240 320" role="img" aria-label="Cart
 <g transform="translate(92 92)"><g fill="#ffd84a">${[0,30,60,90,120,150,180,210,240,270,300,330].map(a=>`<path d="M-11-50 0-76 11-50Z" transform="rotate(${a})"/>`).join('')}<circle r="50"/></g><path d="M-36 35A50 50 0 0 0 46-20 54 54 0 0 1-36 35Z" fill="#f5a623"/><g fill="#0d1466"><ellipse cx="-17" cy="-8" rx="6" ry="9"/><ellipse cx="17" cy="-8" rx="6" ry="9"/><path d="M-25 11H25A25 25 0 0 1-25 11Z"/></g><path d="M-12 29A14 9 0 0 1 12 29 25 25 0 0 1-12 29Z" fill="#ff5a36"/></g>
 <g transform="translate(148 220) rotate(180)"><circle r="52" fill="#fff"/><path d="M-38 35A52 52 0 0 0 47-22 60 60 0 0 1-38 35Z" fill="#c3cbf7"/><g fill="#d5dbfb"><circle cx="-29" cy="-25" r="8"/><circle cx="31" cy="14" r="6"/><circle cx="6" cy="-38" r="5"/></g><g fill="none" stroke="#0d1466" stroke-width="6" stroke-linecap="round"><path d="M-26-9H-10M10-9H26M-17 24Q0 6 17 24"/></g></g></g></svg>`;
 
+// --- Partage : le QR code est dessiné ici, il marche donc hors ligne ---
+const ADRESSE='https://pierreyvesmk-ops.github.io/volte-mots/';
+const qr=`<svg role="img" aria-label="QR code vers le jeu" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 410" class="segno"><path transform="scale(10)" class="qrline" stroke="#0d1466" d="M4 4.5h7m1 0h2m1 0h4m1 0h1m1 0h3m2 0h1m2 0h7m-33 1h1m5 0h1m5 0h1m2 0h4m1 0h1m1 0h1m1 0h1m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m2 0h2m1 0h1m4 0h5m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h1m1 0h5m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m4 0h1m3 0h5m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h2m1 0h1m5 0h1m3 0h2m1 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-23 1h1m1 0h2m1 0h2m3 0h4m-23 1h7m1 0h1m2 0h2m3 0h1m4 0h1m4 0h2m3 0h1m-32 1h1m1 0h2m2 0h4m1 0h3m1 0h2m1 0h1m2 0h2m2 0h2m1 0h2m1 0h1m-32 1h2m1 0h1m1 0h2m4 0h3m2 0h1m2 0h3m1 0h1m3 0h1m1 0h2m-32 1h1m2 0h2m2 0h1m3 0h1m1 0h1m1 0h2m2 0h1m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-31 1h2m2 0h2m3 0h2m5 0h3m1 0h1m4 0h3m1 0h2m-33 1h4m1 0h1m1 0h4m2 0h1m1 0h6m1 0h2m2 0h1m2 0h4m-31 1h2m1 0h3m2 0h2m2 0h1m5 0h2m3 0h2m2 0h1m1 0h1m-31 1h2m1 0h1m3 0h2m1 0h2m6 0h5m1 0h2m2 0h2m-31 1h7m2 0h1m1 0h1m2 0h1m4 0h1m2 0h2m1 0h1m1 0h2m3 0h1m-29 1h2m1 0h4m4 0h1m2 0h6m1 0h3m1 0h2m1 0h1m-32 1h3m1 0h2m2 0h1m3 0h2m5 0h3m2 0h4m1 0h1m-30 1h5m1 0h1m2 0h1m1 0h2m2 0h3m1 0h2m4 0h7m-31 1h2m2 0h1m1 0h1m1 0h7m2 0h1m2 0h1m1 0h2m2 0h2m-30 1h1m1 0h1m1 0h1m3 0h1m2 0h2m4 0h5m1 0h2m1 0h1m5 0h1m-33 1h1m1 0h1m2 0h2m3 0h4m1 0h2m3 0h1m1 0h1m4 0h1m1 0h3m-32 1h1m1 0h1m1 0h2m2 0h1m6 0h1m1 0h1m2 0h2m1 0h1m3 0h4m1 0h1m-33 1h1m1 0h1m1 0h1m1 0h1m3 0h2m2 0h2m2 0h2m2 0h8m1 0h2m-25 1h3m5 0h2m1 0h3m2 0h1m3 0h1m1 0h3m-33 1h7m1 0h1m4 0h1m1 0h1m1 0h2m1 0h5m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h3m1 0h1m6 0h1m1 0h4m3 0h3m-31 1h1m1 0h3m1 0h1m1 0h4m1 0h1m1 0h1m1 0h1m6 0h6m-30 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h1m2 0h1m1 0h3m1 0h3m2 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m4 0h3m3 0h2m2 0h1m-31 1h1m5 0h1m1 0h2m2 0h1m1 0h3m3 0h3m3 0h1m1 0h3m-31 1h7m2 0h1m3 0h3m1 0h4m1 0h4m1 0h1m3 0h1"/></svg>`;
+
 // --- Écrans ---
 const reste=()=>{const n=Math.ceil((S.fete.stop-Date.now())/1000);return n>0?n+' s':'Temps écoulé !'};
 const tete=(titre,retour='accueil')=>`<div class="top"><button data-a="va:${retour}">Retour</button><span class="t" style="font-size:22px">${titre}</span></div>`;
@@ -42,7 +46,9 @@ accueil(){const f=S.pts[jour().cle];return`<h1>Volte-Mots</h1>${carte}
 <div class="grow"></div>
 <button class="big hot" data-a="jour">Énigme du jour${f===undefined?'':' : '+pt(f)}</button>
 <button class="big" data-a="va:packs">Jouer en solo</button>
-<button class="big" data-a="va:${S.fete?'fete':'equipes'}">${S.fete?'Reprendre la partie entre amis':'Jouer entre amis'}</button>`},
+<button class="big" data-a="va:${S.fete?'fete':'equipes'}">${S.fete?'Reprendre la partie entre amis':'Jouer entre amis'}</button>
+<button data-a="va:partage">Partager le jeu</button>`},
+partage(){return tete('Partager')+`<h2 class="c">Faites scanner ce code</h2><div style="background:#fff;border-radius:26px;overflow:hidden;width:min(100%,46vh);margin:auto;line-height:0">${qr}</div><p class="c">Ouvrez l'appareil photo de l'autre téléphone et visez le code.</p><p class="rule sm" style="overflow-wrap:anywhere;user-select:all;-webkit-user-select:all">${ADRESSE}</p><p class="msg" role="status">${esc(S.msg)}</p><button class="big hot" data-a="envoyer">Envoyer le lien</button>`},
 packs(){return tete(pt(total()))+`<h2>Choisissez un thème</h2>`+PACKS.map(p=>{const n=p.e.filter((_,i)=>(p.id+'.'+i) in S.pts).length,fin=n===p.e.length;return`<button class="pack" style="--c:${p.c}" data-a="${fin?'refaire':'pack'}:${p.id}"><span class="t">${p.nom}</span><b>${fin?'Rejouer':n+' / '+p.e.length}</b></button>`}).join('')},
 solo(){const s=S.solo,{p,e}=enigme(s.ref),jr=s.cle.startsWith('jour'),m=coupe(e[1]),fini=s.fini!==null,lettres=s.aide>2;
 const mots=m.map((w,i)=>{const n=net(w);if(MINI.has(n))return`<span>${esc(w)}</span>`;if(fini||s.vus.includes(i))return`<span class="ok">${esc(w)}</span>`;
@@ -76,6 +82,9 @@ const partie=eq=>({eq:eq.map(n=>({n,s:0})),pile:melange(TOUTES),tour:0,lu:false,
 const arme=()=>{S.fete.stop=S.chr?Date.now()+S.chr*1000:0};
 const A={
 va(v){S.vue=v;S.msg=''},
+envoyer(){S.msg='';const dire=m=>{S.msg=m;if(S.vue==='partage')dessine()};
+const copie=()=>{try{navigator.clipboard.writeText(ADRESSE).then(()=>dire('Lien copié, collez-le dans un message.'),()=>dire('Copie impossible : appuyez longuement sur le lien.'))}catch{dire('Copie impossible : appuyez longuement sur le lien.')}};
+if(navigator.share)navigator.share({title:'Volte-Mots',text:'Remets les mots à l\'endroit !',url:ADRESSE}).catch(e=>{if(e.name!=='AbortError')copie()});else copie()},
 jour(){const j=jour();if(S.solo?.cle===j.cle)S.vue='solo';else{ouvre(j.ref,j.cle);if(j.cle in S.pts)S.solo.fini=S.pts[j.cle]}},
 pack(p){const s=S.solo;if(s&&s.fini===null&&s.cle.startsWith(p+'.'))S.vue='solo';else suivante(p)},
 refaire(p){pack(p).e.forEach((_,i)=>delete S.pts[p+'.'+i]);suivante(p)},
