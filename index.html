@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Volte-Mots</title>
+<meta name="description" content="Un jeu de contraires : remettez les mots à l'endroit pour retrouver l'expression, le film, la chanson ou le livre.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b2bd6">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Volte-Mots"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:title" content="Volte-Mots"><meta property="og:description" content="Remettez les mots à l'endroit pour retrouver l'expression.">
+<style>
+@font-face{font-family:"Lilita One";src:url(lilita.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Nunito;src:url(nunito.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+#inst{background:var(--n);border-radius:16px;padding:12px 16px;font-size:15px;text-align:center}
+:root{color-scheme:light;--b:#1b2bd6;--n:#0d1466;--r:#ff5a36;--j:#ffd84a;--w:#fff}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--b);color:var(--w);font:600 17px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip}
+main{max-width:460px;min-height:100%;margin:auto;display:flex;flex-direction:column;gap:14px;padding:calc(14px + env(safe-area-inset-top,0px)) 18px calc(18px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3,.t{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:50px;text-align:center}h2{font-size:32px}p{margin:0}
+.c{text-align:center}.grow{flex:1}
+button,input{font:inherit;color:inherit;border:0;border-radius:16px;min-height:50px}
+button{cursor:pointer;background:var(--n);padding:10px 16px;touch-action:manipulation}
+button:active{transform:translateY(2px)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--j);outline-offset:2px}
+.big{font:400 22px/1.1 "Lilita One",Impact,sans-serif;background:var(--w);color:var(--n);min-height:60px;width:100%;box-shadow:0 5px 0 #0d1466}
+.hot{background:var(--j)}
+.row{display:flex;gap:10px;align-items:center}.row>button{flex:1}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.top button{min-height:44px;padding:6px 14px}
+.hero{display:block;width:min(66%,27vh,250px);margin:0 auto;transform:rotate(-5deg)}
+.rule{background:var(--n);border-radius:18px;padding:14px 18px;text-align:center}
+.pack{display:flex;align-items:center;gap:14px;width:100%;color:var(--n);background:var(--c);text-align:left;min-height:68px}
+.pack .t{font-size:24px;flex:1}.pack b{font-weight:800}
+.card{border-radius:26px;overflow:hidden;box-shadow:0 7px 0 var(--n);flex:none}
+.card>*{padding:24px 20px;text-align:center}
+.up{background:var(--c,var(--r));color:var(--n);min-height:170px;display:grid;align-content:center;gap:8px}
+.up .t{font-size:33px;overflow-wrap:break-word}
+.dn{background:var(--w);color:var(--n);display:flex;flex-wrap:wrap;gap:10px 14px;justify-content:center;align-items:end;font:400 25px/1.15 "Lilita One",Impact,sans-serif}
+.w{display:inline-flex;gap:3px;white-space:nowrap}.w i{width:clamp(10px,3.5vw,16px);height:29px;border-bottom:4px solid #9aa0dc;font-style:normal;text-align:center}
+.ok{color:#d5310c}
+.hint{background:var(--n);border-radius:14px;padding:11px 16px}
+.hint b{color:var(--j)}
+form{display:flex;gap:8px}form input{flex:1}
+input{background:var(--w);color:var(--n);padding:10px 16px;width:100%;font-size:18px}
+input::placeholder{color:#5b62a8}
+form button{background:var(--j);color:var(--n);font-weight:800}
+.msg{min-height:25px;text-align:center;font-weight:800;color:var(--j)}
+.score{display:flex;gap:8px}.score div{flex:1;background:var(--n);border-radius:14px;padding:8px;text-align:center;overflow:hidden;text-overflow:ellipsis}
+.score .t{font-size:28px;display:block;color:var(--j)}
+.score span{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--j);color:var(--n);font-weight:800}
+.sm{font-size:15px}
+@keyframes hop{40%{transform:rotate(3deg) scale(1.04)}}
+@media(prefers-reduced-motion:no-preference){.win{animation:hop .45s}}
+</style></head><body><main id="app"></main>
+<script src="enigmes.js"></script><script src="jeu.js"></script><script src="installer.js"></script></body></html>
