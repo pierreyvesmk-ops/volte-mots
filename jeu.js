@@ -1,7 +1,7 @@
 {
 const app=document.getElementById('app'),KEY='volte-mots-1';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const vide=()=>({vue:'accueil',pts:{},solo:null,fete:null,noms:['Les Rouges','Les Bleus','Les Jaunes','Les Verts'],nb:2,but:10,chr:60,msg:'',txt:''});
+const vide=()=>({vue:'accueil',pts:{},solo:null,fete:null,noms:['Les Rouges','Les Bleus','Les Jaunes','Les Verts'],nb:2,but:10,chr:60,msg:'',txt:'',etat:''});
 let S=vide();
 
 // --- Mots : comparaison sans accents, avec une faute de frappe tolérée ---
@@ -19,7 +19,7 @@ const enigme=ref=>{const[p,n]=ref.split('.');return{p:pack(p),e:pack(p).e[+n]}};
 const TOUTES=PACKS.flatMap(p=>p.e.map((_,i)=>p.id+'.'+i));
 const jour=()=>{const d=new Date();return{cle:'jour-'+[d.getFullYear(),d.getMonth()+1,d.getDate()].join('-'),ref:TOUTES[Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)*37%TOUTES.length]}};
 const melange=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const ouvre=(ref,cle)=>{S.solo={ref,cle:cle||ref,aide:0,vus:[],fini:null};S.vue='solo';S.msg='';S.txt=''};
+const ouvre=(ref,cle)=>{S.solo={ref,cle:cle||ref,aide:0,vus:[],fini:null};S.vue='solo';S.msg='';S.txt='';S.etat=''};
 const suivante=p=>{const n=pack(p).e.findIndex((_,i)=>!((p+'.'+i) in S.pts));if(n<0){S.vue='packs';S.msg='';}else ouvre(p+'.'+n)};
 const gain=aide=>aide===0?3:aide===1?2:1;
 const pt=n=>n+(n>1?' points':' point');
@@ -53,10 +53,11 @@ packs(){return tete(pt(total()))+`<h2>Choisissez un thème</h2>`+PACKS.map(p=>{c
 solo(){const s=S.solo,{p,e}=enigme(s.ref),jr=s.cle.startsWith('jour'),m=coupe(e[1]),fini=s.fini!==null,lettres=s.aide>2;
 const mots=m.map((w,i)=>{const n=net(w);if(MINI.has(n))return`<span>${esc(w)}</span>`;if(fini||s.vus.includes(i))return`<span class="ok">${esc(w)}</span>`;
 const L=[...w].filter(c=>net(c));return`<span class="w" role="img" aria-label="mot de ${L.length} lettres${lettres?', commence par '+esc(L[0]):''}">${L.map((c,k)=>`<i>${lettres&&!k?esc(c):''}</i>`).join('')}</span>`}).join('');
-return tete(jr?'Énigme du jour':p.nom,jr?'accueil':'packs')+`<div class="card ${s.fini>0?'win':''}" style="--c:${p.c}"><div class="up">${jr?`<span>${p.nom}</span>`:''}<span class="t">${esc(e[0])}</span></div><div class="dn">${mots}</div></div>
+const etat=fini?(s.fini?'bon':'faux'):S.etat;
+return tete(jr?'Énigme du jour':p.nom,jr?'accueil':'packs')+`<div class="card ${s.fini>0?'win':''} ${fini||etat==='faux'?etat:''}" style="--c:${p.c}"><div class="up">${jr?`<span>${p.nom}</span>`:''}<span class="t">${esc(e[0])}</span></div><div class="dn">${mots}</div></div>
 ${[1,2].filter(k=>s.aide>=k&&!fini).map(k=>`<p class="hint"><b>Indice ${k}</b> ${esc(e[k+1])}</p>`).join('')}
-<p class="msg" role="status">${fini?(s.fini?'Bien retourné ! '+pt(s.fini):'Ce sera pour la prochaine fois.'):esc(S.msg)}</p>`+(fini?`<button class="big hot" data-a="${jr?'va:packs':'pack:'+p.id}">${jr?'Continuer en solo':'Suite'}</button>`:
-`<form id="f"><input id="rep" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="Votre réponse" placeholder="Votre réponse" value="${esc(S.txt)}"><button>Valider</button></form>
+<p class="msg ${etat}" role="status">${fini?(s.fini?'Bien retourné ! '+pt(s.fini):'Ce sera pour la prochaine fois.'):esc(S.msg)}</p>`+(fini?`<button class="big hot" data-a="${jr?'va:packs':'pack:'+p.id}">${jr?'Continuer en solo':'Suite'}</button>`:
+`<form id="f" class="${etat}"><input id="rep" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="Votre réponse" placeholder="Votre réponse" value="${esc(S.txt)}"><button>Valider</button></form>
 <div class="row"><button data-a="aide">${['Indice 1','Indice 2','Premières lettres','Voir la solution'][s.aide]}</button></div>
 <p class="c sm">${s.aide>2?'Encore 1 point à gagner':pt(gain(s.aide))+' à gagner'}</p>`)},
 equipes(){return tete('Entre amis')+`<h2>Un lecteur, des équipes, un seul téléphone</h2><p>Le lecteur lit la phrase détournée à voix haute. La première équipe qui retrouve l'original marque 3 points, puis 2 après un indice, puis 1.</p>
@@ -68,7 +69,7 @@ ${S.noms.slice(0,S.nb).map((n,i)=>`<input id="nom${i}" data-nom="${i}" maxlength
 fete(){const f=S.fete,sc=`<div class="score">${f.eq.map(q=>`<div><b class="t">${q.s}</b><span>${esc(q.n)}</span></div>`).join('')}</div>`;
 if(f.fin){const g=[...f.eq].sort((a,b)=>b.s-a.s)[0];return tete('Entre amis')+carte+`<h1>${esc(g.n)}</h1><p class="c">Victoire avec ${pt(g.s)} !</p>${sc}<div class="grow"></div><button class="big hot" data-a="revanche">Revanche</button><button class="big" data-a="stop">Changer les équipes</button>`}
 const lec=f.eq[f.tour%f.eq.length],{p,e}=enigme(f.pile[f.tour]);
-if(!f.lu)return tete('Entre amis')+sc+`<div class="grow"></div>${f.der?`<p class="c">${esc(f.der)}</p>`:''}<h2 class="c">Passez le téléphone à un lecteur de l'équipe ${esc(lec.n)}</h2><p class="c">La solution sera affichée : lui seul regarde l'écran.</p><div class="grow"></div><button class="big hot" data-a="lire">Je suis le lecteur</button>${f.avant?'<button data-a="annuler">Corriger le dernier score</button>':''}<button data-a="stop">Arrêter la partie</button>`;
+if(!f.lu)return tete('Entre amis')+sc+`<div class="grow"></div>${f.der?`<p class="msg ${f.der.startsWith('Personne. ')?'faux':'bon'}">${esc(f.der)}</p>`:''}<h2 class="c">Passez le téléphone à un lecteur de l'équipe ${esc(lec.n)}</h2><p class="c">La solution sera affichée : lui seul regarde l'écran.</p><div class="grow"></div><button class="big hot" data-a="lire">Je suis le lecteur</button>${f.avant?'<button data-a="annuler">Corriger le dernier score</button>':''}<button data-a="stop">Arrêter la partie</button>`;
 return tete(p.nom)+`${f.stop?`<p id="chr" class="t c" style="font-size:30px;color:var(--j)">${reste()}</p>`:''}<div class="card" style="--c:${p.c}"><div class="up"><span>À lire à voix haute</span><span class="t">${esc(e[0])}</span></div><div class="dn" style="display:block;font-size:21px"><span class="sm" style="font-family:Nunito,sans-serif;display:block">Solution, à garder pour vous</span>${esc(e[1])}</div></div>
 ${[1,2].filter(k=>f.aide>=k).map(k=>`<p class="hint"><b>Indice ${k}</b> ${esc(e[k+1])}</p>`).join('')}
 ${f.aide<2?`<button data-a="indice">Lire l'indice ${f.aide+1}</button>`:''}<div class="grow"></div>
@@ -81,14 +82,14 @@ const partie=eq=>({eq:eq.map(n=>({n,s:0})),pile:melange(TOUTES),tour:0,lu:false,
 // Chronomètre : on garde l'heure de fin, il reste juste si le téléphone se met en veille.
 const arme=()=>{S.fete.stop=S.chr?Date.now()+S.chr*1000:0};
 const A={
-va(v){S.vue=v;S.msg=''},
+va(v){S.vue=v;S.msg='';S.etat=''},
 envoyer(){S.msg='';const dire=m=>{S.msg=m;if(S.vue==='partage')dessine()};
 const copie=()=>{try{navigator.clipboard.writeText(ADRESSE).then(()=>dire('Lien copié, collez-le dans un message.'),()=>dire('Copie impossible : appuyez longuement sur le lien.'))}catch{dire('Copie impossible : appuyez longuement sur le lien.')}};
 if(navigator.share)navigator.share({title:'Volte-Mots',text:'Remets les mots à l\'endroit !',url:ADRESSE}).catch(e=>{if(e.name!=='AbortError')copie()});else copie()},
 jour(){const j=jour();if(S.solo?.cle===j.cle)S.vue='solo';else{ouvre(j.ref,j.cle);if(j.cle in S.pts)S.solo.fini=S.pts[j.cle]}},
 pack(p){const s=S.solo;if(s&&s.fini===null&&s.cle.startsWith(p+'.'))S.vue='solo';else suivante(p)},
 refaire(p){pack(p).e.forEach((_,i)=>delete S.pts[p+'.'+i]);suivante(p)},
-aide(){S.msg='';if(S.solo.aide>2)fin(0);else S.solo.aide++},
+aide(){S.msg='';S.etat='';if(S.solo.aide>2)fin(0);else S.solo.aide++},
 nb(n){S.nb=+n},but(n){S.but=+n},chr(n){S.chr=+n},
 lancer(){S.noms=S.noms.map((n,i)=>n.trim()||'Équipe '+(i+1));S.fete=partie(S.noms.slice(0,S.nb));S.vue='fete'},
 revanche(){S.fete=partie(S.fete.eq.map(q=>q.n))},
@@ -103,14 +104,14 @@ const valider=t=>{const s=S.solo,sol=coupe(enigme(s.ref).e[1]),but=aTrouver(enig
 const dits=coupe(t).flatMap(m=>(CHIFFRES[net(m)]||net(m)).split(' ')),avant=s.vus.length;if(!dits.length)return;
 for(const i of but)if(!s.vus.includes(i)&&dits.some(d=>pareil(d,net(sol[i]))))s.vus.push(i);
 S.txt='';if(s.vus.length===but.length)return fin(gain(s.aide));
-const n=s.vus.length-avant;S.msg=n?(n>1?n+' mots trouvés':'Un mot trouvé')+', continuez !':'Pas encore, essayez autre chose.'};
+const n=s.vus.length-avant;S.etat=n?'bon':'faux';S.msg=n?(n>1?n+' mots trouvés':'Un mot trouvé')+', continuez !':'Pas encore, essayez autre chose.'};
 
 // --- Affichage et sauvegarde ---
 const garde=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const dessine=(focus)=>{const y=S.vue;app.innerHTML=V[y]();if(dessine.y!==y)scrollTo(0,0);dessine.y=y;garde();if(focus)document.getElementById('rep')?.focus({preventScroll:true})};
 app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const[a,v]=b.dataset.a.split(':');A[a](v);dessine()});
 app.addEventListener('submit',e=>{e.preventDefault();valider(document.getElementById('rep').value);dessine(true)});
-app.addEventListener('input',e=>{if(e.target.id==='rep')S.txt=e.target.value;else if(e.target.dataset.nom)S.noms[e.target.dataset.nom]=e.target.value;garde()});
+app.addEventListener('input',e=>{if(e.target.id==='rep'){S.txt=e.target.value;if(S.etat){S.etat='';app.querySelectorAll('.faux,.bon').forEach(x=>x.classList.remove('faux','bon'))}}else if(e.target.dataset.nom)S.noms[e.target.dataset.nom]=e.target.value;garde()});
 const demarre=d=>{let o=d&&d.vue?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}
 if(o&&V[o.vue])S={...vide(),...o};dessine()};
 setInterval(()=>{const c=document.getElementById('chr');if(c&&S.fete?.stop)c.textContent=reste()},250);
