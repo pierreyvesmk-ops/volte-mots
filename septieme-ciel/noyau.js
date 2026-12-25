@@ -1,4 +1,4 @@
-// Outils communs aux cinq jeux. Chaque jeu s'inscrit dans JEUX avec la même forme :
+// Outils communs à tous les jeux. Chaque jeu s'inscrit dans JEUX avec la même forme :
 //   debut(G)            distribue une manche dans G.r
 //   attend(G)           sièges dont on attend un choix
 //   applique(G, j, a)   joue l'action a du siège j, renvoie false si elle est interdite

@@ -1,9 +1,9 @@
-// Accueil, déroulement des parties et compteur de points, communs aux cinq jeux.
+// Accueil, déroulement des parties et compteur de points, communs à tous les jeux.
 {
 const $ = i => document.getElementById(i);
-// APPLI vient de config.js : un seul jeu (solo) ou les cinq, avec son adresse et sa propre sauvegarde.
-const CLE = APPLI.cle, ORDRE = ['zou', 'ciel', 'rien', 'woo', 'goutte'];
-const NIVEAUX = ['Facile', 'Normal', 'Redoutable'], RYTHME = [1.7, 1, .5], TEINTE = { zou: '#f2492f', ciel: '#6cc5ff', rien: '#c3dc3f', woo: '#8f9dff', goutte: '#f7b733' };
+// APPLI vient de config.js : un seul jeu (solo) ou tous, avec son adresse et sa propre sauvegarde.
+const CLE = APPLI.cle, ORDRE = ['zou', 'marche', 'rien', 'woo', 'goutte'];
+const NIVEAUX = ['Facile', 'Normal', 'Redoutable'], RYTHME = [1.7, 1, .5], TEINTE = { zou: '#f2492f', ciel: '#6cc5ff', rien: '#c3dc3f', woo: '#8f9dff', goutte: '#f7b733', marche: '#ff9cc2' };
 const NOMS = ['Vous', 'Goupil', 'Bruno', 'Minerve', 'Jeannot', 'Blaise', 'Sylvain', 'Filou'];
 const reduit = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
@@ -15,7 +15,7 @@ const reg = (id = S.jeu) => ({ n: JEUX[id].n0, f: JEUX[id].f0, niveau: 1, ...S.r
 const garde = () => { try { localStorage.setItem(CLE, JSON.stringify(S)); } catch {} };
 const son = n => { if (S.son) Sons[n](); };
 const propre = t => String(t ?? '').replace(/[^\p{L}\p{N} '’.-]/gu, '').replace(/'/g, '’').trim().slice(0, 12);
-const libFin = (f, id) => f.t === 'm' ? `${f.n} manche${f.n > 1 ? 's' : ''}` : `${f.n} ${JEUX[id].unite ? JEUX[id].unite + 's' : 'points'}`;
+const libFin = (f, id) => f.lib || (f.t === 'm' ? `${f.n} manche${f.n > 1 ? 's' : ''}` : `${f.n} ${JEUX[id].unite ? JEUX[id].unite + 's' : 'points'}`);
 const unite = n => J().unite ? `${moins(n)} ${J().unite}${Math.abs(n) > 1 ? 's' : ''}` : pt(n);
 
 // ---------- Personnages ----------
@@ -31,15 +31,16 @@ const corps = [
 ];
 const tete = (j, p) => `<svg class="tete" viewBox="0 0 60 60" aria-hidden="true">${corps[j]}<g fill="#24102e"><ellipse cx="22" cy="33" rx="3" ry="4.3"/><ellipse cx="38" cy="33" rx="3" ry="4.3"/></g>${p >= 40 ? '<path d="M23 48Q30 40 37 48" stroke="#24102e" stroke-width="3" fill="none" stroke-linecap="round"/>' : p >= 12 ? '<path d="M24 45H36" stroke="#24102e" stroke-width="3" stroke-linecap="round"/>' : '<path d="M22 41H38Q36 50 30 50Q24 50 22 41Z" fill="#24102e"/>'}</svg>`;
 
-// ---------- Accueil : une main de cinq cartes, une par jeu ----------
+// ---------- Accueil : une main de cartes, une par jeu ----------
 const ART = {
   zou: '<rect width="100" height="150" fill="#fffaf0"/><path d="M0 0H100V40Z" fill="#ff7fb0"/><path d="M100 40V104L0 0Z" fill="#ffb02e"/><path d="M100 104V150H62L0 0Z" fill="#2fd0c0"/><path d="M62 150H0V0Z" fill="#a68bff"/><g transform="rotate(-14 58 80)"><path d="M30 62H86L52 104H88" fill="none" stroke="#24102e" stroke-width="21" stroke-linejoin="round" stroke-linecap="round"/><path d="M30 62H86L52 104H88" fill="none" stroke="#fffaf0" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/></g>',
   ciel: '<rect width="100" height="150" fill="#1f5fd0"/><circle cx="60" cy="62" r="60" fill="#3f86ea"/><circle cx="60" cy="62" r="42" fill="#ffe14d"/><text x="60" y="87" text-anchor="middle" font-family="Shrikhand" font-size="70" fill="#1b2f7a">7</text><path d="M0 150V118Q12 98 30 108Q42 88 62 102Q82 92 100 112V150Z" fill="#fff"/><path d="M0 150V134Q20 120 40 131Q64 118 100 134V150Z" fill="#cfe4ff"/>',
   rien: `<rect width="100" height="150" fill="#24543c"/>${[[28, 14, '#24543c'], [64, 14, '#ffb488'], [28, 60, '#b9a2ff'], [64, 60, '#fff'], [28, 106, '#8fe3b4'], [64, 106, '#24543c']].map(([x, y, f], i) => `<rect x="${x}" y="${y}" width="30" height="40" rx="5" fill="${f}" stroke="#fffaf0" stroke-width="2.5"/>${['', '7', '−2', '0', '3', ''][i] ? `<text x="${x + 15}" y="${y + 29}" text-anchor="middle" font-family="Figtree" font-weight="900" font-size="24" fill="#24102e">${['', '7', '−2', '0', '3', ''][i]}</text>` : `<path d="M${x + 8} ${y + 20}H${x + 22}" stroke="#c3dc3f" stroke-width="5" stroke-linecap="round"/>`}`).join('')}`,
   woo: '<rect width="100" height="150" fill="#4a2590"/><circle cx="60" cy="58" r="46" fill="#ffe9a8"/><circle cx="82" cy="40" r="7" fill="#f4d27c"/><path d="M0 150V120L14 96L28 122L46 100L60 122L78 94L92 118L100 104V150Z" fill="#17463c"/><use href="#f5" x="20" y="34" width="80" height="70"/>',
-  goutte: '<rect width="100" height="150" fill="#0e4f8f"/><g fill="#5fd0ff"><path d="M60 6Q76 28 76 40A16 16 0 0 1 44 40Q44 28 60 6Z"/><path d="M24 78Q30 70 38 70H84Q92 70 96 78L92 104H28Z"/></g><path d="M30 82H92L84 142H38Z" fill="#fff" opacity=".35"/><path d="M33 100H88L82 138H40Z" fill="#5fd0ff"/><path d="M30 82H92L84 142H38Z" fill="none" stroke="#fffaf0" stroke-width="4" stroke-linejoin="round"/><path d="M22 96Q28 104 28 109A6 6 0 0 1 16 109Q16 104 22 96Z" fill="#5fd0ff"/><path d="M54 32Q50 38 52 44" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>'
+  goutte: '<rect width="100" height="150" fill="#0e4f8f"/><g fill="#5fd0ff"><path d="M60 6Q76 28 76 40A16 16 0 0 1 44 40Q44 28 60 6Z"/><path d="M24 78Q30 70 38 70H84Q92 70 96 78L92 104H28Z"/></g><path d="M30 82H92L84 142H38Z" fill="#fff" opacity=".35"/><path d="M33 100H88L82 138H40Z" fill="#5fd0ff"/><path d="M30 82H92L84 142H38Z" fill="none" stroke="#fffaf0" stroke-width="4" stroke-linejoin="round"/><path d="M22 96Q28 104 28 109A6 6 0 0 1 16 109Q16 104 22 96Z" fill="#5fd0ff"/><path d="M54 32Q50 38 52 44" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>',
+  marche: `<rect width="100" height="150" fill="#b3245f"/><circle cx="72" cy="34" r="22" fill="#ffe14d"/>${[['#fff0a8', 118], ['#ffc46b', 96], ['#7fdccb', 74], ['#c4b2ff', 52]].map(([f, y], i) => `<path d="M${24 + i * 19} 150V${y}H100V150Z" fill="${f}" stroke="#24102e" stroke-width="3"/><text x="${34 + i * 19}" y="${y + 19}" text-anchor="middle" font-family="Figtree" font-weight="900" font-size="15" fill="#24102e">${i * 3 + 1}</text>`).join('')}`
 };
-const FONDC = { zou: '#a68bff', ciel: '#1f5fd0', rien: '#24543c', woo: '#4a2590', goutte: '#0e4f8f' };
+const FONDC = { zou: '#a68bff', ciel: '#1f5fd0', rien: '#24543c', woo: '#4a2590', goutte: '#0e4f8f', marche: '#b3245f' };
 const montre = e => { if (e !== ecran) scrollTo(0, 0); ecran = e; $('jeu').hidden = e !== 'jeu'; $('accueil').hidden = e === 'jeu'; };
 const theme = id => { document.body.className = 't-' + id; document.querySelector('meta[name=theme-color]').content = TEINTE[id]; };
 const seg = (cle, titre, vals, noms, v) => `<div class="seg" role="group" aria-label="${titre}"><span>${titre}</span><div>${vals.map((x, i) => `<button id="${cle}-${x}" data-r="${cle}" data-v="${x}" aria-pressed="${v === x}">${noms[i]}</button>`).join('')}</div></div>`;
@@ -48,8 +49,8 @@ let codeTape = '';
 const accueil = () => {
   clearTimeout(minuteur); G = null; voile = -1; montre('accueil'); theme(S.jeu);
   const solo = APPLI.solo, j = JEUX[S.jeu], R = reg(), sel = ORDRE.indexOf(S.jeu), b = S.bilan[S.jeu], enCours = S.G[S.jeu];
-  const pas = sel === 4 ? 16.5 : 11.5;
-  $('accueil').innerHTML = `<div class="haut in"><h1${solo ? ' class="long"' : ''}>${APPLI.nom}</h1>${solo ? `<div class="affiche"><svg viewBox="0 0 100 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ART[solo]}</svg></div></div>` : `<div class="eventail" role="group" aria-label="Choisir un jeu">${ORDRE.map((id, i) => `<button id="jeu-${id}" data-jeu="${id}" aria-pressed="${i === sel}" aria-label="${JEUX[id].nom}" style="left:${i * pas + (i > sel ? 20 : 0)}%;--r:${(i - 2) * 5}deg;--y:${(i - 2) ** 2 * 2.4}%;z-index:${i === sel ? 9 : i}"><svg viewBox="0 0 100 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ART[id]}</svg><span style="background:${FONDC[id]}">${JEUX[id].nom}</span></button>`).join('')}</div></div>`}
+  const der = ORDRE.length - 1, pas = (sel === der ? 66 : 46) / der;
+  $('accueil').innerHTML = `<div class="haut in"><h1${solo ? ' class="long"' : ''}>${APPLI.nom}</h1>${solo ? `<div class="affiche"><svg viewBox="0 0 100 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ART[solo]}</svg></div></div>` : `<div class="eventail" role="group" aria-label="Choisir un jeu">${ORDRE.map((id, i) => `<button id="jeu-${id}" data-jeu="${id}" aria-pressed="${i === sel}" aria-label="${JEUX[id].nom}" style="left:${i * pas + (i > sel ? 20 : 0)}%;--r:${(i - der / 2) * 20 / der}deg;--y:${((i - der / 2) * 4 / der) ** 2 * 2.4}%;z-index:${i === sel ? 9 : i}"><svg viewBox="0 0 100 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ART[id]}</svg><span style="background:${FONDC[id]}">${JEUX[id].nom}</span></button>`).join('')}</div></div>`}
 <div class="bas"><div class="in"><div>${solo ? '' : `<h2>${j.nom}</h2>`}<p class="sm">Avec les règles du ${j.esprit}</p></div><p class="acc">${j.accroche}</p>
 <button class="vert reglage" id="reglages"><span>${S.mode ? `${Math.min(S.nbh, R.n)} amis${R.n > S.nbh ? ` et ${R.n - S.nbh} robot${R.n - S.nbh > 1 ? 's' : ''}` : ''}, un seul téléphone` : `Seul contre ${R.n - 1} robot${R.n > 2 ? 's' : ''}`}, partie en ${libFin(j.fins[R.f], S.jeu)}</span><b>Changer</b></button>
 ${enCours ? `<button class="go" id="reprendre">Reprendre, manche ${enCours.manche}</button>` : ''}${S.ligne ? '<button class="go" id="retourLigne">Revenir à la partie en ligne</button>' : ''}<div class="duo egal"><button class="${enCours ? 'vert' : 'go'}" id="nouvelle">${enCours ? 'Nouvelle partie' : S.mode ? 'Jouer' : 'Jouer seul'}</button><button class="blanc" id="creer">Inviter des amis</button></div>
@@ -128,7 +129,7 @@ const pause = () => !Ligne.actif() && document.querySelector('dialog[open]');
 const apres = (ms, f) => { clearTimeout(minuteur); minuteur = setTimeout(f, ms); };
 // garde vrai : le coup vient d'un autre téléphone, la sélection en cours reste.
 const change = (f, garder) => { const n = nbCartes(), ph = G.r.phase + G.r.tour; f(); avis = null; if (!garder || ph !== G.r.phase + G.r.tour) U = {}; if (n !== nbCartes()) son('carte'); if (G.jeu === 'woo' && G.r.phase === 'finPli' && G.r.pli.some(x => x.c === G.r.maudit * 100 + 7)) son('hurle'); if (G.r.phase === 'fin') son('ramasse'); avance(); };
-const nbCartes = () => JSON.stringify([G.r.tas, G.r.pli, G.r.rangs, G.r.l]);
+const nbCartes = () => JSON.stringify([G.r.tas, G.r.pli, G.r.rangs, G.r.l, G.r.piles, G.r.res]);
 
 // Après chaque changement : qui tient le téléphone, puis coup suivant de l'ordinateur ou étape automatique.
 const avance = () => {
@@ -153,9 +154,9 @@ const lance = () => {
   moi = 0; U = {}; avis = null; ecran = ''; son('distribue'); avance();
 };
 const versAccueil = () => { Ligne.quitte(); for (const k in S.G) if (S.G[k].scores && partieFinie(S.G[k])) delete S.G[k]; garde(); accueil(); };
-const joue = (j, a) => { if (!G || G.scores) return; if (Ligne.invite()) return Ligne.demande({ t: 'act', a }); let ok; change(() => { ok = J().applique(G, j, a); }); return ok; };
+const joue = (j, a) => { if (!G || G.scores) return; if (Ligne.invite()) { if (G.jeu === 'marche') U = {}; return Ligne.demande({ t: 'act', a }); } let ok; change(() => { ok = J().applique(G, j, a); }); return ok; };
 
-const montreAvis = a => { if (a[0] === 'e' && G.jeu === 'woo') U.choix = a[1]; else avis = JSON.stringify(a[0] === 'j' && G.jeu === 'zou' ? (Zouc(a) ? a.slice(0, 2) : a) : a); dessine(); $('etat').textContent = a[0] === 'e' && G.jeu === 'woo' ? 'Voici les cartes que je donnerais' : 'Conseil : le choix entouré en vert'; };
+const montreAvis = a => { if (G.jeu === 'marche') U = a[0] === 'f' ? {} : { s: a[1] }; if (a[0] === 'e' && G.jeu === 'woo') U.choix = a[1]; else avis = JSON.stringify(a[0] === 'j' && G.jeu === 'zou' ? (Zouc(a) ? a.slice(0, 2) : a) : a); dessine(); $('etat').textContent = a[0] === 'e' && G.jeu === 'woo' ? 'Voici les cartes que je donnerais' : 'Conseil : le choix entouré en vert'; };
 const finale = () => { if (!partieFinie(G)) return; const P = premiers(G); if (!passe()) { const x = S.bilan[G.jeu] ||= [0, 0]; x[0]++; if (P.includes(moi)) x[1]++; garde(); } son('gagne'); };
 
 document.addEventListener('click', e => {
@@ -175,7 +176,7 @@ document.addEventListener('click', e => {
   }
   if (b.dataset.u) {
     const v = +b.dataset.v; avis = null;
-    if (b.dataset.u === 'choix') { const c = U.choix || []; U.choix = c.includes(v) ? c.filter(x => x !== v) : c.length < Moteur.ECART[G.n] ? [...c, v] : c; } else U.joker = v;
+    if (b.dataset.u === 'choix') { const c = U.choix || []; U.choix = c.includes(v) ? c.filter(x => x !== v) : c.length < Moteur.ECART[G.n] ? [...c, v] : c; } else U[b.dataset.u] = v;
     return dessine();
   }
   if (b.dataset.a) return joue(b.id === 'zou' ? +b.dataset.j : moi, JSON.parse(b.dataset.a));
@@ -329,6 +330,8 @@ const Ligne = (() => {
 const demarre = d => {
   try { S = { ...S, ...JSON.parse(localStorage.getItem(CLE) || '{}') }; } catch {}
   if (d?.S) S = { ...S, ...d.S };
+  for (const k in S.G) if (!JEUX[k]) delete S.G[k]; // Un jeu retiré de l'application ne laisse pas de partie derrière lui.
+  if (S.ligne && !JEUX[S.ligne.jeu || S.ligne.G?.jeu] && (S.ligne.jeu || S.ligne.G)) S.ligne = null;
   if (APPLI.solo) S.jeu = APPLI.solo; else if (!JEUX[S.jeu]) S.jeu = 'zou';
   if (S.mode > 1) S.mode = 0;
   accueil();

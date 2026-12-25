@@ -8,4 +8,4 @@ Un jeu de contraires : on lit une phrase détournée et on retrouve l'expression
 
 Polices : Lilita One et Nunito, sous licence SIL Open Font License 1.1.
 
-Autres jeux du même dépôt : `papawoo/`, `ardoise/`, `main-pleine/` (cinq jeux de cartes réunis) et ses jeux à part `zou/`, `septieme-ciel/`, `moins-que-rien/`, `goutte-d-eau/`.
+Autres jeux du même dépôt : `papawoo/`, `ardoise/`, `main-pleine/` (cinq jeux de cartes réunis) et ses jeux à part `zou/`, `septieme-ciel/`, `moins-que-rien/`, `goutte-d-eau/`, `quatre-a-quatre/`.
