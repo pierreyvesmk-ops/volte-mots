@@ -14,7 +14,7 @@
 :root{color-scheme:light;--noir:#24102e;--blanc:#fffaf0;--jaune:#ffe14d;--s0:#26233f;--s1:#d3172f;--s2:#0f7a48;--s3:#1565c4;--s4:#6a2aa3;--cw:58px;--ch:86px}
 body{--n:#f2492f;--n2:rgba(255,255,255,.2);--bas:#4a1130;--fonce:#2f0820}
 .t-ciel{--n:#6cc5ff;--n2:rgba(255,255,255,.3);--bas:#142c6b;--fonce:#0b1a45}.t-rien{--n:#c3dc3f;--n2:rgba(255,255,255,.34);--bas:#1d4531;--fonce:#0f2a1d}
-.t-woo{--n:#8f9dff;--n2:rgba(255,255,255,.22);--bas:#17463c;--fonce:#0c2f27}.t-goutte{--n:#f7b733;--n2:rgba(255,255,255,.3);--bas:#0a3a6b;--fonce:#062445}.t-marche{--n:#ff9cc2;--n2:rgba(255,255,255,.28);--bas:#5b2a1c;--fonce:#38150c}
+.t-woo{--n:#8f9dff;--n2:rgba(255,255,255,.22);--bas:#1d1450;--fonce:#100a33}.t-goutte{--n:#f7b733;--n2:rgba(255,255,255,.3);--bas:#0a3a6b;--fonce:#062445}.t-marche{--n:#ff9cc2;--n2:rgba(255,255,255,.28);--bas:#3d102b;--fonce:#250719}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* La nappe à carreaux, d'une couleur par jeu. */
@@ -128,7 +128,7 @@ header span{flex:1;font-size:14px;white-space:nowrap}header b{font:400 21px/1 Sh
 .depot .carte:not(.dessous){box-shadow:0 0 0 3px var(--jaune),0 0 0 5px var(--noir)}
 .g5{display:grid;grid-template-columns:1.35fr repeat(4,minmax(0,1fr));gap:3px;align-items:end}.g5 .paquet{position:relative;margin-right:4px}.g5 .carte{width:100%;height:31px;border:0;border-radius:5px}.g5 .paquet .carte{height:38px;border:2px solid var(--blanc);box-shadow:0 0 0 1.5px var(--noir)}.g5 b{font:900 15px/1 Figtree,sans-serif;text-shadow:none}.g5 .paquet b{font-size:19px}.g5 i,.g5 em,.g5 .deg{display:none}.g5 .der{outline-width:2px;outline-offset:0}
 @media(min-width:760px) and (min-height:700px){.t-marche #jeu{--cw:78px}}
-@media(max-height:640px){.t-marche #jeu{--cw:min(48px,calc((100vw - 64px)/5));--ch:66px;--dec:14px}.g5 .carte{height:25px}.g5 .paquet .carte{height:27px}.t-marche .petite{padding:3px 5px}.t-marche .tt{margin-bottom:1px}.t-marche .tt .tete{width:21px;height:21px}.etages{padding:4px 7px 6px}.miens{padding:1px 8px 4px}.etages p{line-height:14px}.dosm em{font-size:11px}.poignee{padding:0 0 7px}.mx em{font-size:11px;bottom:3px}}
+@media(max-height:640px){.m3{--cw:44px;--ch:58px}.adv .tete{width:38px;height:38px;padding:3px}.gout .tete{width:32px;height:32px}.ri b{font-size:24px}.ri i{display:none}.gc b{top:5px;font-size:21px}.rangee .gc b{top:2px;font-size:19px}.centre p{font-size:12px;line-height:13px;margin-bottom:-4px}.t-marche #jeu{--cw:min(48px,calc((100vw - 64px)/5));--ch:66px;--dec:14px}.g5 .carte{height:25px}.g5 .paquet .carte{height:27px}.t-marche .petite{padding:3px 5px}.t-marche .tt{margin-bottom:1px}.t-marche .tt .tete{width:21px;height:21px}.etages{padding:4px 7px 6px}.miens{padding:1px 8px 4px}.etages p{line-height:14px}.dosm em{font-size:11px}.poignee{padding:0 0 7px}.mx em{font-size:11px;bottom:3px}}
 /* Papawoo */
 .wo{color:#fff;background:repeating-conic-gradient(from 8deg at 68% 66%,rgba(255,255,255,.13) 0 10deg,transparent 10deg 20deg) var(--k)}.wo .p{position:absolute;left:4px;top:29px;width:17px;height:17px}.wo .g{position:absolute;right:1px;bottom:1px;width:38px;height:38px}
 .k0{--k:var(--s0)}.k1{--k:var(--s1)}.k2{--k:var(--s2)}.k3{--k:var(--s3)}.k4{--k:var(--s4)}.k4 b{color:#ffe9a8}.k4 .g{width:46px;height:46px;right:-2px;bottom:-2px}.verso{display:grid;place-items:center}.verso svg{width:80%}
@@ -136,12 +136,37 @@ header span{flex:1;font-size:14px;white-space:nowrap}header b{font:400 21px/1 Sh
 .f0{color:var(--s0)}.f1{color:var(--s1)}.f2{color:var(--s2)}.f3{color:var(--s3)}.carte svg{color:inherit}.tetepli{outline:4px solid var(--jaune)}.recue{border-color:#ffa22e;box-shadow:inset 0 0 0 3px #ffa22e}
 .trou{width:var(--cw);height:var(--ch);border-radius:9px;background:rgba(36,16,46,.18);margin-top:3px;flex:none}.moi{display:flex;gap:12px;align-items:center;position:relative}.moi .bulle{width:min(220px,56vw);padding:9px 12px;gap:4px;font-size:15px;line-height:1.3}.cible{display:inline-flex;align-items:center;gap:5px;font-weight:850}.cible svg{width:22px;height:22px}
 .de{width:100px;height:100px;background:#fff;border:3px solid var(--noir);border-radius:24px;padding:15px}.de svg{width:100%;height:100%}button.de{animation:saut .6s infinite alternate}.roule1{animation:roule .7s cubic-bezier(.2,.7,.3,1)}@keyframes roule{from{transform:rotate(-540deg) scale(.5)}}
+/* Tables : un tapis sombre et uni par jeu, pour que les cartes ressortent. */
+#jeu{color:var(--noir);background:var(--motif,none),radial-gradient(ellipse 95% 62% at 50% 42%,var(--t1),var(--t2))}
+.t-zou{--t1:#c8382c;--t2:#6f1024}.t-ciel{--t1:#4c9cf0;--t2:#1a3c93;--motif:radial-gradient(ellipse 120px 34px at 12% 16%,rgba(255,255,255,.16) 98%,transparent),radial-gradient(ellipse 150px 40px at 92% 47%,rgba(255,255,255,.13) 98%,transparent),radial-gradient(ellipse 90px 26px at 22% 60%,rgba(255,255,255,.1) 98%,transparent)}
+.t-rien{--t1:#4d9a5b;--t2:#1c4a34}.t-woo{--t1:#5546a8;--t2:#1e1650;--motif:radial-gradient(circle 92px at 88% 15%,rgba(255,233,168,.17) 98%,transparent)}.t-goutte{--t1:#2f9ad0;--t2:#0b4377;--motif:repeating-radial-gradient(ellipse 130% 46% at 50% 118%,rgba(255,255,255,.06) 0 14px,transparent 14px 34px)}.t-marche{--t1:#a23a68;--t2:#4a1433}
+#table .adv .pt{color:#fff}.gout .pt .gt{fill:#9be0ff}.adv .tete{background:var(--blanc);border-radius:50%;padding:5px;width:54px;height:54px;box-shadow:0 0 0 2px var(--noir),0 4px 9px rgba(0,0,0,.35);margin-bottom:-5px}.adv .nom{position:relative;box-shadow:0 0 0 1.5px var(--noir)}.actif .nom{background:var(--jaune)!important;color:var(--noir)}.adv .actif .tete{box-shadow:0 0 0 3px var(--jaune),0 0 0 5px var(--noir),0 4px 9px rgba(0,0,0,.35)}
+.petite,.ligne,.tapis .bulle,.demande,.vase{box-shadow:0 3px 9px rgba(0,0,0,.28)}.petite.actif,.ligne.actif{box-shadow:0 0 0 3px var(--jaune),0 3px 9px rgba(0,0,0,.28)}.petite.actif .nom,.ligne.actif .nom{padding:0 5px}
+#table>.tapis .vide,.trou,.rangee .vide,.centre .vide,.pt2.vide{background:rgba(255,255,255,.13);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28)}.rangee,.etages{background:rgba(0,0,0,.2)}.miens{background:var(--blanc)}
+#table .der{outline-color:#fff}#table .petite .der{outline-color:var(--noir)}#etat{box-shadow:0 -4px 14px rgba(0,0,0,.22);position:relative;z-index:1}
+#table .carte:not(.jeton,.mini,.pt2),.poignee .carte{box-shadow:0 0 0 1px rgba(36,16,46,.55),0 4px 9px rgba(0,0,0,.3)}.g5 .carte,.g12 .carte{box-shadow:0 0 0 1px rgba(36,16,46,.35)!important}
+.centre{flex-wrap:wrap;max-width:calc(var(--cw)*5 + 42px);box-sizing:content-box}.centre p{flex:0 0 100%;color:#fff;margin-bottom:-2px}.etages .centre .vide,.centre .vide b{color:#fff}.centre .vide b{inset:0 0 22%!important;font-size:30px!important}.centre .vide em{font-size:12px;bottom:12%}
+.centre .oui{border-color:var(--jaune);box-shadow:0 0 0 3px var(--jaune),0 0 0 5px var(--noir)!important}.miens .cascade .oui{border-color:#fff;box-shadow:0 0 0 2px #8d7b88!important}.centre .depot .carte:not(.dessous){box-shadow:0 0 0 3px var(--jaune),0 0 0 5px var(--noir)!important}.miens .depot .carte:not(.dessous){box-shadow:0 0 0 3px #8d7b88!important}
+/* Cartes de Zou : le signe de la couleur au centre, la valeur dedans. */
+.zo{background:linear-gradient(160deg,rgba(255,255,255,.28),transparent 55%) var(--k)}.zo.z4{background:#24102e}.coeur{position:absolute;inset:16% 5% 8%;display:grid;place-items:center;color:var(--blanc)}.coeur>svg{width:100%;height:100%;grid-area:1/1;filter:drop-shadow(0 2px 0 rgba(36,16,46,.35))}.zo .coeur u{position:static;grid-area:1/1;font-size:calc(var(--cw)*.46);line-height:1;color:var(--noir);z-index:1}.z1 .coeur u{margin-top:22%}.zo .coeur u .z{width:calc(var(--cw)*.42);margin:0}.zo .f{display:none}
+.b2{position:absolute;right:4px;bottom:1px;font:900 14px/1.1 Figtree,sans-serif;transform:rotate(180deg)}.zo b{font-size:19px}.zo b.s{width:16px;height:16px}.mini .coeur,.mini .b2{display:none}.quatre.grand{inset:auto 6px 10px}
+/* Cartes de Moins Que Rien */
+.r0{background:linear-gradient(160deg,#d5c7ff,#a187ff)}.r1{background:linear-gradient(160deg,#dff5ff,#8fd6fb)}.r2{background:linear-gradient(160deg,#c9f7d5,#63d391)}.r3{background:linear-gradient(160deg,#fff0b0,#ffc34a)}.r4{background:linear-gradient(160deg,#ffc2a8,#ff7a5c)}
+.ri b{font-family:Shrikhand,serif;font-weight:400;font-size:30px}.ri i{position:absolute;left:5px;top:2px;font:800 12px/1.1 Figtree,sans-serif}.ri .b2{left:auto;top:auto}.g12 i,.g12 .b2{display:none}.g12 b{font:900 15px/1 Figtree,sans-serif}
+.dosr{background:repeating-linear-gradient(45deg,rgba(195,220,63,.2) 0 5px,transparent 5px 10px) #24543c}.dosr::after{height:0;width:22px;left:calc(50% - 11px);right:auto;top:calc(50% - 11px);height:22px;border-radius:50%;background:linear-gradient(#24543c,#24543c) 50%/12px 4px no-repeat #c3dc3f}.g12 .dosr{background:#24543c}.g12 .dosr::after{width:auto;left:30%;right:30%;top:calc(50% - 1.5px);height:3px;border-radius:2px;background:#c3dc3f}#table .dosr em{bottom:4px}
+/* Cartes de La Goutte d'Eau : plus il y a de gouttes, plus l'eau monte. */
+.gc{--e:#8ed8fb;--l:24%;background:linear-gradient(to top,var(--e) var(--l),rgba(255,255,255,.75) var(--l),rgba(255,255,255,.75) calc(var(--l) + 2px),#f6fcff calc(var(--l) + 2px))}.go2{--l:36%}.go3{--l:48%;--e:#5fc3f5}.go5{--l:64%;--e:#ffb09d}.go7{--l:86%;--e:#ff7f6a}.gc b{font:400 25px/1 Shrikhand,serif;left:0;right:0;top:9px;text-align:center;letter-spacing:-.03em}.gc span{justify-content:center;left:2px;right:2px}.rangee .gc b{top:5px;font-size:22px}#main .gc b{font:900 21px/1.1 Figtree,sans-serif;letter-spacing:-.06em;text-align:left;left:4px;top:3px}#main .gc span{justify-content:flex-start;left:4px}.pt2.gc b{font:900 18px/1 Figtree,sans-serif;top:5px}.go5 .gt,.go7 .gt{fill:#a3142a}.dosg{background:radial-gradient(circle at 50% 50%,#5fd0ff 0 5px,transparent 6px) 0 0/14px 14px #0a3a6b}
+/* Papawoo et Septième Ciel */
+.wo{background:linear-gradient(160deg,rgba(255,255,255,.22),transparent 50%),repeating-conic-gradient(from 8deg at 68% 66%,rgba(255,255,255,.13) 0 10deg,transparent 10deg 20deg) var(--k)}.ci:not(.jeton){background-image:linear-gradient(160deg,rgba(255,255,255,.7),transparent 60%)}
+.fete{position:absolute;inset:0;overflow:hidden;pointer-events:none}.fete i{position:absolute;top:-20px;width:11px;height:17px;border-radius:3px;background:var(--c);animation:tombe var(--v) var(--d) linear infinite}@keyframes tombe{to{transform:translateY(110vh) rotate(760deg)}}.fete+.bulle{position:relative}
 /* Scores */
 .large{max-width:520px}.scores{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px;width:100%}.scores li{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:2px 10px;align-items:center;text-align:left}.scores .tete{width:38px;height:38px}.scores strong{font:400 25px/1 Shrikhand,serif}.barre{display:block;height:9px;border-radius:5px;background:var(--noir);min-width:3px;margin-top:3px}.scores .vous .barre{background:var(--n)}
 dialog{border:0;border-radius:22px;background:var(--blanc);color:var(--noir);width:min(94vw,480px);max-height:88vh;max-height:88dvh;overflow:auto;padding:20px;font-weight:500}dialog::backdrop{background:rgba(36,16,46,.7)}dialog p,dialog li{margin-bottom:9px}dialog ul{padding-left:20px;margin:8px 0}dialog h2{margin-bottom:8px}dialog .go{width:100%;margin-top:8px}dialog .vert{width:100%;margin-top:12px;background:var(--noir)}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums;margin-bottom:10px}th,td{padding:5px 5px;text-align:right}thead th{font-size:13px}th:first-child{text-align:left;white-space:nowrap}tbody tr{border-top:1px solid #ddd3e4}td strong{font-weight:900}table .tete{width:26px;height:26px;display:inline-block;vertical-align:middle;margin-right:5px}
 .serre .gout{gap:2px}.serre .gout .nom{padding:0 1px;letter-spacing:-.05em;text-overflow:clip;border-radius:5px}
 @media(max-width:389px){.t-marche header b{font-size:18px;margin-right:3px}.t-marche #manche{padding-inline:10px}}
+@media(max-height:760px){.m3{--cw:min(50px,calc((100vw - 64px)/5));--ch:62px;--dec:13px}.gout .tete{width:42px;height:42px;padding:4px}}
+@media(min-height:700px) and (min-width:360px){.t-zou .tapis,.t-rien .tapis{--cw:80px;--ch:118px;gap:18px}.t-zou .tas .zo b{font-size:23px}.t-rien #table .tapis b{font-size:42px}.gr .trou,.gr+.moi .trou{--cw:68px;--ch:100px}.magrille .carte{height:72px}.rangee{--ch:64px}.adv .tete{width:62px;height:62px}.gout .tete{width:52px;height:52px}}
 @media(max-width:350px){header b{font-size:17px}#manche{padding-inline:10px;font-size:13px}.seg,.saisies label{grid-template-columns:66px minmax(0,1fr)}.magrille{grid-template-columns:repeat(4,58px)}}
 @media(min-width:600px){.haut{overflow:visible}}
 @media(min-width:760px) and (min-height:700px){:root{--cw:72px;--ch:106px}.wo .g{width:56px;height:56px}.zo u{font-size:52px}.magrille{grid-template-columns:repeat(4,84px)}.magrille .carte{height:72px}.rangee{--ch:74px}#etat{font-size:19px}.mescartes{--cw:60px;--ch:88px}}
@@ -172,16 +197,16 @@ dialog{border:0;border-radius:22px;background:var(--blanc);color:var(--noir);wid
 <dialog id="dreg" aria-label="Réglages"><div></div><button class="go" id="okreg">C’est bon</button></dialog>
 <dialog id="points" aria-labelledby="tg"><h2 id="tg" tabindex="-1" autofocus>Scores</h2><div id="grille"></div><button class="go" id="fermer4">Continuer</button></dialog>
 <dialog id="partager" aria-labelledby="tq"><h2 id="tq" tabindex="-1" autofocus>Partager Main Pleine</h2><p>Vos amis scannent ce code avec leur appareil photo.</p><img id="qr" src="qr.svg" alt="QR code vers le jeu"><p class="lien sm">https://pierreyvesmk-ops.github.io/volte-mots/main-pleine/</p><p class="sm">Pour garder l’icône sur iPhone : ouvrir ce lien dans Safari, toucher Partager, puis « Sur l’écran d’accueil ».</p><button class="go" id="envoyer">Envoyer le lien</button><button class="vert" id="fermer3">Fermer</button></dialog>
-<script src="config.js?v=0fc18913"></script>
-<script src="noyau.js?v=0fc18913"></script>
-<script src="moteur.js?v=0fc18913"></script>
-<script src="qrcode.js?v=0fc18913"></script>
-<script src="reseau.js?v=0fc18913"></script>
-<script src="sons.js?v=0fc18913"></script>
-<script src="zou.js?v=0fc18913"></script>
-<script src="marche.js?v=0fc18913"></script>
-<script src="rien.js?v=0fc18913"></script>
-<script src="woo.js?v=0fc18913"></script>
-<script src="goutte.js?v=0fc18913"></script>
-<script src="app.js?v=0fc18913"></script>
+<script src="config.js?v=5d7e7fed"></script>
+<script src="noyau.js?v=5d7e7fed"></script>
+<script src="moteur.js?v=5d7e7fed"></script>
+<script src="qrcode.js?v=5d7e7fed"></script>
+<script src="reseau.js?v=5d7e7fed"></script>
+<script src="sons.js?v=5d7e7fed"></script>
+<script src="zou.js?v=5d7e7fed"></script>
+<script src="marche.js?v=5d7e7fed"></script>
+<script src="rien.js?v=5d7e7fed"></script>
+<script src="woo.js?v=5d7e7fed"></script>
+<script src="goutte.js?v=5d7e7fed"></script>
+<script src="app.js?v=5d7e7fed"></script>
 </body></html>

@@ -46,7 +46,7 @@ const vue = X => {
   else {
     const t = r.pli.length ? M.enTete(r.pli).j : -1, prix = M.pointsPli(r);
     const place = j => { const x = r.pli.find(x => x.j === j); return `<div class="trou">${x ? carte(r, x.c, j === t ? 'tetepli' : '', `role="img" ${j === moi ? '' : `data-de="j${j}"`}`).replace(/^<button/, '<div').replace(/button>$/, 'div>') : ''}</div>${r.phase === 'finPli' && j === t && prix ? `<span class="gain ${prix >= 40 ? 'gros' : ''}">+${prix}</span>` : ''}`; };
-    table = `<div class="adv ${G.n === 4 || G.n === 7 ? 'p3' : ''}">${X.autres.map(j => `<div class="${r.phase === 'jeu' && r.tour === j ? 'actif' : ''}" data-anc="j${j}">${X.tete(j, r.pts[j])}<span class="nom">${X.nom(j)}</span><span class="pt">${pt(r.pts[j])}</span>${place(j)}</div>`).join('')}</div>
+    table = `<div class="adv ${G.n < 5 ? 'gr' : ''} ${G.n === 4 || G.n === 7 ? 'p3' : ''}">${X.autres.map(j => `<div class="${r.phase === 'jeu' && r.tour === j ? 'actif' : ''}" data-anc="j${j}">${X.tete(j, r.pts[j])}<span class="nom">${X.nom(j)}</span><span class="pt">${pt(r.pts[j])}</span>${place(j)}</div>`).join('')}</div>
 <div class="moi">${place(moi)}<p class="bulle"><span class="cible">${signe(r.maudit)} 7 = 40 points</span>${r.pli.length ? `Famille demandée : ${FAM[M.coul(r.pli[0].c)]}. Dans le pli : ${pt(prix)}.` : fin ? '' : 'Votre carte ira ici.'}</p></div>`;
   }
   const joue = monTour && r.phase === 'jeu', ok = joue ? M.legales(r) : [], recues = r.donnees.length && (r.phase === 'de' || X.passe && joue && !r.dernier) ? r.donnees[droite] : [];

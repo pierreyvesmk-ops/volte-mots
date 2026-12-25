@@ -93,7 +93,7 @@ const robot = (G, j, niv) => {
 const ton = v => v < 0 ? 'r0' : v === 0 ? 'r1' : v < 5 ? 'r2' : v < 9 ? 'r3' : 'r4';
 const carte = (x, k = '', attr = '') => {
   const t = attr.includes('data-a') ? 'button' : 'div';
-  return !x ? '<div class="carte vide"></div>' : `<${t} class="carte ri ${x.o ? ton(V(x.i)) : 'dosr'} ${k}" data-k="r${x.i}" ${t === 'div' ? 'role="img"' : ''} ${attr} aria-label="${x.o ? moins(V(x.i)) : 'Carte cachée'}">${x.o ? `<b>${moins(V(x.i))}</b>` : ''}</${t}>`;
+  return !x ? '<div class="carte vide"></div>' : `<${t} class="carte ri ${x.o ? ton(V(x.i)) : 'dosr'} ${k}" data-k="r${x.i}" ${t === 'div' ? 'role="img"' : ''} ${attr} aria-label="${x.o ? moins(V(x.i)) : 'Carte cachée'}">${x.o ? `<i>${moins(V(x.i))}</i><b>${moins(V(x.i))}</b><i class="b2">${moins(V(x.i))}</i>` : ''}</${t}>`;
 };
 const vue = X => {
   const { G, r, moi, monTour } = X, fin = r.phase === 'fin';

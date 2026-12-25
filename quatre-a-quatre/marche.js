@@ -23,6 +23,11 @@ const suivant = G => {
   if (++r.passes <= G.n) return suivant(G);
   r.passes = 0; r.pioche = melange(r.res.flat(2)); r.res = r.res.map(() => [[], [], [], []]); r.talons.forEach(t => t.unshift(t.pop())); r.bloque = true; complete(r, r.tour); // Plus personne ne peut jouer : les défausses refont une pioche et chaque talon montre une autre carte.
 };
+const refus = (r, j, s, p) => { // Dit pourquoi une carte ne va pas à cet endroit.
+  const c = source(r, j, s); if (c === undefined) return '';
+  if (p[0] === 'd') return 'Seule une carte de votre main peut aller à la défausse';
+  const n = r.piles[+p[1]].length; return n ? `Cette pile est à ${n} : il faut un ${n + 1} ou un joker` : 'Une pile vide commence par un 1 ou un joker';
+};
 const peut = (r, j, [t, s, k]) => t === 'p' ? va(r, source(r, j, s), k) : s > 0 && r.mains[j].includes(s);
 const cartesJouables = (r, j) => [TALON, ...QUATRE.map(res), ...r.mains[j]].filter(s => cibles(r, source(r, j, s)).length);
 
@@ -117,19 +122,19 @@ const vue = X => {
   const adv = j => { const t = r.talons[j]; return `<div class="petite ${!fin && r.tour === j ? 'actif' : ''}" data-anc="j${j}"><span class="tt">${X.tete(j, 0)}<span class="nom">${X.nom(j)}</span><span class="nb" aria-label="${t.length} cartes au talon">${t.length}</span></span><div class="g5"><div class="paquet">${t.length ? carte(t.at(-1)) : '<div class="carte vide"></div>'}</div>${r.res[j].map(d => d.length ? carte(d.at(-1), d.at(-1) === r.der ? 'der' : '', de(d.at(-1))) : '<div class="carte vide"></div>').join('')}</div></div>`; };
   const unique = K => new Set(K.map(k => r.piles[k].length)).size === 1;
   const pile = (p, k) => { const a = ou.includes(k) ? act(['p', sel, k]) : '', c = p.at(-1), n = p.length;
-    return `<div class="col ${n > 1 ? 'epais' : ''}" data-p="p${k}">${n > 1 ? fond(p[n - 2], n - 1) : ''}${n ? carte(c, `${a ? 'oui' : ''} ${c === r.der ? 'der' : ''}`, a + de(c), n) : vide(a ? 'oui' : '', a, 'Pile vide, attend un 1', '<b>1</b>')}${r.fait?.k === k ? carte(r.fait.c, 'fait', de(r.fait.c), 12) : ''}</div>`; };
+    return `<div class="col ${n > 1 ? 'epais' : ''}" data-p="p${k}">${n > 1 ? fond(p[n - 2], n - 1) : ''}${n ? carte(c, `${a ? 'oui' : ''} ${c === r.der ? 'der' : ''}`, a + de(c), n) : vide(a ? 'oui' : '', a, 'Pile vide, attend un 1', '<b>1</b><em>ou ★</em>')}${r.fait?.k === k ? carte(r.fait.c, 'fait', de(r.fait.c), 12) : ''}</div>`; };
   // Toucher le talon ou une défausse joue la carte quand il n'y a qu'un endroit possible ; toucher deux fois une carte de la main aussi.
   const prise = (s, c) => { if (!bouge) return ''; const K = cibles(r, c), g = `data-s="${s}" `; return !K.length ? '' : g + (unique(K) && (s < 0 || sel === s) ? act(['p', s, K[0]]) : `data-u="s" data-v="${sel === s ? -9 : s}"`); };
   const T = r.talons[moi], at = T.length ? prise(TALON, T.at(-1)) : '', montre = G.n > 4 ? 3 : 4;
   const defausse = (d, i) => { const a = sel > 0 ? act(['d', sel, i]) : d.length ? prise(res(i), d.at(-1)) : '', k = `${a ? 'oui' : ''} ${sel === res(i) ? 'choisie' : ''}`, L = d.slice(-montre), plus = d.length - L.length;
     return `<div class="col cascade" data-p="d${i}">${L.length ? L.map((c, n) => `<div class="cran" style="--i:${n}">${n < L.length - 1 ? fond(c) + (plus && !n ? `<span class="plus">+${plus}</span>` : '') : carte(c, k, a)}</div>`).join('') : vide(k, a, 'Défausse vide')}</div>`; };
   const table = `<div class="grilles q3">${X.autres.map(adv).join('')}</div>
-<div class="etages"><div class="col epais"><div class="carte dosm" data-anc="pioche" role="img" aria-label="Pioche"><em>Pioche</em></div></div>${r.piles.map(pile).join('')}</div>
-<div class="etages miens m${montre}"><div><p>Talon ${T.length}</p><div class="col paquet ${T.length > 1 ? 'epais' : ''}">${T.length ? carte(T.at(-1), `${at ? 'oui' : ''} ${sel === TALON ? 'choisie' : ''}`, at) : vide('', '', 'Talon vide')}</div></div><div><p>${passeNom(X)}</p><div class="quatre4">${r.res[moi].map(defausse).join('')}</div></div></div>`;
+<div class="etages centre m${montre}"><p>${r.piles.some(p => !p.length) ? G.n > 4 ? 'Pile vide : d’abord un 1 ou un joker' : 'Au centre : une pile vide commence par un 1 ou un joker' : G.n > 4 ? 'Le nombre suivant, ou un joker' : 'Au centre : toujours le nombre suivant, ou un joker'}</p><div class="col epais"><div class="carte dosm" data-anc="pioche" role="img" aria-label="Pioche"><em>Pioche</em></div></div>${r.piles.map(pile).join('')}</div>
+<div class="etages miens m${montre}"><div><p>Talon ${T.length}</p><div class="col paquet ${T.length > 1 ? 'epais' : ''}">${T.length ? carte(T.at(-1), `${at ? 'oui' : ''} ${sel === TALON ? 'choisie' : ''}`, at) : vide('', '', 'Talon vide')}</div></div><div><p>${sel > 0 ? 'Défausser ici termine le tour' : passeNom(X)}</p><div class="quatre4">${r.res[moi].map(defausse).join('')}</div></div></div>`;
   const M = [...r.mains[moi]].sort((a, b) => (V(a) || 13) - (V(b) || 13) || a - b), mil = (M.length - 1) / 2;
   const main = fin ? '' : M.length ? `<div class="poignee">${M.map((c, i) => { const place = `style="--a:${(i - mil) * 3}deg;--h:${(i - mil) ** 2 * 1.6}px"`; return cache ? `<div class="carte dosm" ${place}></div>` : carte(c, sel === c ? 'choisie' : '', `${place} data-de="pioche" ${bouge ? prise(c, c) || `data-s="${c}" data-u="s" data-v="${sel === c ? -9 : c}"` : ''}`); }).join('')}</div>` : monTour ? `<button class="go" ${act(['f'])}>Passer</button>` : '';
   let etat = X.dit(r.info);
-  if (monTour) etat = sel > 0 ? ou.length ? 'Touchez une pile au centre, ou une défausse pour finir votre tour' : 'Touchez une défausse : votre tour sera fini' : sel !== null ? 'Touchez la pile de votre choix' : at ? 'À vous : la carte de votre talon peut partir' : cartesJouables(r, moi).length ? 'À vous : posez vos cartes au centre' : 'Rien à poser : défaussez une carte de votre main';
+  if (monTour) etat = sel > 0 ? ou.length ? 'Touchez une pile au centre, ou une défausse pour finir votre tour' : 'Touchez une défausse : votre tour sera fini' : sel !== null ? 'Touchez la pile de votre choix' : at ? 'À vous : la carte de votre talon peut partir' : cartesJouables(r, moi).length ? 'À vous : posez vos cartes au centre' : r.piles.every(p => !p.length) ? 'Ni 1 ni joker : défaussez une carte pour passer la main' : 'Rien à poser : défaussez une carte de votre main';
   else if (!etat && !fin) etat = `${X.nom(r.tour)} réfléchit`;
   if (r.bloque) etat = 'Plus personne ne pouvait jouer : défausses mélangées, nouvelle carte sur chaque talon';
   return { table, main, etat };
@@ -139,14 +144,14 @@ const passeNom = X => X.passe ? 'Défausses' : 'Vos défausses';
 JEUX.marche = {
   id: 'marche', nom: 'Quatre à Quatre', esprit: 'Skip-Bo', accroche: 'Quatre piles à monter de 1 à 12, un nombre après l’autre. Le premier qui vide son talon gagne la manche.',
   min: 2, max: 6, n0: 3, sens: 1, secret: true, f0: 1, fins: [{ t: 'm', n: 1, c: 10, lib: '1 manche courte' }, { t: 'm', n: 1 }, { t: 's', n: 500 }],
-  debut, applique, robot, vue, PAQUET, cartesJouables, peut,
+  debut, applique, robot, vue, PAQUET, cartesJouables, peut, refus,
   masque: (r, j) => { r.pioche = r.pioche.map(() => 0); r.mains = r.mains.map((m, k) => k === j ? m : m.map(() => 0)); r.talons = r.talons.map(t => t.map((c, i) => i === t.length - 1 ? c : 0)); },
   attend: G => G.r.phase === 'tour' ? [G.r.tour] : [],
   auto: () => null,
   regles: `<p>Le but : vider son talon avant les autres.</p><ul>
 <li><b>Au départ,</b> chacun reçoit un talon de 30 cartes, ou 20 à partir de cinq joueurs. Seule la carte du dessus est visible. La manche courte se joue avec 10 cartes.</li>
 <li><b>À votre tour,</b> votre main est complétée à 5 cartes. Posez ensuite autant de cartes que vous voulez sur les quatre piles du centre.</li>
-<li><b>Les piles du centre</b> commencent par un 1 et montent un par un jusqu’à 12. Une pile terminée s’en va et laisse sa place.</li>
+<li><b>Les piles du centre</b> commencent toujours par un 1 ou un joker, jamais par une autre carte, et montent un par un jusqu’à 12. Une pile terminée s’en va et laisse sa place.</li>
 <li><b>D’où viennent les cartes ?</b> De votre main, du dessus de votre talon ou du dessus de vos quatre défausses. Pensez d’abord au talon : c’est lui qui fait gagner.</li>
 <li><b>Le joker</b> remplace n’importe quel nombre. Il y en a 18.</li>
 <li><b>Main vide ?</b> Vous piochez 5 nouvelles cartes et continuez.</li>

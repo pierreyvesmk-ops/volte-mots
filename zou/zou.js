@@ -115,13 +115,13 @@ const auto = G => {
 };
 
 // ---------- Dessin ----------
-const FORMES = ['<circle cx="20" cy="20" r="15"/>', '<path d="M20 4L37 34H3Z" stroke-width="4" stroke-linejoin="round"/>', '<rect x="6" y="6" width="28" height="28" rx="4"/>', '<path d="M20 2L25 15L38 20L25 25L20 38L15 25L2 20L15 15Z"/>'];
+const FORMES = ['<circle cx="20" cy="20" r="15"/>', '<path d="M20 4L37 34H3Z" stroke-width="4" stroke-linejoin="round"/>', '<rect x="6" y="6" width="28" height="28" rx="4"/>', '<path d="M13 3A10 10 0 0 1 20 6A10 10 0 0 1 34 20A10 10 0 0 1 20 34A10 10 0 0 1 6 20A10 10 0 0 1 13 3Z" transform="translate(0 1)"/>'];
 const forme = (c, k = '') => `<svg class="${k}" viewBox="0 0 40 40" fill="currentColor" stroke="currentColor" stroke-width="0" aria-hidden="true">${FORMES[c]}</svg>`;
 const quatre = k => `<span class="quatre ${k}">${serie(4).map(c => `<i class="z${c}">${forme(c)}</i>`).join('')}</span>`;
 const SIGNES = { 10: '<svg class="z" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M9 6V34M20 8L34 20L20 32"/></svg>', 11: '<svg class="z" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14H32L24 6M34 27H8L16 35"/></svg>' };
 const carte = (i, k = '', attr = '') => {
   const { c, v } = C[i], t = attr.includes('data-') ? 'button' : 'div', s = v < 10 ? v : v === DEUX ? '+2' : v === QUATRE ? '+4' : '';
-  return `<${t} class="carte zo z${c} ${k}" data-k="z${i}" ${attr} aria-label="${nom(i)}">${s === '' ? '' : `<b>${s}</b>`}${v === PASSE || v === SENS ? `<b class="s">${SIGNES[v]}</b><u>${SIGNES[v]}</u>` : c === 4 ? quatre(v === JOKER ? 'grand' : '') : `<u>${s}</u>`}${c < 4 ? forme(c, 'f') : ''}</${t}>`;
+  return `<${t} class="carte zo z${c} ${k}" data-k="z${i}" ${attr} aria-label="${nom(i)}">${s === '' ? '' : `<b>${s}</b>`}${v === PASSE || v === SENS ? `<b class="s">${SIGNES[v]}</b><span class="coeur">${forme(c)}<u>${SIGNES[v]}</u></span>` : c === 4 ? quatre(v === JOKER ? 'grand' : '') : `<span class="coeur">${forme(c)}<u>${s}</u></span><i class="b2">${s}</i>`}${c < 4 ? forme(c, 'f') : ''}</${t}>`;
 };
 
 const vue = X => {

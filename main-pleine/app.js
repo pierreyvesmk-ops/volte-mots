@@ -116,7 +116,7 @@ const dessine = () => {
 const tScores = T => {
   const h = G.histo.at(-1), s = J().sens, ordre = serie(G.n).sort((a, b) => (T[b] - T[a]) * s || a - b), max = Math.max(...T.map(Math.abs), 1), P = premiers(G), fini = partieFinie(G);
   const titre = !fini ? `Fin de la manche ${G.manche}` : P.length > 1 ? 'Égalité en tête' : P[0] === moi && !passe() ? 'Vous gagnez la partie' : `${G.noms[P[0]]} gagne la partie`;
-  return `<div class="bulle large"><h2>${titre}</h2><p class="sm">${s > 0 ? 'Le plus' : 'Le moins'} de ${J().unite ? J().unite + 's' : 'points'} gagne. ${fini ? '' : G.fin.t === 'm' ? `Partie en ${libFin(G.fin, G.jeu)}.` : `Fin de partie ${J().strict ? 'au-dessus de' : 'à'} ${G.fin.n}.`}</p><ol class="scores">${ordre.map(j => `<li class="${j === moi && !passe() ? 'vous' : ''}">${tete(j, P.includes(j) ? 0 : 12)}<div>${nom(j)} <span class="sm">(${h[j] > 0 ? '+' : ''}${moins(h[j])}${G.jeu === 'rien' && G.r.double && G.r.fini === j ? ', doublé' : ''})</span><span class="barre" style="width:${Math.max(0, T[j]) / max * 100}%"></span></div><strong>${moins(T[j])}</strong></li>`).join('')}</ol></div>`;
+  return `${fini ? `<div class="fete" aria-hidden="true">${serie(26).map(i => `<i style="left:${(i * 37) % 100}%;--c:${['#ffe14d', '#ff7fb0', '#2fd0c0', '#a68bff', '#fffaf0'][i % 5]};--d:${(i * 7 % 13) / 10}s;--v:${2.2 + (i % 5) * .35}s"></i>`).join('')}</div>` : ''}<div class="bulle large"><h2>${titre}</h2><p class="sm">${s > 0 ? 'Le plus' : 'Le moins'} de ${J().unite ? J().unite + 's' : 'points'} gagne. ${fini ? '' : G.fin.t === 'm' ? `Partie en ${libFin(G.fin, G.jeu)}.` : `Fin de partie ${J().strict ? 'au-dessus de' : 'à'} ${G.fin.n}.`}</p><ol class="scores">${ordre.map(j => `<li class="${j === moi && !passe() ? 'vous' : ''}">${tete(j, P.includes(j) ? 0 : 12)}<div>${nom(j)} <span class="sm">(${h[j] > 0 ? '+' : ''}${moins(h[j])}${G.jeu === 'rien' && G.r.double && G.r.fini === j ? ', doublé' : ''})</span><span class="barre" style="width:${Math.max(0, T[j]) / max * 100}%"></span></div><strong>${moins(T[j])}</strong></li>`).join('')}</ol></div>`;
 };
 const tTableau = () => {
   const T = totaux(G), s = J().sens, ordre = serie(G.n).sort((a, b) => (T[b] - T[a]) * s || a - b), k0 = Math.max(0, G.histo.length - 6), vues = G.histo.slice(k0);
@@ -161,6 +161,7 @@ const finale = () => { if (!partieFinie(G)) return; const P = premiers(G); if (!
 
 // Glisser une carte avec le doigt : data-s dit d'où elle part, data-p où elle peut arriver.
 let trait = null, finTrait = 0;
+const nonLa = (s, z) => { const t = J().refus?.(G.r, moi, s, z.dataset.p); if (!t) return; $('etat').textContent = t; son('non'); if (!reduit) $('etat').animate([{ transform: 'translateX(-7px)' }, { transform: 'translateX(7px)' }, { transform: 'none' }], { duration: 130, iterations: 2 }); };
 const peut = p => J().peut?.(G.r, moi, [p[0], trait.s, +p[1]]);
 const repose = () => { const e = trait.e; document.body.classList.remove('glisse'); for (const x of document.querySelectorAll('.depot')) x.classList.remove('depot'); trait = null; return e; };
 const revient = e => { if (!e.isConnected) return; const d = e.style.transform; e.classList.remove('traine'); e.style.transform = ''; if (!reduit) e.animate([{ transform: d }, { transform: getComputedStyle(e).transform === 'none' ? 'none' : getComputedStyle(e).transform }], { duration: 200, easing: 'ease-out' }); };
@@ -182,7 +183,7 @@ const lache = e => {
   finTrait = Date.now();
   const b = trait.e.getBoundingClientRect(), s = trait.s, sous = (x, y) => document.elementsFromPoint(x, y).map(q => q.closest('#jeu [data-p]')).find(q => q && peut(q.dataset.p));
   const but = e.type === 'pointerup' && trait.e.isConnected && (sous(e.clientX, e.clientY) || sous(b.left + b.width / 2, b.top + b.height / 2)), c = repose();
-  if (!but) return revient(c);
+  if (!but) { const z = document.elementsFromPoint(e.clientX, e.clientY).map(q => q.closest('#jeu [data-p]')).find(Boolean); if (z) nonLa(s, z); return revient(c); }
   joue(moi, [but.dataset.p[0], s, +but.dataset.p[1]]);
   if (Ligne.invite()) setTimeout(() => revient(c), 1800); // Reste posée le temps que l'autre téléphone réponde.
 };
@@ -190,6 +191,7 @@ document.addEventListener('pointerup', lache); document.addEventListener('pointe
 document.addEventListener('click', e => { if (Date.now() - finTrait < 300) { e.stopPropagation(); e.preventDefault(); } finTrait = 0; }, true);
 document.addEventListener('click', e => {
   const b = e.target.closest('button');
+  const z = !b && ecran === 'jeu' && U.s !== undefined && e.target.closest('#jeu [data-p]'); if (z) return nonLa(U.s, z);
   if (!b) { // Toucher la table accélère les attentes.
     if (ecran === 'jeu' && !Ligne.actif() && !verrou && voile < 0 && !G.scores && e.target.closest('#table,#etat') && !J().attend(G).some(j => G.humains[j])) {
       const at = J().attend(G), a = J().auto(G);

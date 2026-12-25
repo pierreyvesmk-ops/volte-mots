@@ -21,6 +21,7 @@ const Sons = (() => {
     distribue: () => { for (let i = 0; i < 9; i++) souffle(i * .055, .05, 2100, .3); },
     de: () => { for (let i = 0; i < 6; i++) souffle(i * .17, .05, 900 + i * 60, .6); },
     hurle: () => { const c = [[0, 260], [.25, 560], [.6, 590], [1, 300]]; note(0, 1.3, c, .22, 'triangle'); note(.04, 1.3, c.map(([k, f]) => [k, f * 2.01]), .05); },
+    non: () => note(0, .16, [[0, 190], [1, 140]], .2, 'triangle'),
     gagne: () => [392, 523, 659, 784].forEach((f, i) => note(i * .13, .3, [[0, f]], .16, 'triangle'))
   };
   return Object.fromEntries(Object.entries(jeu).map(([k, f]) => [k, () => { try { if (ctx()) f(); } catch {} }]));
