@@ -1,9 +1,9 @@
 // Réseau d'abord pour recevoir les mises à jour ; copie locale si le téléphone est hors ligne.
-const PREFIXE = 'goutte-d-eau-', CACHE = PREFIXE + '76ca821f';
+const PREFIXE = 'goutte-d-eau-', CACHE = PREFIXE + '0d831b56';
 const FICHIERS = ["./", "app.js", "config.js", "figtree.woff2", "goutte.js", "icone-180.png", "icone-192.png", "icone-512.png", "index.html", "manifest.webmanifest", "noyau.js", "qr.svg", "qrcode.js", "reseau.js", "shrikhand.woff2", "sons.js"];
-self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(FICHIERS))); });
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(FICHIERS.map(f => new Request(f, { cache: 'reload' }))))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(l => Promise.all(l.filter(k => k.startsWith(PREFIXE) && k !== CACHE).map(k => caches.delete(k)))).then(() => clients.claim())));
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || !e.request.url.startsWith(self.registration.scope)) return;
-  e.respondWith(fetch(e.request).then(r => { if (r.ok) { const c = r.clone(); e.waitUntil(caches.open(CACHE).then(k => k.put(e.request, c))); } return r; }).catch(() => caches.match(e.request, { ignoreSearch: true })));
+  e.respondWith(fetch(e.request.url, { cache: 'no-cache' }).then(r => { if (r.ok) { const c = r.clone(); e.waitUntil(caches.open(CACHE).then(k => k.put(e.request, c))); } return r; }).catch(() => caches.match(e.request, { ignoreSearch: true })));
 });
