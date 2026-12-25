@@ -16,7 +16,7 @@ const Reseau = (() => {
 
   // Client MQTT 3.1.1 réduit au strict nécessaire (qualité de service 0).
   const client = (url, sujet, recu, etat) => {
-    let ws, tampon = new Uint8Array(0), pret = false, ferme = false, attente = 1000, battement, relance, garde;
+    let ws, tampon = new Uint8Array(0), pret = false, ferme = false, attente = 1000, vie = 0, battement, relance, garde;
     const lit = () => {
       for (;;) {
         if (tampon.length < 2) return;
@@ -24,23 +24,29 @@ const Reseau = (() => {
         do { if (i >= tampon.length) return; x = tampon[i++]; n += (x & 127) * m; m *= 128; } while (x & 128);
         if (tampon.length < i + n) return;
         const type = tampon[0] >> 4, c = tampon.slice(i, i + n); tampon = tampon.slice(i + n);
-        if (type === 2) { if (c[1]) { ws.close(); return; } ws.send(paquet(0x82, new Uint8Array([0, 1, ...texte(sujet), 0]))); }
+        if (type === 2) { if (c[1]) { ws.close(); return; } envoie(paquet(0x82, new Uint8Array([0, 1, ...texte(sujet), 0]))); }
         else if (type === 9) { pret = true; attente = 1000; clearTimeout(garde); etat(); }
         else if (type === 3) recu(c.slice(2 + (c[0] << 8 | c[1])));
       }
     };
+    const envoie = d => { try { if (ws?.readyState === 1) ws.send(d); } catch {} };
     const ouvre = () => {
-      try { ws = new WebSocket(url, 'mqtt'); } catch { return; }
-      ws.binaryType = 'arraybuffer'; tampon = new Uint8Array(0);
-      garde = setTimeout(() => ws.close(), 9000);
-      ws.onopen = () => ws.send(paquet(0x10, new Uint8Array([...texte('MQTT'), 4, 2, 0, 60, ...texte('pw' + Math.random().toString(36).slice(2, 14))])));
-      ws.onmessage = e => { const a = new Uint8Array(e.data), t = new Uint8Array(tampon.length + a.length); t.set(tampon); t.set(a, tampon.length); tampon = t; lit(); };
-      ws.onclose = () => { clearTimeout(garde); pret = false; etat(); if (!ferme) { relance = setTimeout(ouvre, attente); attente = Math.min(attente * 2, 15000); } };
+      clearTimeout(relance); clearTimeout(garde);
+      const vieux = ws; ws = null; pret = false; try { vieux?.close(); } catch {}
+      let w; try { w = ws = new WebSocket(url, 'mqtt'); } catch { return; }
+      w.binaryType = 'arraybuffer'; tampon = new Uint8Array(0);
+      const perdu = () => { if (ws !== w) return; clearTimeout(garde); ws = null; pret = false; etat(); try { w.close(); } catch {} if (!ferme) { relance = setTimeout(ouvre, attente); attente = Math.min(attente * 2, 15000); } };
+      garde = setTimeout(perdu, 9000);
+      w.onopen = () => envoie(paquet(0x10, new Uint8Array([...texte('MQTT'), 4, 2, 0, 60, ...texte('mp' + Math.random().toString(36).slice(2, 14))])));
+      w.onmessage = e => { if (ws !== w) return; vie = Date.now(); const a = new Uint8Array(e.data), t = new Uint8Array(tampon.length + a.length); t.set(tampon); t.set(a, tampon.length); tampon = t; lit(); };
+      w.onclose = perdu;
     };
-    battement = setInterval(() => { if (pret) ws.send(paquet(0xC0, [])); }, 25000);
+    battement = setInterval(() => { if (!pret) return; if (Date.now() - vie > 55000) return ouvre(); envoie(paquet(0xC0, [])); }, 20000);
+    // Retour au premier plan : la liaison peut être morte sans que le téléphone le dise.
+    const reveille = () => { attente = 1000; if (!pret) return ouvre(); const t = Date.now(); envoie(paquet(0xC0, [])); setTimeout(() => { if (!ferme && vie < t) ouvre(); }, 2500); };
     ouvre();
-    return { get pret() { return pret; }, publie: (s, d) => { if (pret && ws.readyState === 1) { const t = texte(s), p = new Uint8Array(t.length + d.length); p.set(t); p.set(d, t.length); ws.send(paquet(0x30, p)); } },
-      ferme: () => { ferme = true; clearInterval(battement); clearTimeout(relance); clearTimeout(garde); ws?.close(); } };
+    return { get pret() { return pret; }, reveille, publie: (s, d) => { if (pret) { const t = texte(s), p = new Uint8Array(t.length + d.length); p.set(t); p.set(d, t.length); envoie(paquet(0x30, p)); } },
+      ferme: () => { ferme = true; clearInterval(battement); clearTimeout(relance); clearTimeout(garde); try { ws?.close(); } catch {} } };
   };
 
   const ouvre = (code, moi, recu, etat) => {
@@ -65,6 +71,7 @@ const Reseau = (() => {
         const d = new Uint8Array(12 + x.length); d.set(iv); d.set(x, 12);
         clients.forEach(c => c.publie(base + '/' + a, d));
       }).catch(() => {}); },
+      reveille: () => clients.forEach(c => c.reveille()),
       ferme: () => { clos = true; clients.forEach(c => c.ferme()); }
     };
   };

@@ -46,21 +46,22 @@ const seg = (cle, titre, vals, noms, v) => `<div class="seg" role="group" aria-l
 
 const accueil = () => {
   clearTimeout(minuteur); G = null; voile = -1; montre('accueil'); theme(S.jeu);
-  const solo = APPLI.solo, j = JEUX[S.jeu], R = reg(), sel = ORDRE.indexOf(S.jeu), b = S.bilan[S.jeu], enCours = S.mode === 2 ? null : S.G[S.jeu];
+  const solo = APPLI.solo, j = JEUX[S.jeu], R = reg(), sel = ORDRE.indexOf(S.jeu), b = S.bilan[S.jeu], enCours = S.G[S.jeu];
   const pas = sel === 4 ? 16.5 : 11.5;
   $('accueil').innerHTML = `<div class="haut in"><h1${solo ? ' class="long"' : ''}>${APPLI.nom}</h1>${solo ? `<div class="affiche"><svg viewBox="0 0 100 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ART[solo]}</svg></div></div>` : `<div class="eventail" role="group" aria-label="Choisir un jeu">${ORDRE.map((id, i) => `<button id="jeu-${id}" data-jeu="${id}" aria-pressed="${i === sel}" aria-label="${JEUX[id].nom}" style="left:${i * pas + (i > sel ? 20 : 0)}%;--r:${(i - 2) * 5}deg;--y:${(i - 2) ** 2 * 2.4}%;z-index:${i === sel ? 9 : i}"><svg viewBox="0 0 100 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ART[id]}</svg><span style="background:${FONDC[id]}">${JEUX[id].nom}</span></button>`).join('')}</div></div>`}
 <div class="bas"><div class="in"><div>${solo ? '' : `<h2>${j.nom}</h2>`}<p class="sm">Avec les règles du ${j.esprit}</p></div><p class="acc">${j.accroche}</p>
-<button class="vert reglage" id="reglages"><span>${S.mode === 2 ? `Chacun son téléphone, ${R.n} joueurs` : S.mode ? `${Math.min(S.nbh, R.n)} amis${R.n > S.nbh ? ` et ${R.n - S.nbh} robot${R.n - S.nbh > 1 ? 's' : ''}` : ''}` : `Seul contre ${R.n - 1} robot${R.n > 2 ? 's' : ''}`}, partie en ${libFin(j.fins[R.f], S.jeu)}</span><b>Changer</b></button>
-${enCours ? `<button class="go" id="reprendre">Reprendre, manche ${enCours.manche}</button>` : ''}<div class="duo">${enCours ? '<button class="vert" id="nouvelle">Nouvelle partie</button>' : `<button class="go" id="nouvelle">${S.mode === 2 ? 'Créer' : 'Jouer'}</button>`}<button class="vert" id="aide">Règles</button><button class="vert" id="partage">Partager</button></div>
-<button class="vert" id="rejoindre">Rejoindre une partie avec un code</button>${S.ligne ? '<button class="vert" id="retourLigne">Revenir à la partie en ligne</button>' : ''}
+<button class="vert reglage" id="reglages"><span>${S.mode ? `${Math.min(S.nbh, R.n)} amis${R.n > S.nbh ? ` et ${R.n - S.nbh} robot${R.n - S.nbh > 1 ? 's' : ''}` : ''}, un seul téléphone` : `Seul contre ${R.n - 1} robot${R.n > 2 ? 's' : ''}`}, partie en ${libFin(j.fins[R.f], S.jeu)}</span><b>Changer</b></button>
+${enCours ? `<button class="go" id="reprendre">Reprendre, manche ${enCours.manche}</button>` : ''}<div class="duo">${enCours ? '<button class="vert" id="nouvelle">Nouvelle partie</button>' : `<button class="go" id="nouvelle">${S.mode ? 'Jouer' : 'Jouer seul'}</button>`}<button class="vert" id="aide">Règles</button></div>
+<div class="duo amis"><button class="blanc" id="creer">Inviter des amis</button><button class="vert" id="rejoindre">J’ai un code</button></div>
+${S.ligne ? '<button class="vert" id="retourLigne">Revenir à la partie en ligne</button>' : ''}<button class="lienapp sm" id="partage">Partager l’application</button>
 ${b ? `<p class="sm c">Parties gagnées : ${b[1]} sur ${b[0]}</p>` : ''}</div></div>`;
 };
 
 const reglages = () => {
   const j = JEUX[S.jeu], R = reg(), N = serie(j.max - j.min + 1).map(i => i + j.min);
-  $('dreg').querySelector('div').innerHTML = `<h2 tabindex="-1" autofocus>${j.nom}</h2><div class="options">${seg('mode', 'Jouer', [0, 1, 2], ['Seul', 'Un seul téléphone', 'Chacun le sien'], S.mode)}${seg('n', 'Joueurs', N, N, R.n)}
-${S.mode === 1 ? seg('nbh', 'Humains', N.concat(j.min > 2 ? [2] : []).sort().filter(x => x <= R.n), N.concat(j.min > 2 ? [2] : []).sort().filter(x => x <= R.n), Math.min(S.nbh, R.n)) : ''}${seg('f', 'Partie en', serie(j.fins.length), j.fins.map(f => libFin(f, S.jeu)), R.f)}${seg('niveau', 'Robots', [0, 1, 2], NIVEAUX, R.niveau)}
-${S.mode === 2 ? '<p class="sm">Chacun joue sur son téléphone, avec internet. Vous créez la partie, vos amis la rejoignent avec un code. Les places libres sont jouées par des robots.</p>' : S.mode ? `<div class="saisies">${serie(Math.min(S.nbh, R.n)).map(i => `<label for="nom${i}">Joueur ${i + 1}<input id="nom${i}" data-nom="${i}" value="${propre(S.noms[i])}" maxlength="12" autocomplete="off" placeholder="Prénom"></label>`).join('')}</div><p class="sm">Le téléphone passe de main en main.${j.secret ? ' Un écran cache les cartes entre deux joueurs.' : ''}</p>` : ''}</div>`;
+  $('dreg').querySelector('div').innerHTML = `<h2 tabindex="-1" autofocus>${j.nom}</h2><div class="options">${seg('mode', 'Jouer', [0, 1], ['Seul', 'Un seul téléphone'], S.mode)}${seg('n', 'Joueurs', N, N, R.n)}
+${S.mode ? seg('nbh', 'Humains', N.concat(j.min > 2 ? [2] : []).sort().filter(x => x <= R.n), N.concat(j.min > 2 ? [2] : []).sort().filter(x => x <= R.n), Math.min(S.nbh, R.n)) : ''}${seg('f', 'Partie en', serie(j.fins.length), j.fins.map(f => libFin(f, S.jeu)), R.f)}${seg('niveau', 'Robots', [0, 1, 2], NIVEAUX, R.niveau)}
+${S.mode ? `<div class="saisies">${serie(Math.min(S.nbh, R.n)).map(i => `<label for="nom${i}">Joueur ${i + 1}<input id="nom${i}" data-nom="${i}" value="${propre(S.noms[i])}" maxlength="12" autocomplete="off" placeholder="Prénom"></label>`).join('')}</div><p class="sm">Le téléphone passe de main en main.${j.secret ? ' Un écran cache les cartes entre deux joueurs.' : ''}</p>` : ''}</div>`;
 };
 
 // ---------- Dessin de la partie ----------
@@ -178,7 +179,7 @@ document.addEventListener('click', e => {
   }
   if (b.dataset.a) return joue(b.id === 'zou' ? +b.dataset.j : moi, JSON.parse(b.dataset.a));
   ({
-    nouvelle: () => S.mode === 2 ? Ligne.cree() : lance(),
+    nouvelle: lance, creer: () => Ligne.cree(),
     rejoindre: () => Ligne.saisie(), retourLigne: () => Ligne.reprend(), entrer: () => Ligne.entre(), demarrer: () => Ligne.demarre(), partir: () => { Ligne.quitte(true); accueil(); }, inviter: () => Ligne.envoieLien(b),
     reprendre: () => { G = S.G[S.jeu]; moi = Math.max(0, G.humains.indexOf(true)); U = {}; avis = null; ecran = ''; if (passe() && J().secret) { const h = J().attend(G).find(j => G.humains[j]); if (h !== undefined && !G.scores) { voile = h; return dessine(); } } avance(); },
     reglages: () => { reglages(); $('dreg').showModal(); $('dreg').scrollTop = 0; },
@@ -216,15 +217,17 @@ const Ligne = (() => {
   const alea = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), x => ALPHA[x % 32]).join('');
   const absent = j => actif() && (L.hote ? j > 0 && G.humains[j] && !!L.gens[j - 1]?.parti : !!L.absents?.[j]);
   const adresse = () => APPLI.adresse.replace(/^https:.*volte-mots/, location.hostname === 'localhost' ? location.origin : '$&') + '#' + L.code;
-  const retiens = () => { S.ligne = L.etat === 'jeu' && !(G.scores && partieFinie(G)) ? { hote: L.hote, code: L.code, G: L.hote ? G : null, gens: L.gens.map(({ id, nom }) => ({ id, nom })) } : null; garde(); };
+  const retiens = () => { const t = Date.now();
+    if (L.etat === 'salon') { if (L.hote) { S.ligne = { hote: true, salon: true, code: L.code, jeu: S.jeu, gens: L.gens.map(({ id, nom }) => ({ id, nom })), t }; garde(); } return; }
+    S.ligne = L.etat === 'jeu' && !(G.scores && partieFinie(G)) ? { hote: L.hote, code: L.code, G: L.hote ? G : null, gens: L.gens.map(({ id, nom }) => ({ id, nom })), t } : null; garde(); };
   const page = (titre, haut, bas) => { montre('salon'); $('accueil').innerHTML = `<div class="haut in"><h1 class="long">${titre}</h1><div class="salon">${haut}</div></div><div class="bas"><div class="in">${bas}</div></div>`; };
-  const pasIci = () => page('En ligne', `<div class="bulle"><p>Pour jouer chacun sur son téléphone, ouvrez l’adresse publique du jeu.</p><p class="lien sm">${APPLI.adresse}</p></div>`, '<button class="vert" id="partir">Retour</button>');
+  const pasIci = () => page('En ligne', `<div class="bulle"><p>Pour jouer chacun sur son téléphone, ouvrez l’adresse publique du jeu.</p><p class="lien"><a href="${APPLI.adresse}" target="_blank" rel="noopener">${APPLI.adresse}</a></p></div>`, '<button class="vert" id="partir">Retour</button>');
   const champs = code => `<div class="bulle"><label class="champ">Votre prénom<input id="monnom" value="${propre(S.noms[0])}" maxlength="12" autocomplete="off" placeholder="Prénom"></label>${code === null ? '' : `<label class="champ">Code de la partie<input id="lecode" value="${code}" maxlength="6" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="6 caractères"></label>`}<p class="sm" id="souci" role="status"></p></div>`;
 
-  const cree = () => { if (!possible) return pasIci(); L = { hote: true, etat: 'saisie' }; page('Nouvelle partie', champs(null), '<button class="go" id="entrer">Créer la partie</button><button class="vert" id="partir">Retour</button>'); };
+  const cree = () => { if (!possible) return pasIci(); L = { hote: true, etat: 'saisie' }; if (propre(S.noms[0])) return entre(); page('Inviter', champs(null), '<button class="go" id="entrer">Créer la partie</button><button class="vert" id="partir">Retour</button>'); };
   const saisie = (code = '') => { if (!possible) return pasIci(); L = { hote: false, etat: 'saisie' }; page('Rejoindre', champs(code), '<button class="go" id="entrer">Rejoindre</button><button class="vert" id="partir">Retour</button>'); };
   const entre = () => {
-    const n = propre($('monnom').value), c = L.hote ? alea(6) : $('lecode').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    const n = propre($('monnom') ? $('monnom').value : S.noms[0]), c = L.hote ? alea(6) : $('lecode').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
     if (!n) return $('souci').textContent = 'Écrivez votre prénom.';
     if (c.length !== 6) return $('souci').textContent = 'Le code compte 6 caractères.';
     S.noms[0] = n; S.id ||= alea(16); garde();
@@ -238,7 +241,8 @@ const Ligne = (() => {
   const salue = () => L.lien.envoie('h', { t: 'salut', id: S.id, nom: L.nom, v: L.v || 0, act: L.act });
   const battement = () => {
     if (!L.hote) { salue(); return bandeau(); }
-    let bouge = false; const t = Date.now();
+    let bouge = false; const t = Date.now(), dors = t - (L.bt || t) > 12000; L.bt = t;
+    if (dors) for (const g of L.gens) g.vu = t; // Ce téléphone sortait de veille : les autres ne sont pas absents pour autant.
     for (const g of L.gens) { const p = t - g.vu > (L.etat === 'jeu' ? ABSENCE : 15000); if (p !== !!g.parti) { g.parti = p; bouge = true; } }
     if (L.etat === 'salon') { if (bouge) { L.gens = L.gens.filter(g => !g.parti); salon(); tous(); } } else if (bouge) avance();
   };
@@ -248,11 +252,13 @@ const Ligne = (() => {
   };
 
   const salon = () => {
+    if (L.hote) retiens();
     const R = reg(), j = JEUX[S.jeu], total = L.hote ? L.gens.length + 1 : 0;
-    if (!L.hote) return page('Rejoindre', `<div class="bulle"><h2>${L.refus || (L.liste ? JEUX[L.jeu]?.nom || L.titre : L.on ? 'On cherche la partie' : 'Connexion')}</h2>${L.liste ? `<p>${L.liste.join(', ')}</p><p class="sm">${L.liste[0]} va lancer la partie. Gardez cet écran ouvert.</p>` : L.refus ? '' : `<p class="sm">Code ${L.code}. ${L.on ? 'Vérifiez-le si l’attente dure.' : 'Il faut internet.'}</p>`}</div>`, '<button class="vert" id="partir">Quitter</button>');
+    if (!L.hote) return page('Rejoindre', `<div class="bulle"><h2>${L.refus || (L.liste ? JEUX[L.jeu]?.nom || L.titre : L.on ? 'On cherche la partie' : 'Connexion')}</h2>${L.liste ? `<p>${L.liste.join(', ')}</p><p class="sm">${L.liste[0]} va lancer la partie. Gardez cet écran ouvert.</p>` : L.refus ? '' : `<p class="sm">Code ${L.code}. ${L.on ? 'Votre ami doit garder le jeu ouvert à l’écran. Si rien ne vient, vérifiez le code.' : 'Il faut internet.'}</p>`}</div>`, '<button class="vert" id="partir">Quitter</button>');
     const q = qrcode(0, 'M'); q.addData(adresse()); q.make();
-    page(j.nom, `<div class="bulle"><p>Vos amis scannent ce code avec l’appareil photo, ou tapent <strong class="code">${L.code}</strong></p><div class="qrs" role="img" aria-label="QR code pour rejoindre la partie">${q.createSvgTag({ scalable: true, margin: 0 })}</div><p role="status"><b>${total} connecté${total > 1 ? 's' : ''} :</b> ${[L.nom, ...L.gens.map(g => g.nom)].join(', ')}</p></div>`,
-      `<p class="sm c">${L.on ? `Partie à ${Math.max(R.n, total)}, en ${libFin(j.fins[R.f], S.jeu)}. ${R.n > total ? `${R.n - total} robot${R.n - total > 1 ? 's' : ''} pour compléter.` : ''}` : 'Connexion en cours. Il faut internet.'}</p><button class="go" id="demarrer" ${L.on && L.gens.length ? '' : 'disabled'}>${L.gens.length ? 'Lancer la partie' : 'On attend vos amis'}</button><div class="duo"><button class="vert" id="inviter">Envoyer le lien</button><button class="vert" id="partir">Annuler</button></div>`);
+    const pret = L.on && L.gens.length;
+    page(j.nom, `<div class="bulle"><p>Code de la partie<strong class="code">${L.code}</strong></p><button class="${pret ? 'vert' : 'go'}" id="inviter">Envoyer l’invitation</button><p class="sm">Ou faites scanner ce code :</p><div class="qrs" role="img" aria-label="QR code pour rejoindre la partie">${q.createSvgTag({ scalable: true, margin: 0 })}</div></div>`,
+      `<p class="c" role="status"><b>${total} connecté${total > 1 ? 's' : ''} :</b> ${[L.nom, ...L.gens.map(g => g.nom)].join(', ')}</p><p class="sm c">${!L.on ? 'Connexion en cours. Il faut internet.' : !L.gens.length ? 'Après l’envoi, revenez ici et gardez cet écran ouvert.' : `Partie à ${Math.max(R.n, total)}, en ${libFin(j.fins[R.f], S.jeu)}.${R.n > total ? ` ${R.n - total} robot${R.n - total > 1 ? 's' : ''} pour compléter.` : ''}`}</p><div class="duo"><button class="go" id="demarrer" ${pret ? '' : 'disabled'}>${L.gens.length ? 'Lancer la partie' : 'On attend vos amis'}</button><button class="vert" id="partir">Annuler</button></div>`);
   };
   const demarre = () => {
     const R = reg(), j = JEUX[S.jeu], n = Math.max(R.n, L.gens.length + 1), vus = [L.nom];
@@ -306,15 +312,15 @@ const Ligne = (() => {
   };
   const demande = x => { if (L.act && x.t !== 'avis' && JSON.stringify(L.act.a) === JSON.stringify(x.a)) return; L.act = { ...x, i: alea(8) }; const i = L.act.i; salue(); setTimeout(() => { if (L?.act?.i === i) salue(); }, 1500); };
 
-  const quitte = () => { if (!L) return; if (L.lien) { if (!L.hote) L.lien.envoie('h', { t: 'part', id: S.id }); if (L.etat === 'jeu') retiens(); const l = L.lien; setTimeout(() => l.ferme(), 600); clearInterval(L.bat); } clearTimeout(minuteur); L = null; veille?.release?.(); veille = null; $('bandeau').hidden = true; };
+  const quitte = () => { if (!L) return; if (L.lien) { if (!L.hote) L.lien.envoie('h', { t: 'part', id: S.id }); if (L.etat === 'jeu') { retiens(); if (S.ligne) S.ligne.t = 0; } else if (L.hote) S.ligne = null; const l = L.lien; setTimeout(() => l.ferme(), 600); clearInterval(L.bat); } clearTimeout(minuteur); L = null; veille?.release?.(); veille = null; $('bandeau').hidden = true; };
   const reprend = () => {
-    const x = S.ligne; if (!x) return; S.ligne = null;
-    L = { hote: x.hote, code: x.code, nom: propre(S.noms[0]), gens: x.gens.map(g => ({ ...g, vu: Date.now() })), etat: x.hote ? 'jeu' : 'salon', on: false, v: x.hote ? Date.now() / 1000 | 0 : 0 }; branche();
-    if (x.hote) { G = x.G; moi = 0; U = {}; ecran = ''; avance(); } else salon();
+    const x = S.ligne; if (!x) return; S.ligne = null; if (x.jeu && JEUX[x.jeu]) S.jeu = x.jeu;
+    L = { hote: x.hote, code: x.code, nom: propre(S.noms[0]), gens: x.gens.map(g => ({ ...g, vu: Date.now() })), etat: x.hote && !x.salon ? 'jeu' : 'salon', on: false, v: x.hote ? Date.now() / 1000 | 0 : 0 }; branche();
+    if (x.hote && !x.salon) { G = x.G; moi = 0; U = {}; ecran = ''; avance(); } else salon();
   };
   const range = g => { g.humains = G.humains; return g; };
-  const envoieLien = b => { const u = adresse(), fait = () => navigator.clipboard?.writeText(u).then(() => { b.textContent = 'Lien copié'; }, () => {}); if (navigator.share) navigator.share({ title: APPLI.nom, text: `Rejoins ma partie, code ${L.code}`, url: u }).catch(x => x.name === 'AbortError' || fait()); else fait(); };
-  document.addEventListener('visibilitychange', () => { if (L?.lien && document.visibilityState === 'visible') { if (!L.hote) salue(); navigator.wakeLock?.request('screen').then(x => { veille = x; }, () => {}); } });
+  const envoieLien = b => { const u = adresse(), fait = () => navigator.clipboard?.writeText(`Rejoins ma partie de ${JEUX[S.jeu].nom} ! Code : ${L.code}\n${u}`).then(() => { b.textContent = 'Invitation copiée'; }, () => {}); if (navigator.share) navigator.share({ title: APPLI.nom, text: `Rejoins ma partie de ${JEUX[S.jeu].nom} ! Code : ${L.code}`, url: u }).catch(x => x.name === 'AbortError' || fait()); else fait(); };
+  document.addEventListener('visibilitychange', () => { if (L?.lien && document.visibilityState === 'visible') { L.lien.reveille(); if (!L.hote) salue(); navigator.wakeLock?.request('screen').then(x => { veille = x; }, () => {}); } });
   return { actif, invite, absent, cree, saisie, entre, demarre, diffuse, demande, quitte, reprend, range, envoieLien };
 })();
 
@@ -322,8 +328,10 @@ const demarre = d => {
   try { S = { ...S, ...JSON.parse(localStorage.getItem(CLE) || '{}') }; } catch {}
   if (d?.S) S = { ...S, ...d.S };
   if (APPLI.solo) S.jeu = APPLI.solo; else if (!JEUX[S.jeu]) S.jeu = 'zou';
+  if (S.mode > 1) S.mode = 0;
   accueil();
   const code = location.hash.slice(1).toUpperCase(); if (/^[A-Z0-9]{6}$/.test(code)) { history.replaceState(null, '', location.pathname + location.search); return Ligne.saisie(code); }
+  if (S.ligne && Date.now() - S.ligne.t < 600000) return Ligne.reprend(); // La page a été rechargée pendant une partie en ligne.
   if (d?.enJeu && S.G[S.jeu]) $('reprendre')?.click();
 };
 const hot = window.claude?.hot;
