@@ -46,13 +46,14 @@ const reste=()=>{const n=Math.ceil((S.fete.stop-Date.now())/1000);return n>0?n+'
 const tete=(titre,retour='accueil')=>`<div class="top"><button data-a="va:${retour}">Retour</button><span class="t" style="font-size:22px">${titre}</span></div>`;
 const total=()=>Object.values(S.pts).reduce((a,b)=>a+b,0);
 const V={
-accueil(){const f=S.pts[jour().cle];return`<h1>Volte-Mots</h1>${carte}
+accueil(){const f=S.pts[jour().cle];return`<h1>Volte-Mots</h1>${S.msg?`<p class="msg bon" role="status">${esc(S.msg)}</p>`:''}${carte}
 <p class="rule">« Avoir un <b>chien</b> dans le <b>pied</b> » ?<br>Remettez les mots à l'endroit pour retrouver l'expression.</p>
 <div class="grow"></div>
 <button class="big hot" data-a="jour">Énigme du jour${f===undefined?'':' : '+pt(f)}</button>
 <button class="big" data-a="va:packs">Jouer en solo</button>
 <button class="big" data-a="va:${S.fete?'fete':'equipes'}">${S.fete?'Reprendre la partie entre amis':'Jouer entre amis'}</button>
-<button data-a="va:partage">Partager le jeu</button>`},
+<div class="row"><button data-a="va:partage">Partager le jeu</button><button data-a="va:zero">Remise à zéro</button></div>`},
+zero(){const n=TOUTES.filter(x=>x in S.pts).length;return tete('Remise à zéro')+`<div class="grow"></div><h2 class="c">Tout recommencer ?</h2><p class="rule">Vous avez ${pt(total())} et ${n} énigme${n>1?'s':''} jouée${n>1?'s':''} en solo.<br>Vos points, vos énigmes jouées et la partie entre amis en cours seront effacés de ce téléphone. C'est définitif.</p><div class="grow"></div><button class="big" style="background:#c81e30;color:#fff" data-a="effacer">Tout effacer</button><button class="big" data-a="va:accueil">Annuler</button>`},
 partage(){return tete('Partager')+`<h2 class="c">Faites scanner ce code</h2><div style="background:#fff;border-radius:26px;overflow:hidden;width:min(100%,46vh);margin:auto;line-height:0">${qr}</div><p class="c">Ouvrez l'appareil photo de l'autre téléphone et visez le code.</p><p class="rule sm" style="overflow-wrap:anywhere;user-select:all;-webkit-user-select:all">${ADRESSE}</p><p class="msg" role="status">${esc(S.msg)}</p><button class="big hot" data-a="envoyer">Envoyer le lien</button>`},
 packs(){return tete(pt(total()))+`<h2>Choisissez un thème</h2>`+[{id:'tout',nom:'Tout mélanger',c:'#ffffff'},...PACKS].map(p=>{const l=refs(p.id),n=l.filter(x=>x in S.pts).length,fin=n===l.length;return`<button class="pack" style="--c:${p.c}" data-a="${fin?'refaire':'pack'}:${p.id}"><span class="t">${p.nom}</span><b>${fin?'Rejouer':n+' / '+l.length}</b></button>`}).join('')},
 solo(){const s=S.solo,{p,e}=enigme(s.ref),jr=s.cle.startsWith('jour'),m=coupe(e[1]),fini=s.fini!==null,lettres=s.aide>2;
@@ -87,6 +88,8 @@ const partie=eq=>({eq:eq.map(n=>({n,s:0})),pile:pioche(),tour:0,lu:false,aide:0,
 // Chronomètre : on garde l'heure de fin, il reste juste si le téléphone se met en veille.
 const arme=()=>{S.fete.stop=S.chr?Date.now()+S.chr*1000:0};
 const A={
+// Les noms d'équipes et les réglages sont gardés.
+effacer(){S={...vide(),noms:S.noms,nb:S.nb,but:S.but,chr:S.chr,msg:'C\'est effacé, bonne partie !'}},
 va(v){S.vue=v;S.msg='';S.etat=''},
 envoyer(){S.msg='';const dire=m=>{S.msg=m;if(S.vue==='partage')dessine()};
 const copie=()=>{try{navigator.clipboard.writeText(ADRESSE).then(()=>dire('Lien copié, collez-le dans un message.'),()=>dire('Copie impossible : appuyez longuement sur le lien.'))}catch{dire('Copie impossible : appuyez longuement sur le lien.')}};
