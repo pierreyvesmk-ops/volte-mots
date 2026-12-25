@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <title>Papawoo</title>
-<meta name="claude:search" content="Papawoo, jeu de cartes en français, de 3 à 8 joueurs, jouable sur téléphone contre l'ordinateur ou entre amis en se passant le téléphone. On évite de ramasser les cartes Woo et surtout le Papawoo, un 7 tiré au dé qui vaut 40 points. Jeu de plis à éviter dans l'esprit du Papayoo ou de la Dame de Pique, avec un papa loup qui hurle à la lune et des animaux de la forêt.">
+<meta name="claude:search" content="Papawoo, jeu de cartes en français, de 3 à 8 joueurs, jouable sur téléphone contre l'ordinateur ou entre amis en se passant le téléphone, avec un compteur de points pour les parties jouées avec de vraies cartes. On évite de ramasser les cartes Woo et surtout le Papawoo, un 7 tiré au dé qui vaut 40 points. Jeu de plis à éviter dans l'esprit du Papayoo ou de la Dame de Pique, avec un papa loup qui hurle à la lune et des animaux de la forêt.">
 <meta name="description" content="Un jeu de cartes où il faut éviter les Woo.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png">
@@ -43,6 +43,17 @@ input{font:700 17px/1.2 Figtree,sans-serif;min-height:46px;width:100%;border:0;b
 #main .dos{width:100%;min-height:84px;display:grid;place-items:center}
 .duo>.go{flex:1.5;padding-inline:6px;font-size:clamp(17px,5.3vw,23px)}.duo>.vert{padding-inline:6px}
 #qr{width:min(100%,280px,38vh);margin:0 auto 10px}#qr svg{display:block;width:100%}.lien{text-align:center;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+.saisies.deux{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px}.saisies.deux label{grid-template-columns:minmax(0,1fr)!important;font-size:14px}
+.haut h2{font-size:30px;margin-top:6px}.haut h2+p{font-size:16px;margin-top:8px}.haut .scores{margin:14px 0 18px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}caption{font-size:14px;text-align:left;padding-bottom:4px}
+th,td{padding:5px 6px;text-align:right;font-weight:600}thead th{font-size:13px;line-height:1.15;vertical-align:bottom}th:first-child{text-align:left}tbody tr{border-top:1px solid rgba(255,255,255,.22)}
+td.papa{color:var(--jaune);font-weight:850}tbody th button{background:var(--fonce);min-width:44px;padding:4px}
+.compte{display:grid;gap:6px}.compte>div{display:grid;grid-template-columns:minmax(0,1fr) 70px 88px 42px;gap:8px;align-items:center}
+.compte label{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.compte input{text-align:center;padding:6px}
+.compte button{background:var(--fonce);display:flex;align-items:center;justify-content:center;gap:4px;padding:4px;font-weight:800}.compte button svg{width:32px;height:28px}
+.compte button[aria-pressed=true]{background:var(--jaune);color:var(--noir)}.compte output{font:400 23px/1 Shrikhand,serif;text-align:right}
+#verif{text-align:center;font-weight:750;min-height:24px}#verif.bon{color:var(--jaune)}
+#grille tbody tr{border-top:1px solid #ddd3e4}#grille tbody th{white-space:nowrap}#grille .tete{width:28px;height:28px;display:inline-block;vertical-align:middle;margin-right:5px}#grille .vous{background:#e4e7ff}#grille p{margin-top:10px}#grille strong{font-weight:900}
 /* Partie */
 #jeu{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
 header{display:flex;align-items:center;gap:10px;padding:calc(6px + env(safe-area-inset-top,0px)) 14px 4px;width:100%;max-width:900px;margin:auto;flex:none}
@@ -55,7 +66,7 @@ header>span{flex:1;white-space:nowrap}header button{background:var(--ombre);colo
 .adv>div{flex:0 0 calc(25% - 4px);max-width:130px}
 .adv.p3>div{flex-basis:calc(33% - 4px)}
 .tete{width:46px;height:46px;display:block}.nom{font-size:13px;font-weight:800;line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pt{font-size:13px;font-weight:700;line-height:1.3}
+.pt{white-space:nowrap;font-size:13px;font-weight:700;line-height:1.3}
 .actif .tete{animation:saut .7s infinite alternate ease-in-out}
 .actif .nom{background:var(--noir);color:#fff;border-radius:8px;padding:0 7px}
 @keyframes saut{to{transform:translateY(-5px)}}
@@ -96,7 +107,7 @@ background:repeating-conic-gradient(from 8deg at 68% 66%,rgba(255,255,255,.13) 0
 .rang .donnee{animation:donne .3s ease-out backwards;animation-delay:calc(var(--i)*28ms)}@keyframes donne{from{transform:translateY(-46vh) rotate(-14deg);opacity:0}}
 .rang .conseil::after{content:"";position:absolute;inset:0;border:4px solid #35e08f;border-radius:6px}.rang .conseil{transform:translateY(-10px)}
 .score button{background:var(--fonce);padding:4px 12px;font-size:14px;font-weight:700;white-space:nowrap}.score button:disabled{opacity:.4;cursor:default}
-.score>span:first-child{flex:1;align-self:center}
+#tableau{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis}#tableau b{color:var(--jaune);margin-right:3px}
 button.de{min-height:0;animation:saut .6s infinite alternate ease-in-out}
 #cri{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:9;font:400 clamp(64px,22vw,150px)/1 Shrikhand,serif;color:var(--jaune);-webkit-text-stroke:10px var(--noir);paint-order:stroke fill}
 #cri span{animation:cri 1.15s ease-out both}@keyframes cri{0%{transform:scale(.2) rotate(-16deg);opacity:0}25%{transform:scale(1.1) rotate(-7deg);opacity:1}75%{transform:scale(1) rotate(-7deg);opacity:1}to{transform:scale(1.2) rotate(-7deg);opacity:0}}
@@ -125,6 +136,8 @@ dialog .go{width:100%;margin-top:8px}dialog .vert{width:100%;margin-top:10px;bac
 .scores{gap:3px}.scores .tete{width:30px;height:30px}#table h2+p{display:none}}
 @media(max-width:350px){.seg,.saisies label{grid-template-columns:70px minmax(0,1fr)!important}.seg button{font-size:14px;padding-inline:2px}dialog{padding:16px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.haut:has(h2){flex:1 0 auto;min-height:0}
+.scroll thead .tete{width:28px;height:28px;margin-left:auto}#accueil td,#accueil th{padding-inline:3px}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="f0" viewBox="0 0 40 40"><path d="M20 3C24 11 36 16 36 25C36 33 26 35 22 29Q22 35 27 38H13Q18 35 18 29C14 35 4 33 4 25C4 16 16 11 20 3Z" fill="currentColor"/></symbol>
@@ -154,7 +167,8 @@ dialog .go{width:100%;margin-top:8px}dialog .vert{width:100%;margin-top:10px;bac
 <li><b>À 7 ou 8 joueurs,</b> on retire les 1 de pique, cœur, trèfle et carreau.</li>
 </ul><button class="go" id="fermer">Continuer</button><button class="vert" id="quitter">Revenir à l'accueil</button></dialog>
 <dialog id="dernier" aria-labelledby="td"><h2 id="td">Dernier pli</h2><div id="contenu"></div><button class="go" id="fermer2">Continuer</button></dialog>
+<dialog id="points" aria-labelledby="tg"><h2 id="tg" tabindex="-1" autofocus style="outline:0">Scores</h2><div id="grille"></div><button class="go" id="fermer4">Continuer</button></dialog>
 <dialog id="partager" aria-labelledby="tq"><h2 id="tq" tabindex="-1" autofocus style="outline:0">Partager Papawoo</h2><p>Vos amis scannent ce code avec leur appareil photo.</p><div id="qr"><svg role="img" aria-label="QR code vers le jeu" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" class="segno"><path class="qrline" stroke="#24102e" d="M2 2.5h7m1 0h4m2 0h1m1 0h6m1 0h1m2 0h7m-33 1h1m5 0h1m1 0h1m1 0h2m2 0h1m3 0h1m2 0h1m1 0h1m2 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m2 0h2m1 0h3m1 0h1m1 0h3m2 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h5m4 0h3m6 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m1 0h1m4 0h1m2 0h1m4 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m3 0h2m1 0h8m5 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h3m4 0h5m2 0h3m-25 1h1m1 0h2m1 0h3m1 0h2m1 0h1m1 0h5m2 0h1m2 0h1m1 0h1m2 0h1m1 0h2m-33 1h1m1 0h1m1 0h2m2 0h1m1 0h4m2 0h2m1 0h1m2 0h2m2 0h2m1 0h2m1 0h1m-33 1h3m2 0h2m2 0h1m1 0h1m1 0h1m4 0h1m2 0h3m1 0h5m1 0h2m-33 1h2m3 0h1m1 0h5m6 0h1m4 0h1m1 0h1m1 0h1m1 0h1m-30 1h2m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h2m2 0h1m2 0h1m2 0h2m2 0h1m-31 1h3m2 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h2m1 0h1m2 0h1m2 0h2m-31 1h1m4 0h1m3 0h3m6 0h2m1 0h1m1 0h1m1 0h1m1 0h3m-29 1h1m1 0h2m1 0h7m1 0h1m2 0h6m1 0h2m1 0h1m1 0h1m-31 1h2m1 0h1m1 0h2m1 0h1m7 0h1m1 0h1m1 0h3m1 0h3m1 0h3m-31 1h1m3 0h1m3 0h1m3 0h1m2 0h1m2 0h1m1 0h1m2 0h2m1 0h1m1 0h2m1 0h2m-32 1h1m1 0h2m1 0h1m1 0h1m4 0h4m1 0h1m1 0h2m3 0h1m1 0h2m1 0h2m-32 1h1m1 0h2m1 0h1m1 0h3m1 0h1m1 0h2m2 0h1m5 0h4m1 0h1m-29 1h3m3 0h1m2 0h1m1 0h2m2 0h2m3 0h2m3 0h1m3 0h2m1 0h1m-33 1h1m2 0h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h2m1 0h4m1 0h1m2 0h1m2 0h1m2 0h1m-31 1h1m1 0h6m2 0h2m1 0h1m5 0h4m1 0h3m1 0h3m-32 1h4m2 0h2m6 0h1m2 0h2m2 0h1m1 0h2m1 0h1m1 0h1m1 0h2m-33 1h1m1 0h2m1 0h2m1 0h1m2 0h2m1 0h1m2 0h2m3 0h8m1 0h1m-24 1h2m2 0h1m2 0h2m2 0h1m3 0h2m3 0h2m-30 1h7m1 0h3m1 0h1m1 0h1m2 0h4m1 0h3m1 0h1m1 0h1m2 0h1m-32 1h1m5 0h1m1 0h1m3 0h1m3 0h4m1 0h4m3 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h3m1 0h1m2 0h3m1 0h9m1 0h1m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m2 0h2m2 0h1m2 0h1m3 0h1m1 0h1m2 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h3m2 0h3m3 0h2m3 0h2m-28 1h1m5 0h1m3 0h2m1 0h2m2 0h1m2 0h1m1 0h4m1 0h2m3 0h1m-33 1h7m1 0h1m3 0h3m1 0h6m1 0h1m4 0h1m1 0h1"/></svg></div><p class="lien sm">https://pierreyvesmk-ops.github.io/volte-mots/papawoo/</p>
 <p class="sm">Pour garder l’icône sur iPhone : ouvrir dans Safari, toucher Partager, puis « Sur l’écran d’accueil ».</p><button class="go" id="envoyer">Envoyer le lien</button><button class="vert" id="fermer3">Fermer</button></dialog>
-<script src="moteur.js?v=2"></script><script src="sons.js?v=2"></script><script src="jeu.js?v=2"></script>
+<script src="moteur.js?v=3"></script><script src="sons.js?v=3"></script><script src="jeu.js?v=3"></script>
 </body></html>
