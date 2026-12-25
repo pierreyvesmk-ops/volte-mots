@@ -38,7 +38,7 @@ const ART = {
   rien: `<rect width="100" height="150" fill="#24543c"/>${[[28, 14, '#24543c'], [64, 14, '#ffb488'], [28, 60, '#b9a2ff'], [64, 60, '#fff'], [28, 106, '#8fe3b4'], [64, 106, '#24543c']].map(([x, y, f], i) => `<rect x="${x}" y="${y}" width="30" height="40" rx="5" fill="${f}" stroke="#fffaf0" stroke-width="2.5"/>${['', '7', '−2', '0', '3', ''][i] ? `<text x="${x + 15}" y="${y + 29}" text-anchor="middle" font-family="Figtree" font-weight="900" font-size="24" fill="#24102e">${['', '7', '−2', '0', '3', ''][i]}</text>` : `<path d="M${x + 8} ${y + 20}H${x + 22}" stroke="#c3dc3f" stroke-width="5" stroke-linecap="round"/>`}`).join('')}`,
   woo: '<rect width="100" height="150" fill="#4a2590"/><circle cx="60" cy="58" r="46" fill="#ffe9a8"/><circle cx="82" cy="40" r="7" fill="#f4d27c"/><path d="M0 150V120L14 96L28 122L46 100L60 122L78 94L92 118L100 104V150Z" fill="#17463c"/><use href="#f5" x="20" y="34" width="80" height="70"/>',
   goutte: '<rect width="100" height="150" fill="#0e4f8f"/><g fill="#5fd0ff"><path d="M60 6Q76 28 76 40A16 16 0 0 1 44 40Q44 28 60 6Z"/><path d="M24 78Q30 70 38 70H84Q92 70 96 78L92 104H28Z"/></g><path d="M30 82H92L84 142H38Z" fill="#fff" opacity=".35"/><path d="M33 100H88L82 138H40Z" fill="#5fd0ff"/><path d="M30 82H92L84 142H38Z" fill="none" stroke="#fffaf0" stroke-width="4" stroke-linejoin="round"/><path d="M22 96Q28 104 28 109A6 6 0 0 1 16 109Q16 104 22 96Z" fill="#5fd0ff"/><path d="M54 32Q50 38 52 44" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>',
-  marche: `<rect width="100" height="150" fill="#b3245f"/><circle cx="72" cy="34" r="22" fill="#ffe14d"/>${[['#fff0a8', 118], ['#ffc46b', 96], ['#7fdccb', 74], ['#c4b2ff', 52]].map(([f, y], i) => `<path d="M${24 + i * 19} 150V${y}H100V150Z" fill="${f}" stroke="#24102e" stroke-width="3"/><text x="${34 + i * 19}" y="${y + 19}" text-anchor="middle" font-family="Figtree" font-weight="900" font-size="15" fill="#24102e">${i * 3 + 1}</text>`).join('')}`
+  marche: `<rect width="100" height="150" fill="#b3245f"/><circle cx="66" cy="34" r="22" fill="#ffe14d"/><text x="66" y="42" text-anchor="middle" font-family="Figtree" font-weight="900" font-size="22" fill="#24102e">★</text>${[['#1d63c4', 112, 4], ['#157f45', 86, 8], ['#cf2636', 60, 12]].map(([f, y, n], i) => `<path d="M${25 + i * 25} 150V${y}H100V150Z" fill="${f}" stroke="#fffaf0" stroke-width="3"/><text x="${38 + i * 25}" y="${y + 24}" text-anchor="middle" font-family="Shrikhand" font-size="20" fill="#fff">${n}</text>`).join('')}`
 };
 const FONDC = { zou: '#a68bff', ciel: '#1f5fd0', rien: '#24543c', woo: '#4a2590', goutte: '#0e4f8f', marche: '#b3245f' };
 const montre = e => { if (e !== ecran) scrollTo(0, 0); ecran = e; $('jeu').hidden = e !== 'jeu'; $('accueil').hidden = e === 'jeu'; };
@@ -159,6 +159,35 @@ const joue = (j, a) => { if (!G || G.scores) return; if (Ligne.invite()) { if (G
 const montreAvis = a => { if (G.jeu === 'marche') U = a[0] === 'f' ? {} : { s: a[1] }; if (a[0] === 'e' && G.jeu === 'woo') U.choix = a[1]; else avis = JSON.stringify(a[0] === 'j' && G.jeu === 'zou' ? (Zouc(a) ? a.slice(0, 2) : a) : a); dessine(); $('etat').textContent = a[0] === 'e' && G.jeu === 'woo' ? 'Voici les cartes que je donnerais' : 'Conseil : le choix entouré en vert'; };
 const finale = () => { if (!partieFinie(G)) return; const P = premiers(G); if (!passe()) { const x = S.bilan[G.jeu] ||= [0, 0]; x[0]++; if (P.includes(moi)) x[1]++; garde(); } son('gagne'); };
 
+// Glisser une carte avec le doigt : data-s dit d'où elle part, data-p où elle peut arriver.
+let trait = null, finTrait = 0;
+const peut = p => J().peut?.(G.r, moi, [p[0], trait.s, +p[1]]);
+const repose = () => { const e = trait.e; document.body.classList.remove('glisse'); for (const x of document.querySelectorAll('.cible')) x.classList.remove('cible'); trait = null; return e; };
+const revient = e => { if (!e.isConnected) return; const d = e.style.transform; e.classList.remove('traine'); e.style.transform = ''; if (!reduit) e.animate([{ transform: d }, { transform: getComputedStyle(e).transform === 'none' ? 'none' : getComputedStyle(e).transform }], { duration: 200, easing: 'ease-out' }); };
+document.addEventListener('pointerdown', e => { const c = e.target.closest?.('#jeu [data-s]'); if (c && !trait && !e.button) trait = { e: c, s: +c.dataset.s, x: e.clientX, y: e.clientY, id: e.pointerId, on: false }; });
+document.addEventListener('pointermove', e => {
+  if (!trait || e.pointerId !== trait.id) return;
+  if (!trait.e.isConnected) { repose(); return; }
+  const x = e.clientX - trait.x, y = e.clientY - trait.y;
+  if (!trait.on) {
+    if (Math.hypot(x, y) < 9) return;
+    trait.on = true; trait.e.getAnimations().forEach(a => a.cancel()); trait.e.classList.add('traine'); document.body.classList.add('glisse');
+    for (const p of document.querySelectorAll('#jeu [data-p]')) if (peut(p.dataset.p)) p.classList.add('cible');
+  }
+  trait.e.style.transform = `translate(${x}px,${y}px) scale(1.06)`;
+});
+const lache = e => {
+  if (!trait || e.pointerId !== trait.id) return;
+  if (!trait.on) { trait = null; return; }
+  finTrait = Date.now();
+  const b = trait.e.getBoundingClientRect(), s = trait.s, sous = (x, y) => document.elementsFromPoint(x, y).map(q => q.closest('#jeu [data-p]')).find(q => q && peut(q.dataset.p));
+  const but = e.type === 'pointerup' && trait.e.isConnected && (sous(e.clientX, e.clientY) || sous(b.left + b.width / 2, b.top + b.height / 2)), c = repose();
+  if (!but) return revient(c);
+  joue(moi, [but.dataset.p[0], s, +but.dataset.p[1]]);
+  if (Ligne.invite()) setTimeout(() => revient(c), 1800); // Reste posée le temps que l'autre téléphone réponde.
+};
+document.addEventListener('pointerup', lache); document.addEventListener('pointercancel', lache);
+document.addEventListener('click', e => { if (Date.now() - finTrait < 300) { e.stopPropagation(); e.preventDefault(); } finTrait = 0; }, true);
 document.addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) { // Toucher la table accélère les attentes.
