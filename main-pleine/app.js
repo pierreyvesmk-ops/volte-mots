@@ -334,7 +334,7 @@ const Ligne = (() => {
     if (m.t === 'salon' && L.etat === 'salon') { const x = JSON.stringify(m); if (x !== L.dernier) { L.dernier = x; L.refus = null; L.liste = m.liste.map(propre); L.jeu = m.jeu; L.titre = propre(m.titre); if (JEUX[m.jeu]) theme(m.jeu); salon(); } return; }
     if (m.t === 'avis' && actif()) return montreAvis(m.a);
     if (m.t !== 'etat') return;
-    if (!JEUX[m.G.jeu]) { L.refus = 'Cette partie se joue dans Main Pleine'; return salon(); }
+    if (!JEUX[m.G.jeu]) { L.refus = 'Cette partie se joue dans Quinte Folle'; return salon(); }
     if (L.act && m.fait === L.act.i) L.act = null;
     bandeau(); if (L.v && m.v <= L.v && m.G.partie === G?.partie) return;
     const av = G, premier = L.etat !== 'jeu', n = premier ? '' : nbCartes(), ph = premier ? '' : G.r.phase + G.r.tour + G.manche;

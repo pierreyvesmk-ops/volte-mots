@@ -1,4 +1,4 @@
-// Papawoo dans Main Pleine : les règles et les adversaires viennent de moteur.js, inchangé.
+// Papawoo dans Quinte Folle : les règles et les adversaires viennent de moteur.js, inchangé.
 {
 const M = Moteur;
 const FAM = ['pique', 'cœur', 'trèfle', 'carreau', 'Woo'], DE = ['de pique', 'de cœur', 'de trèfle', 'de carreau', 'de Woo'], UN = ['un pique', 'un cœur', 'un trèfle', 'un carreau', 'une carte Woo'];
