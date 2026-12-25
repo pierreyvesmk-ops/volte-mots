@@ -162,7 +162,7 @@ const finale = () => { if (!partieFinie(G)) return; const P = premiers(G); if (!
 // Glisser une carte avec le doigt : data-s dit d'où elle part, data-p où elle peut arriver.
 let trait = null, finTrait = 0;
 const peut = p => J().peut?.(G.r, moi, [p[0], trait.s, +p[1]]);
-const repose = () => { const e = trait.e; document.body.classList.remove('glisse'); for (const x of document.querySelectorAll('.cible')) x.classList.remove('cible'); trait = null; return e; };
+const repose = () => { const e = trait.e; document.body.classList.remove('glisse'); for (const x of document.querySelectorAll('.depot')) x.classList.remove('depot'); trait = null; return e; };
 const revient = e => { if (!e.isConnected) return; const d = e.style.transform; e.classList.remove('traine'); e.style.transform = ''; if (!reduit) e.animate([{ transform: d }, { transform: getComputedStyle(e).transform === 'none' ? 'none' : getComputedStyle(e).transform }], { duration: 200, easing: 'ease-out' }); };
 document.addEventListener('pointerdown', e => { const c = e.target.closest?.('#jeu [data-s]'); if (c && !trait && !e.button) trait = { e: c, s: +c.dataset.s, x: e.clientX, y: e.clientY, id: e.pointerId, on: false }; });
 document.addEventListener('pointermove', e => {
@@ -172,7 +172,7 @@ document.addEventListener('pointermove', e => {
   if (!trait.on) {
     if (Math.hypot(x, y) < 9) return;
     trait.on = true; trait.e.getAnimations().forEach(a => a.cancel()); trait.e.classList.add('traine'); document.body.classList.add('glisse');
-    for (const p of document.querySelectorAll('#jeu [data-p]')) if (peut(p.dataset.p)) p.classList.add('cible');
+    for (const p of document.querySelectorAll('#jeu [data-p]')) if (peut(p.dataset.p)) p.classList.add('depot');
   }
   trait.e.style.transform = `translate(${x}px,${y}px) scale(1.06)`;
 });
