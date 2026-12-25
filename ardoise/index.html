@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>L'Ardoise</title>
+<meta name="claude:search" content="Compteur de points en français pour jeux de société, jeux de cartes, quiz et matchs, sur téléphone. On choisit un jeu, on entre les joueurs, puis on note les points manche par manche ou en direct, et le classement se met à jour. Aspect d'une ardoise d'écolier au cadre de bois, écrite à la craie. Feuille de score, marqueur de points, tableau des scores.">
+<meta name="description" content="Compter les points de tous vos jeux.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="L'Ardoise">
+<meta property="og:title" content="L'Ardoise"><meta property="og:description" content="Compter les points de tous vos jeux."><meta property="og:image" content="https://pierreyvesmk-ops.github.io/volte-mots/ardoise/icone-512.png">
+<meta name="theme-color" content="#c58a50">
+<style>
+@font-face{font-family:Gochi;src:url(gochi.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Figtree;src:url(figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:dark;--bois:#c58a50;--veine:#b27840;--ard:#2f3b40;--creux:#243035;--trait:#53636a;--craie:#fbf7ec;--gris:#c3ced1;--rouge:#ff8067;--nuit:#1b2428}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;color:var(--craie);font:600 16px/1.4 Figtree,system-ui,sans-serif;overflow-x:clip;background:repeating-linear-gradient(91deg,var(--bois) 0 13px,var(--veine) 14px 15px,var(--bois) 17px 34px)}
+#app{min-height:100%;min-height:100dvh;max-width:620px;margin:auto;display:flex;flex-direction:column;padding:calc(9px + env(safe-area-inset-top,0px)) 9px 9px}
+main{flex:1;display:flex;flex-direction:column;gap:18px;background:var(--ard);border-radius:16px;padding:16px 14px 0;box-shadow:0 0 0 2px #7d4f25,inset 0 3px 0 #1d272b}
+h1,h2,.t{font-family:Gochi,"Marker Felt",cursive;font-weight:400;line-height:1;margin:0}
+h1{font-size:clamp(50px,16vw,76px)}h2{font-size:27px}p{margin:0}
+button,input{font:inherit;color:inherit;border:0;border-radius:12px;min-height:46px;margin:0}
+button{-webkit-appearance:none;appearance:none;background:var(--creux);padding:8px 13px;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button:active{transform:translateY(2px)}
+:focus-visible{outline:3px solid var(--craie);outline-offset:2px}
+input{background:var(--creux);padding:8px 14px;width:100%;font-size:17px}input::placeholder{color:#a9b7bb;opacity:1}
+.go{background:var(--rouge);color:var(--nuit);font:400 27px/1 Gochi,"Marker Felt",cursive;min-height:58px;width:100%}
+.clair{background:var(--craie);color:var(--nuit)}
+.rang{display:flex;gap:8px;align-items:center}.rang>.f{flex:1}
+section{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.puces{display:flex;flex-wrap:wrap;gap:7px}.puces button{flex:1 1 auto}
+[aria-pressed=true]{background:var(--craie);color:var(--nuit);font-weight:800}
+.sm{font-size:14px;color:var(--gris)}
+.tete{text-align:center;display:grid;gap:2px}.tete svg{width:100%;display:block;height:auto}
+.pt{flex:none;width:16px;height:16px;border-radius:50%;background:var(--c)}
+.nb{width:104px;flex:none;text-align:center;font-weight:800}
+.x{width:46px;flex:none;padding:0;font-size:22px}
+.pied{position:sticky;bottom:0;margin-top:auto;display:grid;gap:8px;background:var(--ard);padding:8px 0 calc(12px + env(safe-area-inset-bottom,0px));z-index:2}
+.barre{display:flex;align-items:center;gap:10px}.barre .t{flex:1;text-align:center;font-size:min(26px,6.6vw);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Classement */
+ol{list-style:none;margin:0;padding:0}
+.cl li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;column-gap:8px;padding:9px 0;border-bottom:2px dashed var(--trait)}
+.cl .r{font:400 27px/1 Gochi,cursive;color:var(--gris)}
+.cl .n{font-size:19px;font-weight:750;color:var(--c);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cl .d{font-size:14px;color:var(--gris);font-weight:600;margin-left:8px}
+.cl .s{font:400 46px/.95 Gochi,cursive;color:var(--c);text-align:right}
+.jauge{grid-column:2;height:7px;border-radius:4px;background:var(--creux);overflow:hidden;margin-top:5px}.jauge i{display:block;height:100%;background:var(--c);border-radius:4px}
+.cl.gd li:first-child .s{font-size:64px}
+/* Feuille */
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:5px 6px;text-align:center;border-bottom:1px solid var(--trait);min-width:56px}
+th{font-size:14px;color:var(--c);max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+th:first-child,td:first-child{min-width:52px;width:52px;padding-left:0;position:sticky;left:0;background:var(--ard)}
+td button{padding:0;width:46px;min-height:44px}
+/* En direct */
+.dir{flex:1;display:grid;gap:10px;grid-auto-rows:1fr}.dir.deux{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(170px,1fr)}
+.eq{border:3px solid var(--c);border-radius:16px;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:6px;min-height:150px}
+.eq .n{color:var(--c);font-size:19px;font-weight:800;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.eq .s{font:400 clamp(64px,23vw,120px)/.85 Gochi,cursive}.deux .eq .s{font-size:clamp(56px,18vw,90px)}
+.eq .rang{width:100%}.eq button{flex:1;background:var(--c);color:var(--nuit);font-weight:850;font-size:19px;padding:6px 2px}
+/* Saisie */
+.cases{display:grid;gap:7px}.cases.deux{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cases button{display:flex;align-items:center;gap:8px;text-align:left;border:3px solid transparent;padding:4px 10px;min-height:50px;scroll-margin:10px 0 370px}
+.cases .n{flex:1;color:var(--c);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cases .v{font:400 29px/1 Gochi,cursive;min-width:22px;text-align:right}
+.cases [aria-current=true]{border-color:var(--c)}
+.pave{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.pave button{min-height:52px;padding:0;font-size:22px;font-weight:750}.pave .txt{font-size:15px}
+.fin{text-align:center;display:grid;gap:8px;padding-block:8px}.fin h1{font-size:clamp(44px,14vw,68px);overflow-wrap:anywhere}
+.fin svg{width:min(70%,260px);margin:auto}
+.qr{display:block;width:min(100%,280px,38vh);margin:auto;border-radius:14px}.lien{text-align:center;overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
+.etapes{list-style:decimal;padding-left:26px;display:grid;gap:6px}
+@media(max-height:640px){.pave button{min-height:45px}.cases button{min-height:46px}main{gap:12px;padding-top:12px}}
+</style></head><body><div id="app"></div><script src="jeu.js"></script></body></html>
