@@ -1,7 +1,7 @@
 {
 const app=document.getElementById('app'),KEY='volte-mots-1';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const vide=()=>({vue:'accueil',pts:{},solo:null,fete:null,noms:['Les Rouges','Les Bleus','Les Jaunes','Les Verts'],nb:2,but:10,chr:60,msg:'',txt:'',etat:''});
+const vide=()=>({vue:'accueil',pts:{},solo:null,fete:null,noms:['Les Rouges','Les Bleus','Les Jaunes','Les Verts'],nb:2,but:10,chr:60,msg:'',txt:'',etat:'',deja:[]});
 let S=vide();
 
 // --- Mots : comparaison sans accents, avec une faute de frappe tolérée ---
@@ -20,7 +20,12 @@ const TOUTES=PACKS.flatMap(p=>p.e.map((_,i)=>p.id+'.'+i));
 const jour=()=>{const d=new Date();return{cle:'jour-'+[d.getFullYear(),d.getMonth()+1,d.getDate()].join('-'),ref:TOUTES[Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)*37%TOUTES.length]}};
 const melange=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const ouvre=(ref,cle)=>{S.solo={ref,cle:cle||ref,aide:0,vus:[],fini:null};S.vue='solo';S.msg='';S.txt='';S.etat=''};
-const suivante=p=>{const n=pack(p).e.findIndex((_,i)=>!((p+'.'+i) in S.pts));if(n<0){S.vue='packs';S.msg='';}else ouvre(p+'.'+n)};
+// Tirage au hasard parmi les énigmes pas encore jouées. « tout » mélange tous les thèmes.
+const refs=p=>p==='tout'?TOUTES:pack(p).e.map((_,i)=>p+'.'+i);
+const hasard=a=>a[Math.random()*a.length|0];
+const suivante=(p,sauf)=>{let r=refs(p).filter(x=>!(x in S.pts));if(r.length>1)r=r.filter(x=>x!==sauf);if(r.length){ouvre(hasard(r));S.solo.liste=p}else{S.vue='packs';S.msg=''}};
+// Entre amis : les énigmes jamais lues sortent d'abord, puis les autres.
+const pioche=()=>{if(S.deja.length>=TOUTES.length)S.deja=[];const d=new Set(S.deja);return[...melange(TOUTES.filter(r=>!d.has(r))),...melange(S.deja)]};
 const gain=aide=>aide===0?3:aide===1?2:1;
 const pt=n=>n+(n>1?' points':' point');
 
@@ -49,16 +54,16 @@ accueil(){const f=S.pts[jour().cle];return`<h1>Volte-Mots</h1>${carte}
 <button class="big" data-a="va:${S.fete?'fete':'equipes'}">${S.fete?'Reprendre la partie entre amis':'Jouer entre amis'}</button>
 <button data-a="va:partage">Partager le jeu</button>`},
 partage(){return tete('Partager')+`<h2 class="c">Faites scanner ce code</h2><div style="background:#fff;border-radius:26px;overflow:hidden;width:min(100%,46vh);margin:auto;line-height:0">${qr}</div><p class="c">Ouvrez l'appareil photo de l'autre téléphone et visez le code.</p><p class="rule sm" style="overflow-wrap:anywhere;user-select:all;-webkit-user-select:all">${ADRESSE}</p><p class="msg" role="status">${esc(S.msg)}</p><button class="big hot" data-a="envoyer">Envoyer le lien</button>`},
-packs(){return tete(pt(total()))+`<h2>Choisissez un thème</h2>`+PACKS.map(p=>{const n=p.e.filter((_,i)=>(p.id+'.'+i) in S.pts).length,fin=n===p.e.length;return`<button class="pack" style="--c:${p.c}" data-a="${fin?'refaire':'pack'}:${p.id}"><span class="t">${p.nom}</span><b>${fin?'Rejouer':n+' / '+p.e.length}</b></button>`}).join('')},
+packs(){return tete(pt(total()))+`<h2>Choisissez un thème</h2>`+[{id:'tout',nom:'Tout mélanger',c:'#ffffff'},...PACKS].map(p=>{const l=refs(p.id),n=l.filter(x=>x in S.pts).length,fin=n===l.length;return`<button class="pack" style="--c:${p.c}" data-a="${fin?'refaire':'pack'}:${p.id}"><span class="t">${p.nom}</span><b>${fin?'Rejouer':n+' / '+l.length}</b></button>`}).join('')},
 solo(){const s=S.solo,{p,e}=enigme(s.ref),jr=s.cle.startsWith('jour'),m=coupe(e[1]),fini=s.fini!==null,lettres=s.aide>2;
 const mots=m.map((w,i)=>{const n=net(w);if(MINI.has(n))return`<span>${esc(w)}</span>`;if(fini||s.vus.includes(i))return`<span class="ok">${esc(w)}</span>`;
 const L=[...w].filter(c=>net(c));return`<span class="w" role="img" aria-label="mot de ${L.length} lettres${lettres?', commence par '+esc(L[0]):''}">${L.map((c,k)=>`<i>${lettres&&!k?esc(c):''}</i>`).join('')}</span>`}).join('');
 const etat=fini?(s.fini?'bon':'faux'):S.etat;
-return tete(jr?'Énigme du jour':p.nom,jr?'accueil':'packs')+`<div class="card ${s.fini>0?'win':''} ${fini||etat==='faux'?etat:''}" style="--c:${p.c}"><div class="up">${jr?`<span>${p.nom}</span>`:''}<span class="t">${esc(e[0])}</span></div><div class="dn">${mots}</div></div>
+return tete(jr?'Énigme du jour':s.liste==='tout'?'Tout mélanger':p.nom,jr?'accueil':'packs')+`<div class="card ${s.fini>0?'win':''} ${fini||etat==='faux'?etat:''}" style="--c:${p.c}"><div class="up">${jr||s.liste==='tout'?`<span>${p.nom}</span>`:''}<span class="t">${esc(e[0])}</span></div><div class="dn">${mots}</div></div>
 ${[1,2].filter(k=>s.aide>=k&&!fini).map(k=>`<p class="hint"><b>Indice ${k}</b> ${esc(e[k+1])}</p>`).join('')}
-<p class="msg ${etat}" role="status">${fini?(s.fini?'Bien retourné ! '+pt(s.fini):'Ce sera pour la prochaine fois.'):esc(S.msg)}</p>`+(fini?`<button class="big hot" data-a="${jr?'va:packs':'pack:'+p.id}">${jr?'Continuer en solo':'Suite'}</button>`:
+<p class="msg ${etat}" role="status">${fini?(s.fini?'Bien retourné ! '+pt(s.fini):'Ce sera pour la prochaine fois.'):esc(S.msg)}</p>`+(fini?`<button class="big hot" data-a="${jr?'va:packs':'pack:'+(s.liste||p.id)}">${jr?'Continuer en solo':'Suite'}</button>`:
 `<form id="f" class="${etat}"><input id="rep" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="Votre réponse" placeholder="Votre réponse" value="${esc(S.txt)}"><button>Valider</button></form>
-<div class="row"><button data-a="aide">${['Indice 1','Indice 2','Premières lettres','Voir la solution'][s.aide]}</button></div>
+<div class="row"><button data-a="aide">${['Indice 1','Indice 2','Premières lettres','Voir la solution'][s.aide]}</button>${jr?'':'<button data-a="passer">Passer</button>'}</div>
 <p class="c sm">${s.aide>2?'Encore 1 point à gagner':pt(gain(s.aide))+' à gagner'}</p>`)},
 equipes(){return tete('Entre amis')+`<h2>Un lecteur, des équipes, un seul téléphone</h2><p>Le lecteur lit la phrase détournée à voix haute. La première équipe qui retrouve l'original marque 3 points, puis 2 après un indice, puis 1.</p>
 <p>Nombre d'équipes</p><div class="row seg">${[2,3,4].map(n=>`<button data-a="nb:${n}" aria-pressed="${S.nb===n}">${n}</button>`).join('')}</div>
@@ -78,7 +83,7 @@ ${f.aide<2?`<button data-a="indice">Lire l'indice ${f.aide+1}</button>`:''}<div 
 
 // --- Actions ---
 const fin=n=>{const s=S.solo;s.fini=n;S.pts[s.cle]=n;S.txt='';S.msg=''};
-const partie=eq=>({eq:eq.map(n=>({n,s:0})),pile:melange(TOUTES),tour:0,lu:false,aide:0,der:'',avant:null,fin:false});
+const partie=eq=>({eq:eq.map(n=>({n,s:0})),pile:pioche(),tour:0,lu:false,aide:0,der:'',avant:null,fin:false});
 // Chronomètre : on garde l'heure de fin, il reste juste si le téléphone se met en veille.
 const arme=()=>{S.fete.stop=S.chr?Date.now()+S.chr*1000:0};
 const A={
@@ -87,17 +92,18 @@ envoyer(){S.msg='';const dire=m=>{S.msg=m;if(S.vue==='partage')dessine()};
 const copie=()=>{try{navigator.clipboard.writeText(ADRESSE).then(()=>dire('Lien copié, collez-le dans un message.'),()=>dire('Copie impossible : appuyez longuement sur le lien.'))}catch{dire('Copie impossible : appuyez longuement sur le lien.')}};
 if(navigator.share)navigator.share({title:'Volte-Mots',text:'Remets les mots à l\'endroit !',url:ADRESSE}).catch(e=>{if(e.name!=='AbortError')copie()});else copie()},
 jour(){const j=jour();if(S.solo?.cle===j.cle)S.vue='solo';else{ouvre(j.ref,j.cle);if(j.cle in S.pts)S.solo.fini=S.pts[j.cle]}},
-pack(p){const s=S.solo;if(s&&s.fini===null&&s.cle.startsWith(p+'.'))S.vue='solo';else suivante(p)},
-refaire(p){pack(p).e.forEach((_,i)=>delete S.pts[p+'.'+i]);suivante(p)},
+pack(p){suivante(p)},
+passer(){const s=S.solo;suivante(s.liste||s.ref.split('.')[0],s.ref)},
+refaire(p){refs(p).forEach(x=>delete S.pts[x]);suivante(p)},
 aide(){S.msg='';S.etat='';if(S.solo.aide>2)fin(0);else S.solo.aide++},
 nb(n){S.nb=+n},but(n){S.but=+n},chr(n){S.chr=+n},
 lancer(){S.noms=S.noms.map((n,i)=>n.trim()||'Équipe '+(i+1));S.fete=partie(S.noms.slice(0,S.nb));S.vue='fete'},
 revanche(){S.fete=partie(S.fete.eq.map(q=>q.n))},
 stop(){S.fete=null;S.vue='equipes'},
 lire(){S.fete.lu=true;arme()},indice(){S.fete.aide++},
-point(i){const f=S.fete,g=gain(f.aide),sol=enigme(f.pile[f.tour]).e[1];f.avant={s:f.eq.map(q=>q.s),aide:f.aide};
+point(i){const f=S.fete,ref=f.pile[f.tour],g=gain(f.aide),sol=enigme(f.pile[f.tour]).e[1];f.avant={s:f.eq.map(q=>q.s),aide:f.aide};
 if(+i>=0)f.eq[i].s+=g;f.der=(+i>=0?f.eq[i].n+' : +'+g+'. ':'Personne. ')+'C\u2019était « '+sol+' ».';
-f.tour++;f.lu=false;f.aide=0;if(f.eq.some(q=>q.s>=S.but))f.fin=true;else if(f.tour>=f.pile.length){f.pile=melange(TOUTES);f.tour=0;f.avant=null}},
+if(!S.deja.includes(ref))S.deja.push(ref);f.tour++;f.lu=false;f.aide=0;if(f.eq.some(q=>q.s>=S.but))f.fin=true;else if(f.tour>=f.pile.length){f.pile=pioche();f.tour=0;f.avant=null}},
 annuler(){const f=S.fete;f.eq.forEach((q,i)=>q.s=f.avant.s[i]);f.aide=f.avant.aide;f.avant=null;f.der='';f.tour--;f.lu=true;arme()}
 };
 const valider=t=>{const s=S.solo,sol=coupe(enigme(s.ref).e[1]),but=aTrouver(enigme(s.ref).e[1]);
@@ -112,8 +118,12 @@ const dessine=(focus)=>{const y=S.vue;app.innerHTML=V[y]();if(dessine.y!==y)scro
 app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const[a,v]=b.dataset.a.split(':');A[a](v);dessine()});
 app.addEventListener('submit',e=>{e.preventDefault();valider(document.getElementById('rep').value);dessine(true)});
 app.addEventListener('input',e=>{if(e.target.id==='rep'){S.txt=e.target.value;if(S.etat){S.etat='';app.querySelectorAll('.faux,.bon').forEach(x=>x.classList.remove('faux','bon'))}}else if(e.target.dataset.nom)S.noms[e.target.dataset.nom]=e.target.value;garde()});
+// À chaque visite, on repart de l'accueil et l'énigme laissée en plan retourne dans le tas.
+const nouvelleVisite=()=>{if(S.solo&&!S.solo.cle.startsWith('jour'))S.solo=null;if(S.vue!=='fete'||!S.fete)S.vue='accueil';S.msg='';S.txt='';S.etat=''};
+let parti=0;
+document.addEventListener('visibilitychange',()=>{if(document.hidden)parti=Date.now();else if(parti&&Date.now()-parti>6e5&&S.vue!=='fete'){nouvelleVisite();dessine()}});
 const demarre=d=>{let o=d&&d.vue?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}
-if(o&&V[o.vue])S={...vide(),...o};dessine()};
+if(o&&V[o.vue])S={...vide(),...o};if(!(d&&d.vue))nouvelleVisite();dessine()};
 setInterval(()=>{const c=document.getElementById('chr');if(c&&S.fete?.stop)c.textContent=reste()},250);
 const h=window.claude?.hot;h?.snapshot?.(()=>S);
 if(h?.ready)h.ready(demarre);else demarre(h?.data);
