@@ -48,9 +48,9 @@ const carte = (c, k = '', attr = '') => {
 };
 
 // ---------- Accueil ----------
-const HERO = `<svg class="hero" viewBox="0 0 400 290" role="img" aria-label="Un papa loup hurle devant la pleine lune, trois cartes en main">
+const HERO = `<svg class="hero" viewBox="0 0 400 290" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Un papa loup hurle devant la pleine lune, trois cartes en main">
 <circle cx="200" cy="146" r="142" fill="#ffe9a8"/><g fill="#f4d27c"><circle cx="112" cy="80" r="17"/><circle cx="302" cy="120" r="12"/><circle cx="90" cy="172" r="11"/><circle cx="276" cy="48" r="9"/></g>
-<path d="M0 290V236L22 190L44 236L66 200L92 254L330 262L346 206L368 244L384 196L400 230V290Z" fill="#17463c"/>
+<path d="M-500 296V240L-470 200L-440 244L-400 190L-360 240L-320 204L-280 246L-240 192L-200 240L-160 202L-124 246L-84 188L-50 240L-24 206L0 240L22 190L44 236L66 200L92 254L330 262L346 206L368 244L384 196L406 240L430 204L462 246L500 190L540 240L580 202L620 246L660 192L700 240L740 204L780 246L820 190L860 240L900 206V296Z" fill="#17463c"/>
 <path d="M92 290Q96 214 150 196H250Q304 214 308 290Z" fill="#4c5368"/>
 <path d="M124 30L172 66H228L276 30L286 112L306 136L282 146L290 172L258 176Q230 206 200 206Q170 206 142 176L110 172L118 146L94 136L114 112Z" fill="#5d667f"/>
 <path d="M136 50L162 70L140 92ZM264 50L238 70L260 92Z" fill="#f2a0ae"/>
@@ -60,7 +60,7 @@ const HERO = `<svg class="hero" viewBox="0 0 400 290" role="img" aria-label="Un 
 <ellipse cx="200" cy="180" rx="16" ry="20" fill="#24102e"/><path d="M188 188Q200 178 212 188Q208 200 200 200Q192 200 188 188Z" fill="#e2566f"/>
 ${[[136, -15, 1, '3', '#d3172f', '#fff'], [200, 0, 0, '7', '#26233f', '#ffe14d'], [264, 15, 4, '20', '#6a2aa3', '#ffe9a8']].map(([x, r, s, v, f, k]) => `<g transform="translate(${x} ${r ? 252 : 246}) rotate(${r})" color="#fff"><rect x="-31" y="-40" width="62" height="88" rx="10" fill="${s ? '#fffaf0' : '#ffe14d'}" stroke="#24102e" stroke-width="2"/><rect x="-27" y="-36" width="54" height="80" rx="7" fill="${f}"/><text x="-22" y="-12" font-family="Figtree" font-weight="900" font-size="26" fill="${k}">${v}</text><use href="#f${s}" x="-15" y="-4" width="40" height="40"/></g>`).join('')}</svg>`;
 
-const seg = (cle, titre, vals, noms = vals) => `<fieldset><legend>${titre}</legend><div>${vals.map((v, i) => `<button id="${cle}-${v}" data-r="${cle}" data-v="${v}" aria-pressed="${S[cle] === v}">${noms[i]}</button>`).join('')}</div></fieldset>`;
+const seg = (cle, titre, vals, noms = vals) => `<div class="seg" role="group" aria-label="${titre}"><span>${titre}</span><div>${vals.map((v, i) => `<button id="${cle}-${v}" data-r="${cle}" data-v="${v}" aria-pressed="${S[cle] === v}">${noms[i]}</button>`).join('')}</div></div>`;
 
 const ADRESSE = 'https://pierreyvesmk-ops.github.io/volte-mots/papawoo/';
 const MODES = ['Seul', 'Entre amis'];
@@ -73,10 +73,10 @@ const accueil = () => {
   clearTimeout(minuteur); V = null; montre('accueil');
   if (S.nbh > S.n) S.nbh = S.n;
   const enCours = S.G;
-  page(`${TITRE}<p>Refilez vos Woo aux autres, et fuyez le 7 qui vaut 40 points.</p>${HERO}<button id="partage">Partager</button>`,
+  page(`${TITRE}<p>Refilez vos Woo aux autres, et fuyez le 7 qui vaut 40 points.</p>${HERO}`,
     `${seg('mode', 'Jouer', [SEUL, PASSE], MODES)}${seg('n', 'Joueurs', [3, 4, 5, 6, 7, 8])}${S.mode === PASSE ? seg('nbh', 'Humains', [2, 3, 4, 5, 6, 7, 8].filter(x => x <= S.n)) : ''}${seg('manches', 'Manches', [1, 3, 5])}${seg('niveau', 'Robots', [0, 1, 2], NIVEAUX)}
 ${enCours ? '<button class="go" id="reprendre">Reprendre la partie</button>' : ''}
-<div class="duo">${enCours ? '<button class="vert" id="nouvelle">Nouvelle partie</button>' : `<button class="go" id="nouvelle">${S.mode ? 'Continuer' : 'Jouer'}</button>`}<button class="vert" id="aide">Règles</button></div>
+<div class="duo">${enCours ? '<button class="vert" id="nouvelle">Nouvelle</button>' : `<button class="go" id="nouvelle">${S.mode ? 'Continuer' : 'Jouer'}</button>`}<button class="vert" id="aide">Règles</button><button class="vert" id="partage">Partager</button></div>
 ${S.jouees ? `<p class="sm c">Parties gagnées : ${S.gagnees} sur ${S.jouees}</p>` : ''}`);
 };
 
@@ -96,7 +96,7 @@ const dessine = () => {
   if (!V) return;
   if (ecran !== 'jeu') montre('jeu');
   const actif = document.activeElement?.id, F = fini(), P = voile >= 0;
-  $('manche').textContent = `Manche ${V.manche} sur ${V.manches}`;
+  $('manche').textContent = `Manche ${V.manche}/${V.manches}`;
   if (V.phase !== 'ecart' && (V.phase !== 'jeu' || V.tour)) conseil = 0;
   $('cible').innerHTML = V.maudit >= 0 && !roule ? `<span class="cible">${signe(V.maudit)}7 = 40 points</span>` : '';
   const T = M.totaux(V);
@@ -301,7 +301,7 @@ document.addEventListener('click', e => {
     devoiler: () => { moi = voile; voile = -1; V = null; choix = []; conseil = 0; diffuse(); },
     conseiller: () => montreAvis(avis(moi)),
     revoir: () => { const d = V.dernier; $('contenu').innerHTML = `<div class="plis">${d.pli.map(x => `<div>${nom(x.j)}${carte(x.c, x.j === d.g ? 'tetepli' : '')}</div>`).join('')}</div><p class="c">${d.g || partage() ? V.noms[d.g] + ' a' : 'Vous avez'} ramassé ${d.p ? pt(d.p) : 'ce pli, sans aucun point'}.</p>`; $('dernier').showModal(); if (pause()) clearTimeout(minuteur); },
-    partage: () => { $('envoyer').textContent = 'Envoyer le lien'; $('partager').showModal(); },
+    partage: () => { $('envoyer').textContent = 'Envoyer le lien'; $('partager').showModal(); $('partager').scrollTop = 0; },
     fermer3: () => $('partager').close(),
     envoyer: () => { const fait = () => navigator.clipboard?.writeText(ADRESSE).then(() => { b.textContent = 'Lien copié'; }, () => {});
       if (navigator.share) navigator.share({ title: 'Papawoo', text: 'Viens jouer à Papawoo', url: ADRESSE }).catch(x => x.name === 'AbortError' || fait()); else fait(); },

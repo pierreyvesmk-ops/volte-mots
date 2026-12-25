@@ -1,5 +1,5 @@
 // Réseau d'abord pour recevoir les mises à jour ; copie locale si le téléphone est hors ligne.
-const CACHE = 'papawoo-1';
+const CACHE = 'papawoo-2';
 const FICHIERS = ['./', 'index.html', 'moteur.js', 'sons.js', 'jeu.js', 'shrikhand.woff2', 'figtree.woff2', 'manifest.webmanifest', 'icone-180.png', 'icone-192.png', 'icone-512.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(FICHIERS))); });
 self.addEventListener('activate', e => e.waitUntil(clients.claim()));

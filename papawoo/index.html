@@ -14,39 +14,39 @@
 :root{color-scheme:light;--chair:#8f9dff;--ombre:#6d7bee;--noir:#24102e;--blanc:#fffaf0;--ecorce:#17463c;--fonce:#0c2f27;--jaune:#ffe14d;
 --s0:#26233f;--s1:#d3172f;--s2:#0f7a48;--s3:#1565c4;--s4:#6a2aa3;--cw:58px;--ch:86px}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
+html,body{height:100%}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--chair);color:var(--noir);font:600 16px/1.4 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2,.t{font-family:Shrikhand,Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
 h2{font-size:32px}p{margin:0}
-button{font:inherit;color:inherit;border:0;background:none;min-height:44px;cursor:pointer;touch-action:manipulation;border-radius:14px;padding:8px 14px}
+button{-webkit-appearance:none;appearance:none;margin:0;font:inherit;color:inherit;border:0;background:none;min-height:44px;cursor:pointer;touch-action:manipulation;border-radius:14px;padding:8px 14px}
 :focus-visible{outline:3px solid var(--jaune);outline-offset:2px}
 .go{background:var(--jaune);color:var(--noir);font:400 23px/1.1 Shrikhand,Georgia,serif;min-height:56px;padding:10px 26px;box-shadow:0 4px 0 var(--noir)}
 .go:active{transform:translateY(3px);box-shadow:0 1px 0 var(--noir)}.go:disabled{background:#c9c3d6;box-shadow:none;cursor:default}
 .page{height:100%;height:100dvh;display:flex;flex-direction:column}
 .in{width:100%;max-width:560px;margin:auto;padding-inline:18px}
 /* Accueil */
-.bas{flex:none}.haut{min-height:min(230px,34vh);padding-top:calc(22px + env(safe-area-inset-top,0px));text-align:center;flex:1;display:flex;flex-direction:column;justify-content:center}
+.bas{flex:none}.haut{min-height:min(230px,34vh);padding-top:calc(22px + env(safe-area-inset-top,0px));text-align:center;flex:1;margin-bottom:0;display:flex;flex-direction:column}
 .haut h1{font-size:clamp(52px,18vw,92px);color:var(--blanc);line-height:.9;text-shadow:0 4px 0 var(--noir)}
 .haut p{font-size:18px;margin-top:14px;text-wrap:balance}
-.hero{display:block;width:100%;flex:0 1 300px;min-height:0;margin:6px 0 -4px}
-.bas{background:var(--ecorce);color:var(--blanc);border-top:12px solid var(--blanc);padding:16px 0 calc(16px + env(safe-area-inset-bottom,0px))}
+.hero{display:block;width:100%;flex:1 1 200px;min-height:0;margin-top:8px;overflow:visible}
+.bas{background:var(--ecorce);color:var(--blanc);position:relative;padding:16px 0 calc(16px + env(safe-area-inset-bottom,0px))}
 .bas .in{display:grid;gap:12px}
-fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:86px minmax(0,1fr);align-items:center}
-legend{float:left;padding:0}fieldset>div{display:flex;gap:5px}
-fieldset button{flex:1 1 auto;font-size:15px;background:var(--fonce);padding:6px 4px}
-fieldset button[aria-pressed=true]{background:var(--blanc);color:var(--noir);font-weight:800}
+.seg{display:grid;grid-template-columns:86px minmax(0,1fr);align-items:center}
+.seg>div{display:flex;gap:5px}
+.seg button{flex:1 1 auto;font-size:15px;background:var(--fonce);padding:6px 4px}
+.seg button[aria-pressed=true]{background:var(--blanc);color:var(--noir);font-weight:800}
 .duo{display:flex;gap:10px}.duo>*{flex:1}.vert{background:var(--fonce);color:var(--blanc)}
 .sm{font-size:14px}.c{text-align:center}
 .saisies{display:grid;gap:8px}.saisies label{display:grid;grid-template-columns:86px minmax(0,1fr);align-items:center}
 input{font:700 17px/1.2 Figtree,sans-serif;min-height:46px;width:100%;border:0;border-radius:14px;padding:8px 14px;background:var(--blanc);color:var(--noir)}
 .voile{text-align:center;display:grid;gap:14px;justify-items:center}.voile .tete{width:110px;height:110px}
 #main .dos{width:100%;min-height:84px;display:grid;place-items:center}
-.haut{position:relative}#partage{position:absolute;right:14px;bottom:14px;background:var(--noir);color:#fff;font-size:15px}
-#qr{width:min(100%,280px);margin:0 auto 10px}#qr svg{display:block;width:100%}.lien{text-align:center;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+.duo>.go{flex:1.5;padding-inline:6px;font-size:clamp(17px,5.3vw,23px)}.duo>.vert{padding-inline:6px}
+#qr{width:min(100%,280px,38vh);margin:0 auto 10px}#qr svg{display:block;width:100%}.lien{text-align:center;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
 /* Partie */
 #jeu{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
 header{display:flex;align-items:center;gap:10px;padding:calc(6px + env(safe-area-inset-top,0px)) 14px 4px;width:100%;max-width:900px;margin:auto;flex:none}
-header>span{flex:1}header button{background:var(--ombre);color:#fff;font-weight:700;background:var(--noir)}
+header>span{flex:1;white-space:nowrap}header button{background:var(--ombre);color:#fff;font-weight:700;background:var(--noir)}
 .cible{display:inline-flex;align-items:center;gap:6px;background:var(--noir);color:#fff;border-radius:14px;padding:4px 12px 4px 6px;min-height:44px;font-weight:700}
 .cible svg{width:32px;height:32px;padding:4px;background:var(--blanc);border-radius:50%}
 #table{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:8px;padding:4px 10px;width:100%;max-width:900px;margin:auto}
@@ -101,7 +101,7 @@ button.de{min-height:0;animation:saut .6s infinite alternate ease-in-out}
 #cri{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:9;font:400 clamp(64px,22vw,150px)/1 Shrikhand,serif;color:var(--jaune);-webkit-text-stroke:10px var(--noir);paint-order:stroke fill}
 #cri span{animation:cri 1.15s ease-out both}@keyframes cri{0%{transform:scale(.2) rotate(-16deg);opacity:0}25%{transform:scale(1.1) rotate(-7deg);opacity:1}75%{transform:scale(1) rotate(-7deg);opacity:1}to{transform:scale(1.2) rotate(-7deg);opacity:0}}
 .plis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 4px;justify-items:center;margin-bottom:12px;font-size:13px;font-weight:700;text-align:center}.plis .carte{margin:3px auto 0}
-.options{display:grid;gap:8px;margin-bottom:16px}.options fieldset button{background:#e7e1ee;color:var(--noir)}.options fieldset button[aria-pressed=true]{background:var(--noir);color:#fff}
+.options{display:grid;gap:8px;margin-bottom:16px}.options .seg button{background:#e7e1ee;color:var(--noir)}.options .seg button[aria-pressed=true]{background:var(--noir);color:#fff}
 /* Scores */
 .scores{list-style:none;margin:0;padding:0;display:grid;gap:9px;width:100%}
 .scores li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:2px 10px;align-items:center;text-align:left}
@@ -123,6 +123,7 @@ dialog .go{width:100%;margin-top:8px}dialog .vert{width:100%;margin-top:10px;bac
 .rang+.rang{margin-top:calc(46px - var(--ch))}.fond{padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}.score{padding-bottom:9px}.score button{min-height:36px}
 .bas{flex:none}.haut{min-height:min(230px,34vh);padding-top:calc(10px + env(safe-area-inset-top,0px))}.haut h1{font-size:min(14.5vw,58px);white-space:nowrap}.haut p{font-size:16px;margin-top:8px}.bas{padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px))}.bas .in{gap:8px}.bas .go{min-height:50px}
 .scores{gap:3px}.scores .tete{width:30px;height:30px}#table h2+p{display:none}}
+@media(max-width:350px){.seg,.saisies label{grid-template-columns:70px minmax(0,1fr)!important}.seg button{font-size:14px;padding-inline:2px}dialog{padding:16px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -153,7 +154,7 @@ dialog .go{width:100%;margin-top:8px}dialog .vert{width:100%;margin-top:10px;bac
 <li><b>À 7 ou 8 joueurs,</b> on retire les 1 de pique, cœur, trèfle et carreau.</li>
 </ul><button class="go" id="fermer">Continuer</button><button class="vert" id="quitter">Revenir à l'accueil</button></dialog>
 <dialog id="dernier" aria-labelledby="td"><h2 id="td">Dernier pli</h2><div id="contenu"></div><button class="go" id="fermer2">Continuer</button></dialog>
-<dialog id="partager" aria-labelledby="tq"><h2 id="tq">Partager Papawoo</h2><p>Vos amis scannent ce code avec leur appareil photo.</p><div id="qr"><svg role="img" aria-label="QR code vers le jeu" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" class="segno"><path class="qrline" stroke="#24102e" d="M2 2.5h7m1 0h4m2 0h1m1 0h6m1 0h1m2 0h7m-33 1h1m5 0h1m1 0h1m1 0h2m2 0h1m3 0h1m2 0h1m1 0h1m2 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m2 0h2m1 0h3m1 0h1m1 0h3m2 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h5m4 0h3m6 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m1 0h1m4 0h1m2 0h1m4 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m3 0h2m1 0h8m5 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h3m4 0h5m2 0h3m-25 1h1m1 0h2m1 0h3m1 0h2m1 0h1m1 0h5m2 0h1m2 0h1m1 0h1m2 0h1m1 0h2m-33 1h1m1 0h1m1 0h2m2 0h1m1 0h4m2 0h2m1 0h1m2 0h2m2 0h2m1 0h2m1 0h1m-33 1h3m2 0h2m2 0h1m1 0h1m1 0h1m4 0h1m2 0h3m1 0h5m1 0h2m-33 1h2m3 0h1m1 0h5m6 0h1m4 0h1m1 0h1m1 0h1m1 0h1m-30 1h2m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h2m2 0h1m2 0h1m2 0h2m2 0h1m-31 1h3m2 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h2m1 0h1m2 0h1m2 0h2m-31 1h1m4 0h1m3 0h3m6 0h2m1 0h1m1 0h1m1 0h1m1 0h3m-29 1h1m1 0h2m1 0h7m1 0h1m2 0h6m1 0h2m1 0h1m1 0h1m-31 1h2m1 0h1m1 0h2m1 0h1m7 0h1m1 0h1m1 0h3m1 0h3m1 0h3m-31 1h1m3 0h1m3 0h1m3 0h1m2 0h1m2 0h1m1 0h1m2 0h2m1 0h1m1 0h2m1 0h2m-32 1h1m1 0h2m1 0h1m1 0h1m4 0h4m1 0h1m1 0h2m3 0h1m1 0h2m1 0h2m-32 1h1m1 0h2m1 0h1m1 0h3m1 0h1m1 0h2m2 0h1m5 0h4m1 0h1m-29 1h3m3 0h1m2 0h1m1 0h2m2 0h2m3 0h2m3 0h1m3 0h2m1 0h1m-33 1h1m2 0h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h2m1 0h4m1 0h1m2 0h1m2 0h1m2 0h1m-31 1h1m1 0h6m2 0h2m1 0h1m5 0h4m1 0h3m1 0h3m-32 1h4m2 0h2m6 0h1m2 0h2m2 0h1m1 0h2m1 0h1m1 0h1m1 0h2m-33 1h1m1 0h2m1 0h2m1 0h1m2 0h2m1 0h1m2 0h2m3 0h8m1 0h1m-24 1h2m2 0h1m2 0h2m2 0h1m3 0h2m3 0h2m-30 1h7m1 0h3m1 0h1m1 0h1m2 0h4m1 0h3m1 0h1m1 0h1m2 0h1m-32 1h1m5 0h1m1 0h1m3 0h1m3 0h4m1 0h4m3 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h3m1 0h1m2 0h3m1 0h9m1 0h1m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m2 0h2m2 0h1m2 0h1m3 0h1m1 0h1m2 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h3m2 0h3m3 0h2m3 0h2m-28 1h1m5 0h1m3 0h2m1 0h2m2 0h1m2 0h1m1 0h4m1 0h2m3 0h1m-33 1h7m1 0h1m3 0h3m1 0h6m1 0h1m4 0h1m1 0h1"/></svg></div><p class="lien sm">https://pierreyvesmk-ops.github.io/volte-mots/papawoo/</p>
+<dialog id="partager" aria-labelledby="tq"><h2 id="tq" tabindex="-1" autofocus style="outline:0">Partager Papawoo</h2><p>Vos amis scannent ce code avec leur appareil photo.</p><div id="qr"><svg role="img" aria-label="QR code vers le jeu" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" class="segno"><path class="qrline" stroke="#24102e" d="M2 2.5h7m1 0h4m2 0h1m1 0h6m1 0h1m2 0h7m-33 1h1m5 0h1m1 0h1m1 0h2m2 0h1m3 0h1m2 0h1m1 0h1m2 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m2 0h2m1 0h3m1 0h1m1 0h3m2 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h5m4 0h3m6 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m1 0h1m4 0h1m2 0h1m4 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m3 0h2m1 0h8m5 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h3m4 0h5m2 0h3m-25 1h1m1 0h2m1 0h3m1 0h2m1 0h1m1 0h5m2 0h1m2 0h1m1 0h1m2 0h1m1 0h2m-33 1h1m1 0h1m1 0h2m2 0h1m1 0h4m2 0h2m1 0h1m2 0h2m2 0h2m1 0h2m1 0h1m-33 1h3m2 0h2m2 0h1m1 0h1m1 0h1m4 0h1m2 0h3m1 0h5m1 0h2m-33 1h2m3 0h1m1 0h5m6 0h1m4 0h1m1 0h1m1 0h1m1 0h1m-30 1h2m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h2m2 0h1m2 0h1m2 0h2m2 0h1m-31 1h3m2 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h2m1 0h1m2 0h1m2 0h2m-31 1h1m4 0h1m3 0h3m6 0h2m1 0h1m1 0h1m1 0h1m1 0h3m-29 1h1m1 0h2m1 0h7m1 0h1m2 0h6m1 0h2m1 0h1m1 0h1m-31 1h2m1 0h1m1 0h2m1 0h1m7 0h1m1 0h1m1 0h3m1 0h3m1 0h3m-31 1h1m3 0h1m3 0h1m3 0h1m2 0h1m2 0h1m1 0h1m2 0h2m1 0h1m1 0h2m1 0h2m-32 1h1m1 0h2m1 0h1m1 0h1m4 0h4m1 0h1m1 0h2m3 0h1m1 0h2m1 0h2m-32 1h1m1 0h2m1 0h1m1 0h3m1 0h1m1 0h2m2 0h1m5 0h4m1 0h1m-29 1h3m3 0h1m2 0h1m1 0h2m2 0h2m3 0h2m3 0h1m3 0h2m1 0h1m-33 1h1m2 0h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h2m1 0h4m1 0h1m2 0h1m2 0h1m2 0h1m-31 1h1m1 0h6m2 0h2m1 0h1m5 0h4m1 0h3m1 0h3m-32 1h4m2 0h2m6 0h1m2 0h2m2 0h1m1 0h2m1 0h1m1 0h1m1 0h2m-33 1h1m1 0h2m1 0h2m1 0h1m2 0h2m1 0h1m2 0h2m3 0h8m1 0h1m-24 1h2m2 0h1m2 0h2m2 0h1m3 0h2m3 0h2m-30 1h7m1 0h3m1 0h1m1 0h1m2 0h4m1 0h3m1 0h1m1 0h1m2 0h1m-32 1h1m5 0h1m1 0h1m3 0h1m3 0h4m1 0h4m3 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h3m1 0h1m2 0h3m1 0h9m1 0h1m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m2 0h2m2 0h1m2 0h1m3 0h1m1 0h1m2 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h3m2 0h3m3 0h2m3 0h2m-28 1h1m5 0h1m3 0h2m1 0h2m2 0h1m2 0h1m1 0h4m1 0h2m3 0h1m-33 1h7m1 0h1m3 0h3m1 0h6m1 0h1m4 0h1m1 0h1"/></svg></div><p class="lien sm">https://pierreyvesmk-ops.github.io/volte-mots/papawoo/</p>
 <p class="sm">Pour garder l’icône sur iPhone : ouvrir dans Safari, toucher Partager, puis « Sur l’écran d’accueil ».</p><button class="go" id="envoyer">Envoyer le lien</button><button class="vert" id="fermer3">Fermer</button></dialog>
-<script src="moteur.js"></script><script src="sons.js"></script><script src="jeu.js"></script>
+<script src="moteur.js?v=2"></script><script src="sons.js?v=2"></script><script src="jeu.js?v=2"></script>
 </body></html>
