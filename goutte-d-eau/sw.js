@@ -1,6 +1,6 @@
 // Réseau d'abord pour recevoir les mises à jour ; copie locale si le téléphone est hors ligne.
-const PREFIXE = 'goutte-d-eau-', CACHE = PREFIXE + 'aa357997';
-const FICHIERS = ["./", "app.js", "config.js", "figtree.woff2", "goutte.js", "icone-180.png", "icone-192.png", "icone-512.png", "index.html", "manifest.webmanifest", "noyau.js", "qr.svg", "shrikhand.woff2", "sons.js"];
+const PREFIXE = 'goutte-d-eau-', CACHE = PREFIXE + 'feb56fc5';
+const FICHIERS = ["./", "app.js", "config.js", "figtree.woff2", "goutte.js", "icone-180.png", "icone-192.png", "icone-512.png", "index.html", "manifest.webmanifest", "noyau.js", "qr.svg", "qrcode.js", "reseau.js", "shrikhand.woff2", "sons.js"];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(FICHIERS))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(l => Promise.all(l.filter(k => k.startsWith(PREFIXE) && k !== CACHE).map(k => caches.delete(k)))).then(() => clients.claim())));
 self.addEventListener('fetch', e => {

@@ -132,6 +132,7 @@ JEUX.ciel = {
   id: 'ciel', nom: 'Septième Ciel', esprit: 'Flip 7', accroche: 'Encore une carte, ou on s’arrête ? Un doublon et c’est la chute. Sept cartes différentes, et c’est le septième ciel.',
   min: 3, max: 8, n0: 4, sens: 1, departage: true, f0: 1, fins: [{ t: 's', n: 100 }, { t: 's', n: 200 }],
   debut, applique, robot, vue, PAQUET, score,
+  masque: (r, j, G) => { G.pioche = G.pioche.map(() => 0); },
   attend: G => G.r.phase === 'tour' ? [G.r.tour] : G.r.phase === 'cible' ? [G.r.action.j] : [],
   auto: G => G.r.phase === 'auto' ? { ms: G.r.donne ? 520 : 1050, f: () => avance(G) } : null,
   regles: `<p>Le but : marquer le plus de points, en 200 points dans la règle d’origine.</p><ul>

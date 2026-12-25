@@ -40,7 +40,7 @@ const vue = X => {
   const { G, r, moi, U, monTour, cache } = X, k = M.ECART[G.n], gauche = (moi + 1) % G.n, droite = (moi - 1 + G.n) % G.n, fin = r.phase === 'fin';
   const choix = U.choix || [], donne = monTour && r.phase === 'ecart';
   let table, etat = X.dit(r.info);
-  if (r.phase === 'ecart') table = donne ? `<div class="bulle">${X.tete(gauche, 0)}<h2>Donnez ${k} cartes à ${X.nom(gauche)}</h2><p>${X.nom(droite)} vous en donnera ${k} en échange.</p><button class="go" ${act(['e', choix])} ${choix.length === k ? '' : 'disabled'}>Donner ${choix.length} sur ${k}</button></div>` : '<div class="bulle"><h2>Échange des cartes</h2></div>';
+  if (r.phase === 'ecart') table = donne ? `<div class="bulle">${X.tete(gauche, 0)}<h2>Donnez ${k} cartes à ${X.nom(gauche)}</h2><p>${X.nom(droite)} vous en donnera ${k} en échange.</p><button class="go" ${act(['e', choix])} ${choix.length === k ? '' : 'disabled'}>Donner ${choix.length} sur ${k}</button></div>` : `<div class="bulle"><h2>Échange des cartes</h2><p>${X.ligne ? 'Les autres choisissent les cartes à donner.' : ''}</p></div>`;
   else if (r.phase === 'lance') table = `<div class="bulle"><${monTour ? 'button' : 'div'} class="de" ${monTour ? act(['l']) : ''} aria-label="Lancer le dé">${signe(5)}</${monTour ? 'button' : 'div'}><h2>${monTour ? 'À vous de lancer le dé' : X.nom(r.donneur) + ' lance le dé'}</h2></div>`;
   else if (r.phase === 'de') table = `<div class="bulle"><div class="de roule1">${signe(r.maudit)}</div><h2>Le Papawoo est le 7 ${DE[r.maudit]}</h2><p>Il vaut 40 points. ${X.nom(r.donneur)} ${r.donneur === moi && !X.passe ? 'ouvrez' : 'ouvre'} la manche.</p>${monTour ? `<button class="go" ${act(['ok'])}>C’est parti</button>` : ''}</div>`;
   else {
@@ -67,6 +67,7 @@ JEUX.woo = {
   id: 'woo', nom: 'Papawoo', esprit: 'Papayoo', accroche: 'Refilez vos Woo aux autres, et fuyez le 7 désigné par le dé : il vaut 40 points à lui seul.',
   min: 3, max: 8, n0: 4, sens: -1, secret: true, f0: 1, fins: [{ t: 'm', n: 1 }, { t: 'm', n: 3 }, { t: 'm', n: 5 }],
   debut, applique, vue,
+  masque: (r, j, G) => { r.mains = r.mains.map((m, k) => k === j ? m : m.map(() => 0)); r.donnees = r.donnees.map((d, k) => k === j || k === (j - 1 + G.n) % G.n ? d : []); for (const k in r.choix) r.choix[k] = [1]; if (r.phase === 'ecart' || r.phase === 'lance') r.maudit = -1; delete r.reste; delete r.vides; },
   attend: G => { const r = G.r;
     if (r.phase === 'ecart') return serie(G.n).filter(j => G.humains[j] && !r.choix[j]);
     if (r.phase === 'lance') return seul(G) && G.humains[r.donneur] ? [r.donneur] : [];

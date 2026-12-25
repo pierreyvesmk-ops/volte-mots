@@ -37,6 +37,7 @@ button{-webkit-appearance:none;appearance:none;margin:0;font:inherit;color:inher
 .eventail span{position:absolute;left:0;top:0;bottom:0;width:23px;writing-mode:vertical-rl;-webkit-writing-mode:vertical-rl;text-orientation:sideways;transform:rotate(180deg);color:var(--blanc);font:400 15px/23px Shrikhand,serif;text-align:right;padding-bottom:9px;white-space:nowrap}
 .haut h1.long{font-size:clamp(36px,11.4vw,70px)}.affiche{margin:auto;height:min(44vh,58vw,330px);aspect-ratio:2/3;border-radius:16px;border:6px solid var(--blanc);overflow:hidden;box-shadow:0 0 0 2px var(--noir),0 8px 18px rgba(36,16,46,.4);transform:rotate(-4deg)}.affiche svg{display:block;width:100%;height:100%}
 .duo>.go,.duo>.vert{padding-inline:8px}#qr{display:block;width:min(100%,270px,36vh);margin:0 auto 10px}.lien{text-align:center;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+.salon{margin:auto 0;padding-top:12px;display:grid;justify-items:center}.champ{display:grid;gap:4px;width:100%;text-align:left}.code{font:900 25px/1.2 Figtree,sans-serif;letter-spacing:.06em;display:block;user-select:all;-webkit-user-select:all}.qrs{width:min(62vw,30vh,250px);background:#fff;padding:8px}.qrs svg{display:block;width:100%;height:auto}#bandeau{background:var(--noir);color:#fff;text-align:center;padding:6px 14px;font-size:15px;flex:none}
 .bas{background:var(--bas);color:var(--blanc);border-top:9px solid var(--blanc);padding:14px 0 calc(16px + env(safe-area-inset-bottom,0px))}.bas .in{display:grid;gap:11px}
 .acc{min-height:4.2em}.reglage{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;font-size:15px;line-height:1.25}.reglage b{color:var(--jaune);flex:none}
 .seg{display:grid;grid-template-columns:78px minmax(0,1fr);align-items:center;font-size:15px}.seg>div{display:flex;gap:4px}
@@ -138,6 +139,7 @@ dialog{border:0;border-radius:22px;background:var(--blanc);color:var(--noir);wid
 <div id="accueil"></div>
 <div id="jeu" hidden>
 <header><span id="manche"></span><button id="menu">Menu</button></header>
+<p id="bandeau" role="status" hidden></p>
 <main id="table"></main>
 <div id="etat" role="status"></div>
 <div class="fond"><div class="score" id="score"></div><div id="main"></div></div>
@@ -148,6 +150,8 @@ dialog{border:0;border-radius:22px;background:var(--blanc);color:var(--noir);wid
 <dialog id="partager" aria-labelledby="tq"><h2 id="tq" tabindex="-1" autofocus>Partager La Goutte d’Eau</h2><p>Vos amis scannent ce code avec leur appareil photo.</p><img id="qr" src="qr.svg" alt="QR code vers le jeu"><p class="lien sm">https://pierreyvesmk-ops.github.io/volte-mots/goutte-d-eau/</p><p class="sm">Pour garder l’icône sur iPhone : ouvrir ce lien dans Safari, toucher Partager, puis « Sur l’écran d’accueil ».</p><button class="go" id="envoyer">Envoyer le lien</button><button class="vert" id="fermer3">Fermer</button></dialog>
 <script src="config.js"></script>
 <script src="noyau.js"></script>
+<script src="qrcode.js"></script>
+<script src="reseau.js"></script>
 <script src="sons.js"></script>
 <script src="goutte.js"></script>
 <script src="app.js"></script>

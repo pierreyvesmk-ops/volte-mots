@@ -80,6 +80,7 @@ JEUX.goutte = {
   id: 'goutte', nom: 'La Goutte d’Eau', esprit: '6 qui prend', accroche: 'Quatre rangées qui se remplissent. Celui qui pose la sixième carte fait déborder le vase et ramasse tout.',
   min: 2, max: 8, n0: 4, sens: -1, strict: true, secret: true, unite: 'goutte', f0: 2, fins: [{ t: 'm', n: 1 }, { t: 's', n: 33 }, { t: 's', n: 66 }],
   debut, applique, robot, vue, gouttes, poids, ouVa,
+  masque: (r, j) => { r.mains = r.mains.map((m, k) => k === j ? m : m.map(() => 0)); if (r.phase === 'choix') for (const k in r.choix) if (+k !== j) r.choix[k] = 0; delete r.vues; },
   attend: G => G.r.phase === 'choix' ? serie(G.n).filter(j => G.r.choix[j] === undefined) : G.r.phase === 'rangee' ? [G.r.file[0].j] : [],
   auto: G => G.r.phase === 'pose' ? { ms: G.r.neuf ? 1500 : 1000, f: () => { G.r.neuf = false; avance(G); } } : null,
   regles: `<p>Le but : ramasser le moins de gouttes. La partie s’arrête quand quelqu’un dépasse 66 dans la règle d’origine.</p><ul>

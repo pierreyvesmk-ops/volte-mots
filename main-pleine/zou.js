@@ -127,7 +127,7 @@ const carte = (i, k = '', attr = '') => {
 const vue = X => {
   const { G, r, moi, U, monTour, cache } = X, fin = r.phase === 'fin', T = r.tas.at(-1);
   const adv = X.autres.map(j => `<div class="${r.tour === j && !fin ? 'actif' : ''}">${X.tete(j, j === r.gagnant ? 0 : fin ? 40 : 0)}<span class="nom">${X.nom(j)}</span><span class="paq" data-anc="j${j}" aria-label="${cartes(r.mains[j].length)}"><i></i>${r.mains[j].length}</span></div>`).join('');
-  const zou = r.phase === 'zou' && !r.zou.dit, z = zou && G.humains[r.zou.j];
+  const zou = r.phase === 'zou' && !r.zou.dit && !(X.ligne && G.humains[r.zou.j] && r.zou.j !== moi), z = zou && G.humains[r.zou.j];
   const quiCrie = z ? r.zou.j : moi;
   const joker = U.joker >= 0 && monTour, choix = joker || monTour && r.phase === 'couleur';
   let centre;
@@ -157,6 +157,8 @@ JEUX.zou = {
   id: 'zou', nom: 'Zou', esprit: 'Uno', accroche: 'Même couleur ou même chiffre : débarrassez-vous de tout, et criez Zou à l’avant-dernière carte.',
   min: 2, max: 8, n0: 4, sens: 1, secret: true, f0: 2, fins: [{ t: 'm', n: 1 }, { t: 's', n: 200 }, { t: 's', n: 500 }],
   debut, applique, robot, auto, vue, C, valeur, jouable,
+  // Ce que le siège j a le droit de recevoir sur son téléphone.
+  masque: (r, j) => { r.pioche = r.pioche.map(() => 0); delete r.bluff; if (r.phase !== 'fin') r.mains = r.mains.map((m, k) => k === j ? m : m.map(() => -1)); if (r.tour !== j) r.tiree = -1; },
   attend: G => { const r = G.r; return r.phase === 'defi' ? [r.vise] : ['tour', 'piochee', 'couleur'].includes(r.phase) ? [r.tour] : []; },
   regles: `<p>Le but : ne plus avoir de cartes avant les autres. Le plus de points gagne.</p><ul>
 <li><b>À votre tour,</b> posez une carte de la couleur demandée, ou du même chiffre ou symbole que la carte du dessus. Sinon, piochez : si la carte convient, vous pouvez la jouer aussitôt.</li>

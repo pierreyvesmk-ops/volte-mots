@@ -108,6 +108,7 @@ ${tient ? `<div class="tenue">${carte({ i: r.tenue, o: 1 }, 'grande', r.source =
   const main = `<div class="magrille">${g.map((x, p) => { const a = !x ? '' : ouvre && !x.o ? act(['o', p]) : monTour && tient ? act(['e', p]) : ''; return carte(x, `${a ? 'oui' : ''} ${r.der?.j === moi && r.der.p === p ? 'der' : ''}`, a); }).join('')}</div>`;
   let etat = X.dit(r.info);
   if (monTour) etat = { ouvre: `Retournez ${cachees(g).length === 12 ? 'deux cartes' : 'encore une carte'}`, tour: `${r.fini >= 0 ? 'Dernier tour ! ' : ''}À vous : piochez, ou prenez le ${moins(V(haut.i))}`, tenue: r.source === 'p' ? 'Touchez la carte à remplacer, ou jetez' : 'Touchez la carte à remplacer', retourne: 'Retournez une carte cachée' }[r.phase];
+  else if (r.phase === 'ouvre') etat = 'Les autres retournent leurs cartes';
   else if (!etat && !fin) etat = `${X.nom(r.tour)} réfléchit`;
   return { table, main, etat, score: `${moins(score(moi))}` };
 };
@@ -116,6 +117,7 @@ JEUX.rien = {
   id: 'rien', nom: 'Moins Que Rien', esprit: 'Skyjo', accroche: 'Douze cartes cachées devant vous. Échangez-les une à une pour finir avec le moins de points, même sous zéro.',
   min: 2, max: 8, n0: 4, sens: -1, f0: 2, fins: [{ t: 'm', n: 1 }, { t: 's', n: 50 }, { t: 's', n: 100 }],
   debut, applique, robot, vue, PAQUET, visible, cachees,
+  masque: (r, j) => { r.pioche = r.pioche.map(() => 0); r.g = r.g.map((g, k) => g.map((x, p) => x && !x.o ? { i: -(k * 12 + p + 1), o: 0 } : x)); },
   attend: G => { const r = G.r; return r.phase === 'ouvre' ? serie(G.n).filter(j => cachees(r.g[j]).length > 10) : r.phase === 'fin' ? [] : [r.tour]; },
   auto: () => null,
   regles: `<p>Le but : avoir le moins de points. La partie s’arrête quand quelqu’un atteint 100 dans la règle d’origine.</p><ul>
