@@ -1,7 +1,7 @@
 {
 const app=document.getElementById('app'),CLE='remontada-1';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const vide=()=>({vue:'accueil',s:0,g:null,q:null,rep:null,txt:'',res:[],m:{},vu:{},niveau:'normal',son:true,ent:null,tab:null,noms:['Joueur 1','Joueur 2'],theme:'tout',raz:false,maj:0,efface:0});
+const vide=()=>({vue:'accueil',s:0,g:null,q:null,rep:null,txt:'',res:[],m:{},vu:{},f:{},niveau:'normal',son:true,ent:null,tab:null,noms:['Joueur 1','Joueur 2'],theme:'tout',raz:false,maj:0,efface:0});
 let S=vide(),avant=null,fete='';
 
 // --- Voix espagnole du téléphone ---
@@ -12,9 +12,13 @@ const HP='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path 
 const hp=(t,c='son')=>voix()?`<button class="${c}" data-a="dire" data-v="${esc(t)}" aria-label="Écouter">${HP}</button>`:'<span></span>';
 
 // --- Progression : chaque élément monte de 0 à 4 ---
-const outils=()=>({maitrise:id=>S.m[id]||0,voix:S.son&&!!voix(),niveau:S.niveau,vus:Object.keys(S.m)});
-const note=(id,bon)=>{S.m[id]=bon?Math.min(4,(S.m[id]||0)+1):Math.max(0,(S.m[id]||0)-2);S.vu[id]=Date.now()};
+// Un élément au niveau 0 a été raté : c'est une dette, même dans une ancienne sauvegarde.
+const dette=id=>S.f[id]||(S.m[id]===0?DETTE:0);
+const aRevoir=()=>Object.keys(S.m).filter(i=>TOUT[i]&&dette(i)).length;
+const outils=()=>({maitrise:id=>S.m[id]||0,dette,echu:id=>echu(S.m[id]||0,S.vu[id]||0,Date.now()),voix:S.son&&!!voix(),niveau:S.niveau,vus:Object.keys(S.m)});
+const note=(id,bon)=>{const[n,d]=apres(S.m[id]||0,dette(id),bon);S.m[id]=n;if(d)S.f[id]=d;else delete S.f[id];S.vu[id]=Date.now()};
 const acquis=()=>Object.keys(S.m).filter(i=>i[0]==='w'&&S.m[i]>=2).length;
+const MAX=ETAPES.length*3;
 const TOTAL=MOTS.flat().length;
 const pl=(n,m)=>n+' '+m+(n>1?'s':'');
 
@@ -62,11 +66,11 @@ const RES=r=>r?`<span class="res ${bareme(...r)===3?'v':bareme(...r)?'':'d'}">${
 const suivant=()=>{const i=ETAPES.findIndex((_,i)=>!S.res[i]||bareme(...S.res[i])<3);return i<0?0:i};
 const accueil=()=>{const c=classement(S.res),n=suivant(),e=ETAPES[n],enCours=S.g&&!fini(S.g);
 return`<h1>La Remontada</h1>${hero}
-<div class="pts"><span class="t">${c.pts}</span><b>${c.pts>1?'points':'point'} au championnat, sur 36</b><span>${c.v} V, ${c.n} N, ${c.d} D · ${pl(acquis(),'mot')} acquis sur ${TOTAL}</span></div>
+<div class="pts"><span class="t">${c.pts}</span><b>${c.pts>1?'points':'point'} au championnat, sur ${MAX}</b><span>${c.v} V, ${c.n} N, ${c.d} D · ${pl(acquis(),'mot')} acquis sur ${TOTAL}</span></div>
 ${enCours?`<button class="go" data-a="reprendre">Reprendre à ${ETAPES[S.g.s].ville}<small>${S.g.nous}-${S.g.eux}, ${minute(S.g)}e minute</small></button>`:`<button class="go" data-a="ville" data-v="${n}">Jouer à ${e.ville}<small>${e.theme}</small></button>`}
-<div class="row"><button data-a="tirs">Tirs au but à deux</button><button data-a="entraine">Entraînement</button></div>
-<div class="carte regle"><p class="t">La règle</p><p>Vous êtes mené 0-1. Une bonne réponse fait avancer le ballon d’un cran, une erreur le fait reculer. Trois crans d’avance et c’est but. Victoire 3 points, nul 1, défaite 0.</p></div>
-<h2>Le calendrier</h2><ol class="liste">${ETAPES.map((e,i)=>`<li><button data-a="ville" data-v="${i}"><div><span class="t">${e.ville}</span>${e.theme}</div>${RES(S.res[i])}</button></li>`).join('')}</ol>
+<div class="row"><button data-a="tirs">Tirs au but à deux</button><button data-a="entraine">Entraînement${aRevoir()?`<br><span class="sm">${aRevoir()} à revoir</span>`:''}</button></div>
+<div class="carte regle"><p class="t">La règle</p><p>Vous êtes mené 0-1. Une bonne réponse fait avancer le ballon d’un cran, une erreur le fait reculer. Trois crans d’avance et c’est but. Victoire 3 points, nul 1, défaite 0. Vos erreurs reviennent plus souvent, jusqu’à ce qu’elles soient sues.</p></div>
+<h2>Le calendrier</h2><ol class="liste">${ETAPES.map((e,i)=>`${i===SUITE?'<li><h2 class="suite">Kiné du sport et terrain</h2></li>':''}<li><button data-a="ville" data-v="${i}"><div><span class="t">${e.ville}</span>${e.theme}</div>${RES(S.res[i])}</button></li>`).join('')}</ol>
 ${enLigne&&!installee?'<button data-a="partage">Installer l’icône ou partager le jeu</button>':'<button data-a="partage">Partager le jeu</button>'}
 <h2>Réglages</h2><p id="garde">${PHRASE[compte.etat]}</p><button data-a="reprise">Reprendre mon avancée ailleurs</button><p>Niveau</p><div class="row seg">${[['normal','Amateur'],['pro','Pro']].map(([v,t])=>`<button data-a="niveau" data-v="${v}" aria-pressed="${S.niveau===v}">${t}</button>`).join('')}</div>
 <p class="sm">${S.niveau==='pro'?'Pro : plus de mots à écrire vous-même, et une erreur coûte deux crans.':'Amateur : surtout des choix multiples, et une erreur coûte un cran.'} Le niveau s’applique au prochain match.</p>
@@ -74,7 +78,7 @@ ${enLigne&&!installee?'<button data-a="partage">Installer l’icône ou partager
 ${voix()?'':'<p class="sm">Aucune voix espagnole trouvée sur cet appareil : le jeu fonctionne sans les questions d’écoute.</p>'}
 ${S.raz?`<div class="carte"><p>Effacer tous vos points et vos mots acquis ? C’est définitif.</p><div class="row" style="margin-top:10px"><button data-a="raz" data-v="oui" style="background:var(--x);color:#fff">Tout effacer</button><button data-a="raz" data-v="non" style="background:var(--c)">Annuler</button></div></div>`:'<button class="lien" data-a="raz" data-v="?">Remise à zéro</button>'}`};
 const retour='<button data-a="accueil">Accueil</button>';
-const vestiaire=()=>{const e=ETAPES[S.s];return`<div class="top">${retour}<span>Match ${S.s+1} sur 12</span></div><h2>${e.ville}, ${e.theme.toLowerCase()}</h2>
+const vestiaire=()=>{const e=ETAPES[S.s];return`<div class="top">${retour}<span>Match ${S.s+1} sur ${ETAPES.length}</span></div><h2>${e.ville}, ${e.theme.toLowerCase()}</h2>
 <div class="carte regle"><p class="t">${e.regle[0]}</p><p>${e.regle[1]}</p></div>
 <button class="go" data-a="coup">Coup d’envoi</button><p>Les mots du match, à relire avant d’entrer sur le terrain :</p>
 <ul class="carte mots">${MOTS[S.s].map(m=>`<li><b lang="es">${esc(m.es)}</b><span>${esc(m.fr)}</span>${hp(m.es)}</li>`).join('')}</ul>`};
@@ -99,12 +103,12 @@ const match=()=>{const g=S.g,e=ETAPES[g.s];return`<div class="top">${retour}<spa
 <div class="tab"><div class="s"><span>Vous</span><span class="t">${g.nous} - ${g.eux}</span><span>${e.ville}</span></div>${terrain(S.rep?.ou??g.pos)}</div>${corps()}`};
 const finMatch=()=>{const g=S.g,p=bareme(g.nous,g.eux),c=classement(S.res);return`<p class="c fin">Coup de sifflet final à ${ETAPES[g.s].ville}</p><p class="t c grand">${g.nous} - ${g.eux}</p><h2 class="c">${p===3?'¡Remontada!':p?'Match nul':'Défaite'}</h2>
 <p class="c">${g.bon} ${g.bon>1?'bonnes réponses':'bonne réponse'} sur ${ACTIONS}</p>
-<div class="pts"><span class="t">+${p}</span><b>${p>1?'points':'point'} pour ce match</b><span>${c.pts} sur 36 au championnat${p<3||c.pts?'. Seul votre meilleur résultat par ville compte.':''}</span></div>
+<div class="pts"><span class="t">+${p}</span><b>${p>1?'points':'point'} pour ce match</b><span>${c.pts} sur ${MAX} au championnat${p<3||c.pts?'. Seul votre meilleur résultat par ville compte.':''}</span></div>
 ${g.revoir.length?`<h2>À revoir</h2><ul class="carte mots">${g.revoir.map(id=>{const x=TOUT[id],es=x.es||x.ph.replace('_',x.ch[0]);return`<li><b lang="es">${esc(es)}</b><span>${esc(x.fr)}</span>${hp(es)}</li>`}).join('')}</ul>`:'<p class="c">Aucune erreur, bravo.</p>'}
 <button class="go" data-a="${p===3?'prochain':'revanche'}">${p===3?'Match suivant':'Jouer la revanche'}</button>${retour}`};
 const entrainement=()=>{const e=S.ent;if(!e)return`<div class="top">${retour}</div><h2>Entraînement</h2><div class="carte"><p>L’entraînement reprend les mots et les phrases que vous avez ratés ou peu vus. Jouez d’abord un match pour en avoir à travailler.</p></div><button class="go" data-a="ville" data-v="${suivant()}">Aller au match</button>`;
 if(e.t>=e.ids.length)return`<p class="c fin">Entraînement terminé</p><p class="t c grand">${e.bon}/${e.ids.length}</p><p class="c">${pl(acquis(),'mot')} acquis sur ${TOTAL}. Un mot est acquis après deux bonnes réponses de suite.</p><button class="go" data-a="entraine">Encore une série</button>${retour}`;
-return`<div class="top">${retour}<span>Question ${e.t+1} sur ${e.ids.length}</span></div><div class="pts"><span class="t">${e.bon}</span><b>${e.bon>1?'bonnes réponses':'bonne réponse'}</b><span>Vos mots les plus fragiles d’abord</span></div>${corps()}`};
+return`<div class="top">${retour}<span>Question ${e.t+1} sur ${e.ids.length}</span></div><div class="pts"><span class="t">${e.bon}</span><b>${e.bon>1?'bonnes réponses':'bonne réponse'}</b><span>Les erreurs d’abord, puis les plus fragiles</span></div>${corps()}`};
 const prepa=()=>`<div class="top">${retour}</div><h2>Tirs au but</h2><p>Passez-vous le téléphone. Bonne réponse, but ; erreur, arrêt du gardien. Cinq tirs chacun, puis mort subite.</p>
 ${[0,1].map(i=>`<label>${i?'Deuxième':'Premier'} tireur<input id="n${i}" maxlength="14" autocomplete="off" value="${esc(S.noms[i])}"></label>`).join('')}
 <label>Thème<select id="theme"><option value="tout">Tout mélanger</option>${ETAPES.map((e,i)=>`<option value="${i}" ${S.theme==i?'selected':''}>${e.theme}</option>`).join('')}</select></label>
@@ -179,7 +183,7 @@ suite(){if(S.vue==='match'){if(fini(S.g)){const g=S.g;S.res[g.s]=meilleur(S.res[
 else if(S.vue==='entrainement'){S.ent.t++;S.q=S.rep=null;if(S.ent.t<S.ent.ids.length)pose(question(S.ent.ids[S.ent.t],outils()))}
 else{S.rep=null;if(vainqueur(S.tab.t)===null)tirage();else S.q=null}},
 prochain(){S.g=null;S.s=suivant();S.vue='vestiaire'},revanche(){A.coup()},
-entraine(){const ids=Object.keys(S.m).filter(i=>TOUT[i]).sort((a,b)=>S.m[a]-S.m[b]||S.vu[a]-S.vu[b]).slice(0,10);S.ent=ids.length?{ids,t:0,bon:0}:null;S.vue='entrainement';if(ids.length)pose(question(ids[0],outils()))},
+entraine(){const ids=Object.keys(S.m).filter(i=>TOUT[i]).sort((a,b)=>dette(b)-dette(a)||S.m[a]-S.m[b]||S.vu[a]-S.vu[b]).slice(0,10);S.ent=ids.length?{ids,t:0,bon:0}:null;S.vue='entrainement';if(ids.length)pose(question(ids[0],outils()))},
 tirs(){S.vue='prepa'},
 tire(){const n=[0,1].map(i=>document.getElementById('n'+i)?.value.trim());if(n[0]!==undefined){const neuf=n.map((x,i)=>x||'Joueur '+(i+1));if(neuf.join('|')!==S.noms.join('|'))S.tab=null;S.noms=neuf;S.theme=document.getElementById('theme').value}
 S.tab={t:[[],[]],qui:0,vic:S.tab?.vic||[0,0],deja:S.tab?.deja||[]};S.vue='tirs';tirage()},

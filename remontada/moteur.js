@@ -47,17 +47,23 @@ const simple=id=>id[0]==='w'?qcm(id,Math.random()<.5?'es':'fr'):trou(id);
 
 // --- Match : 15 actions, le ballon avance ou recule, but au troisième cran ---
 const ACTIONS=15,BUT=3;
-const priorite=(ids,o)=>melange(ids).sort((a,b)=>o.maitrise(a)-o.maitrise(b));
+// Un élément raté a une dette : il revient dans les matchs suivants, même dans une autre ville, jusqu'à être réussi trois fois.
+// Un élément su revient après 1, 3, 7 puis 21 jours.
+const DETTE=3,DELAIS=[0,1,3,7,21];
+const apres=(n,d,bon)=>bon?[Math.min(4,n+1),Math.max(0,d-1)]:[Math.max(0,n-2),DETTE];
+const echu=(n,vu,la)=>la-vu>=DELAIS[n]*864e5;
+const priorite=(ids,o)=>melange(ids).sort((a,b)=>o.dette(b)-o.dette(a)||o.maitrise(a)-o.maitrise(b));
 const nouveauMatch=(s,o)=>{
-const rappel=priorite(o.vus.filter(id=>TOUT[id]&&TOUT[id].s!==s),o).slice(0,2);
+const ailleurs=o.vus.filter(id=>TOUT[id]&&TOUT[id].s!==s),rates=priorite(ailleurs.filter(o.dette),o).slice(0,4);
+const rappel=[...rates,...priorite(ailleurs.filter(id=>!o.dette(id)&&o.echu(id)),o).slice(0,Math.max(0,2-rates.length))];
 const mots=priorite(MOTS[s].map(x=>x.id),o).slice(0,9-rappel.length);
 const tr=priorite(TROUS[s].map(x=>x.id),o).slice(0,3),ph=priorite(PHRASES[s].map(x=>x.id),o).slice(0,3);
 return{s,plan:[mots[0],mots[1],...melange([...mots.slice(2),...rappel,...tr,...ph])],t:0,pos:0,nous:0,eux:1,rate:[],revoir:[],bon:0,niveau:o.niveau}};
-// Une erreur revient trois actions plus tard, plus simple si c'est un mot.
+// Une erreur revient trois actions plus tard, plus simple si c'est un mot, puis une seconde fois une fois corrigée.
 const prochaine=(g,o)=>{const i=g.rate.findIndex(r=>r.t<=g.t);
 if(i>=0){const id=g.rate.splice(i,1)[0].id;return id[0]==='w'?simple(id):question(id,o)}return question(g.plan.shift(),o)};
 const action=(g,id,bon)=>{g.t++;let ev=bon?'avance':'recule';
-if(bon){g.bon++;g.pos++}else{g.pos-=g.niveau==='pro'?2:1;if(!g.revoir.includes(id))g.revoir.push(id);g.rate.push({id,t:g.t+2})}
+if(bon){g.bon++;g.pos++;g.sur??=[];if(g.revoir.includes(id)&&!g.sur.includes(id)){g.sur.push(id);g.rate.push({id,t:g.t+4})}}else{g.pos-=g.niveau==='pro'?2:1;if(!g.revoir.includes(id))g.revoir.push(id);g.rate.push({id,t:g.t+2})}
 if(g.pos>=BUT){g.nous++;g.pos=0;ev='but'}else if(g.pos<=-BUT){g.eux++;g.pos=0;ev='encaisse'}
 return ev};
 const fini=g=>g.t>=ACTIONS;
@@ -71,10 +77,10 @@ const classement=res=>res.reduce((c,r)=>{if(r){const p=bareme(...r);c.pts+=p;c.j
 // Réunir deux sauvegardes : la plus récente donne l'écran, et chaque ville et chaque mot gardent leur meilleur ou dernier état.
 // « efface » est la date de la dernière remise à zéro : ce qui est plus ancien ne revient pas.
 const reunir=(a,b)=>{if(!a||!b)return a||b;
-const[n,v]=(b.maj||0)>(a.maj||0)?[b,a]:[a,b],efface=Math.max(n.efface||0,v.efface||0),res=[],m={},vu={};
+const[n,v]=(b.maj||0)>(a.maj||0)?[b,a]:[a,b],efface=Math.max(n.efface||0,v.efface||0),res=[],m={},vu={},f={};
 for(const x of [v,n]){if((x.efface||0)===efface)(x.res||[]).forEach((y,i)=>{if(y)res[i]=meilleur(res[i],y)});
-for(const id in x.m||{}){const t=x.vu?.[id]||0;if(t>=efface&&t>=(vu[id]||0)){m[id]=x.m[id];vu[id]=t}}}
-return{...n,efface,res,m,vu}};
+for(const id in x.m||{}){const t=x.vu?.[id]||0;if(t>=efface&&t>=(vu[id]||0)){m[id]=x.m[id];vu[id]=t;if(x.f?.[id])f[id]=x.f[id];else delete f[id]}}}
+return{...n,efface,res,m,vu,f}};
 
 // Code de reprise : « R1 », les résultats par ville, puis un chiffre par élément, ville après ville.
 const ORDRE=ETAPES.flatMap((_,s)=>[...MOTS[s],...PHRASES[s],...TROUS[s]].map(x=>x.id));
@@ -90,4 +96,4 @@ const vainqueur=t=>{const[a,b]=t.map(x=>x.filter(Boolean).length),[m,n]=t.map(x=
 if(m<=5&&n<=5){if(a>b+5-n)return 0;if(b>a+5-m)return 1;return null}
 return m===n&&a!==b?(a>b?0:1):null};
 const tireur=t=>t[0].length===t[1].length?0:1;
-if(typeof module!=='undefined')module.exports={ETAPES,MOTS,PHRASES,TROUS,TOUT,juge,jetons,ordre,qcm,question,simple,piege,nouveauMatch,prochaine,action,fini,minute,bareme,meilleur,classement,reunir,versCode,deCode,vainqueur,tireur,ACTIONS,leurres};
+if(typeof module!=='undefined')module.exports={ETAPES,MOTS,PHRASES,TROUS,TOUT,juge,jetons,ordre,apres,echu,DETTE,qcm,question,simple,piege,nouveauMatch,prochaine,action,fini,minute,bareme,meilleur,classement,reunir,versCode,deCode,vainqueur,tireur,ACTIONS,leurres};

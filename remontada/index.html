@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta property="og:title" content="La Remontada"><meta property="og:description" content="Un jeu pour apprendre l'espagnol, un match après l'autre."><meta property="og:image" content="https://pierreyvesmk-ops.github.io/volte-mots/remontada/thumb.png">
 <meta name="apple-mobile-web-app-title" content="La Remontada">
-<meta name="claude:search" content="Un jeu pour apprendre l'espagnol quand on parle français : chaque bonne réponse fait avancer le ballon vers le but. Douze matchs dans douze villes, des tirs au but à deux joueurs, un entraînement sur les mots ratés et un classement en points. Affiche jaune et prune avec un taureau footballeur. Quiz de vocabulaire et de grammaire espagnole.">
+<meta name="claude:search" content="Un jeu pour apprendre l'espagnol quand on parle français : chaque bonne réponse fait avancer le ballon vers le but. Vingt matchs dans vingt villes, dont huit sur la kiné du sport, le rugby, le basket et le handball, des tirs au but à deux joueurs, un entraînement sur les mots ratés et un classement en points. Affiche jaune et prune avec un taureau footballeur. Quiz de vocabulaire et de grammaire espagnole.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffc21a">
 <style>
@@ -28,7 +28,7 @@ input,select{background:var(--w);padding:8px 14px;width:100%;font-size:18px}
 .go{font:400 20px/1.15 Bowlby,Impact,sans-serif;background:var(--r);color:var(--w);min-height:60px;width:100%;box-shadow:0 5px 0 var(--n)}
 .go small{display:block;font:600 15px/1.3 Figtree,sans-serif}
 .go:disabled{background:#8d6a7f;box-shadow:none}
-.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}
+.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}.row>button{align-self:stretch}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px}.top button{min-height:44px}
 .c{text-align:center}.fin{margin-top:auto}
 .hero{display:block;width:calc(100% + 32px);max-width:none;margin:-4px -16px 0;aspect-ratio:400/270}
@@ -72,7 +72,7 @@ input,select{background:var(--w);padding:8px 14px;width:100%;font-size:18px}
 .p{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}.p span{width:22px;height:22px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center;font:800 14px/1 Figtree,sans-serif}
 .p .o{background:var(--v)}.p .n{background:var(--x)}
 .grand{font-size:clamp(58px,20vw,88px)!important}
-.sm{font-size:15px}.qr{display:block;width:min(100%,260px);margin:10px auto}.copiable{overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}.etapes{margin:0;padding-left:38px}
+.suite{padding-top:14px}.sm{font-size:15px}.qr{display:block;width:min(100%,260px);margin:10px auto}.copiable{overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}.etapes{margin:0;padding-left:38px}
 @keyframes but{0%{opacity:0;transform:scale(.4) rotate(-8deg)}25%,70%{opacity:1;transform:scale(1) rotate(-4deg)}100%{opacity:0;transform:scale(1.15)}}
 @media(prefers-reduced-motion:reduce){.balle{transition:none}.but{animation:none;display:none}}
 </style></head><body><main id="app"></main>
