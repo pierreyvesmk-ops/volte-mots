@@ -252,8 +252,8 @@ const Ligne = (() => {
   const absent = j => actif() && (L.hote ? j > 0 && G.humains[j] && !!L.gens[j - 1]?.parti : !!L.absents?.[j]);
   const adresse = () => APPLI.adresse.replace(/^https:.*volte-mots/, location.hostname === 'localhost' ? location.origin : '$&') + '#' + L.code;
   const retiens = () => { const t = Date.now();
-    if (L.etat === 'salon') { if (L.hote) { S.ligne = { hote: true, salon: true, code: L.code, jeu: S.jeu, gens: L.gens.map(({ id, nom }) => ({ id, nom })), t }; garde(); } return; }
-    S.ligne = L.etat === 'jeu' && !(G.scores && partieFinie(G)) ? { hote: L.hote, code: L.code, G: L.hote ? G : null, gens: L.gens.map(({ id, nom }) => ({ id, nom })), t } : null; garde(); };
+    if (L.etat === 'salon') { if (L.hote) { S.ligne = { hote: true, salon: true, code: L.code, jeu: S.jeu, gens: L.gens.map(({ id, nom, fait }) => ({ id, nom, fait })), t }; garde(); } return; }
+    S.ligne = L.etat === 'jeu' && !(G.scores && partieFinie(G)) ? { hote: L.hote, code: L.code, G: L.hote ? G : null, gens: L.gens.map(({ id, nom, fait }) => ({ id, nom, fait })), t } : null; garde(); };
   const page = (titre, haut, bas) => { montre('salon'); $('accueil').innerHTML = `<div class="haut in"><h1 class="long">${titre}</h1><div class="salon">${haut}</div></div><div class="bas"><div class="in">${bas}</div></div>`; };
   const pasIci = () => page('En ligne', `<div class="bulle"><p>Pour jouer chacun sur son téléphone, ouvrez l’adresse publique du jeu.</p><p class="lien"><a href="${APPLI.adresse}" target="_blank" rel="noopener">${APPLI.adresse}</a></p></div>`, '<button class="vert" id="partir">Retour</button>');
   const champs = code => `<div class="bulle"><label class="champ">Votre prénom<input id="monnom" value="${propre(S.noms[0])}" maxlength="12" autocomplete="off" placeholder="Prénom"></label>${code === null ? '' : `<label class="champ">Code de la partie<input id="lecode" value="${code}" maxlength="6" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="6 caractères"></label>`}<p class="sm" id="souci" role="status"></p></div>`;
@@ -268,30 +268,34 @@ const Ligne = (() => {
     L = { hote: L.hote, code: c, nom: n, gens: [], etat: 'salon', on: false }; branche(); salon();
   };
   const branche = () => {
-    const l = L; l.lien = Reseau.ouvre(l.code, l.hote ? 'h' : S.id, m => { if (L === l) (l.hote ? deInvite : deHote)(m); }, on => { if (L === l && l.on !== on) { l.on = on; if (l.etat === 'salon') salon(); else bandeau(); if (on && !l.hote) salue(); if (on && l.hote) tous(); } });
-    l.bat = setInterval(battement, 4000);
+    const l = L; l.lien = Reseau.ouvre(l.code, l.hote ? 'h' : S.id, m => { if (L === l) (l.hote ? deInvite : deHote)(m); }, nb => { if (L !== l) return; const on = nb > 0; l.nb = nb; if ($('relais')) $('relais').textContent = relais(); if (l.on !== on) { l.on = on; if (l.etat === 'salon') salon(); else bandeau(); if (on && !l.hote) salue(); if (on && l.hote) tous(); } });
+    l.entendu = Date.now(); l.bat = setInterval(battement, 4000);
     navigator.wakeLock?.request('screen').then(x => { veille = x; }, () => {});
   };
+  const relais = () => L.on ? `Connexion : ${L.nb} serveur${L.nb > 1 ? 's' : ''} sur ${Reseau.total}.` : '';
+  // Une liaison peut mourir sans prévenir (passage du Wi-Fi à la 4G) : après un long silence, on la vérifie.
+  const verifie = t => { if (t - L.entendu > 10000 && t - (L.verif || 0) > 12000) { L.verif = t; L.lien.reveille(); } };
   const salue = () => L.lien.envoie('h', { t: 'salut', id: S.id, nom: L.nom, v: L.v || 0, act: L.act });
   const battement = () => {
-    if (!L.hote) { salue(); return bandeau(); }
+    if (!L.hote) { verifie(Date.now()); salue(); return bandeau(); }
     let bouge = false; const t = Date.now(), dors = t - (L.bt || t) > 12000; L.bt = t;
+    if (L.gens.some(g => !g.parti)) verifie(t);
     if (dors) for (const g of L.gens) g.vu = t; // Ce téléphone sortait de veille : les autres ne sont pas absents pour autant.
     for (const g of L.gens) { const p = t - g.vu > (L.etat === 'jeu' ? ABSENCE : 15000); if (p !== !!g.parti) { g.parti = p; bouge = true; } }
-    if (L.etat === 'salon') { if (bouge) { L.gens = L.gens.filter(g => !g.parti); salon(); tous(); } } else if (bouge) avance();
+    if (L.etat === 'salon') { if (bouge) { L.gens = L.gens.filter(g => !g.parti); salon(); tous(); } } else if (bouge) avance(); else bandeau();
   };
   const bandeau = () => { // Prévient quand la connexion ou l'arbitre manque.
-    const muet = L && !L.hote && L.etat === 'jeu' && L.entendu && Date.now() - L.entendu > 15000, t = !L || L.etat !== 'jeu' ? '' : !L.on ? 'Connexion perdue, nouvel essai…' : muet ? `${G.noms[0]} ne répond plus. La partie reprendra à son retour.` : '';
+    const muet = L && !L.hote && L.etat === 'jeu' && Date.now() - L.entendu > 15000, loin = L?.hote && L.etat === 'jeu' && !G.scores && L.gens.find((g, i) => !g.parti && Date.now() - g.vu > 15000 && J().attend(G).includes(i + 1)), t = !L || L.etat !== 'jeu' ? '' : !L.on ? 'Connexion perdue, nouvel essai…' : muet ? `${G.noms[0]} ne répond plus. La partie reprendra à son retour.` : loin ? `${loin.nom} ne répond plus. Un robot va bientôt jouer à sa place.` : '';
     $('bandeau').textContent = t; $('bandeau').hidden = !t;
   };
 
   const salon = () => {
     if (L.hote) retiens();
     const R = reg(), j = JEUX[S.jeu], total = L.hote ? L.gens.length + 1 : 0;
-    if (!L.hote) return page('Rejoindre', `<div class="bulle"><h2>${L.refus || (L.liste ? JEUX[L.jeu]?.nom || L.titre : L.on ? 'On cherche la partie' : 'Connexion')}</h2>${L.liste ? `<p>${L.liste.join(', ')}</p><p class="sm">${L.liste[0]} va lancer la partie. Gardez cet écran ouvert.</p>` : L.refus ? '' : `<p class="sm">Code ${L.code}. ${L.on ? 'Votre ami doit garder le jeu ouvert à l’écran. Si rien ne vient, vérifiez le code.' : 'Il faut internet.'}</p>`}</div>`, '<button class="vert" id="partir">Quitter</button>');
+    if (!L.hote) return page('Rejoindre', `<div class="bulle"><h2>${L.refus || (L.liste ? JEUX[L.jeu]?.nom || L.titre : L.on ? 'On cherche la partie' : 'Connexion')}</h2>${L.liste ? `<p>${L.liste.join(', ')}</p><p class="sm">${L.liste[0]} va lancer la partie. Gardez cet écran ouvert.</p>` : L.refus ? '' : `<p class="sm">Code ${L.code}. ${L.on ? 'Votre ami doit garder le jeu ouvert à l’écran. Si rien ne vient, vérifiez le code.' : 'Il faut internet.'}</p><p class="sm" id="relais">${relais()}</p>`}</div>`, '<button class="vert" id="partir">Quitter</button>');
     const q = qrcode(0, 'M'); q.addData(adresse()); q.make();
     const pret = L.on && L.gens.length;
-    page(j.nom, `<div class="bulle"><p>Vos amis touchent le lien et arrivent dans la partie.</p><button class="${pret ? 'vert' : 'go'}" id="inviter">Envoyer le lien</button><p class="sm">À côté de vous, ils peuvent scanner :</p><div class="qrs" role="img" aria-label="QR code pour rejoindre la partie">${q.createSvgTag({ scalable: true, margin: 0 })}</div><p class="sm">Sans le lien, code : <strong class="code">${L.code}</strong></p></div>`,
+    page(j.nom, `<div class="bulle"><p>Vos amis touchent le lien et arrivent dans la partie.</p><button class="${pret ? 'vert' : 'go'}" id="inviter">Envoyer le lien</button><p class="sm">À côté de vous, ils peuvent scanner :</p><div class="qrs" role="img" aria-label="QR code pour rejoindre la partie">${q.createSvgTag({ scalable: true, margin: 0 })}</div><p class="sm">Sans le lien, code : <strong class="code">${L.code}</strong></p><p class="sm" id="relais">${relais()}</p></div>`,
       `<p class="c" role="status"><b>${total} connecté${total > 1 ? 's' : ''} :</b> ${[L.nom, ...L.gens.map(g => g.nom)].join(', ')}</p><p class="sm c">${!L.on ? 'Connexion en cours. Il faut internet.' : !L.gens.length ? 'Après l’envoi, revenez ici et gardez cet écran ouvert.' : `Partie à ${Math.max(R.n, total)}, en ${libFin(j.fins[R.f], S.jeu)}.${R.n > total ? ` ${R.n - total} robot${R.n - total > 1 ? 's' : ''} pour compléter.` : ''}`}</p><div class="duo"><button class="go" id="demarrer" ${pret ? '' : 'disabled'}>${L.gens.length ? 'Lancer la partie' : 'On attend vos amis'}</button><button class="vert" id="partir">Annuler</button></div>`);
   };
   const demarre = () => {
@@ -308,12 +312,29 @@ const Ligne = (() => {
   const envoieA = g => { const k = L.gens.indexOf(g) + 1; L.lien.envoie(g.id, L.etat === 'jeu' ? { t: 'etat', v: L.v, moi: k, G: pour(k), absents: serie(G.n).map(absent), fait: g.fait } : { t: 'salon', jeu: S.jeu, titre: JEUX[S.jeu].nom, liste: [L.nom, ...L.gens.map(x => x.nom)] }); };
   const tous = () => L.gens.forEach(envoieA);
   const diffuse = () => { if (actif() && L.hote) { L.v = (L.v || 0) + 1; retiens(); tous(); bandeau(); } };
+  // Un ami peut arriver après le début : il prend la place d'un robot. S'il revient depuis un autre navigateur, il retrouve la sienne.
+  const place = m => {
+    const n = propre(m.nom), t = Date.now(), meme = n && L.gens.find(g => g.nom === n);
+    if (meme) {
+      if (meme.parti || t - meme.vu > 9000) { meme.id = m.id; delete meme.fait; return meme; }
+      const vu = (L.file ||= {})[m.id] ||= t; if (t - vu < 14000) return null; // Son ancien écran vient peut-être de se fermer.
+    }
+    const k = L.gens.length + 1; if (k >= G.n) return undefined;
+    let x = n || 'Joueur ' + (k + 1), i = 2; const pris = G.noms.filter((_, j) => j !== k); while (pris.includes(x)) x = (n || 'Joueur').slice(0, 10) + ' ' + i++;
+    const g = { id: m.id, nom: x }; L.gens.push(g); G.humains[k] = true; G.noms[k] = x; return g;
+  };
   const deInvite = m => {
     if (!m || typeof m.id !== 'string' || m.id.length !== 16) return;
     let g = L.gens.find(x => x.id === m.id);
+    L.entendu = Date.now();
     if (m.t === 'part') { if (g) { if (L.etat === 'salon') { L.gens = L.gens.filter(x => x !== g); salon(); tous(); } else { g.vu = 0; g.parti = true; avance(); } } return; }
     if (!g) {
-      if (L.etat !== 'salon' || L.gens.length + 1 >= JEUX[S.jeu].max) return L.lien.envoie(m.id, { t: 'refus', x: L.etat === 'salon' ? 'La partie est complète' : 'La partie a déjà commencé' });
+      if (L.etat === 'jeu') {
+        g = place(m);
+        if (!g) return L.lien.envoie(m.id, { t: 'refus', x: g === null ? 'On vous rend votre place…' : 'La partie est complète' });
+        g.vu = g.dit = Date.now(); g.parti = false; return avance();
+      }
+      if (L.gens.length + 1 >= JEUX[S.jeu].max) return L.lien.envoie(m.id, { t: 'refus', x: 'La partie est complète' });
       g = { id: m.id, nom: propre(m.nom) || 'Joueur ' + (L.gens.length + 2) }; g.vu = Date.now(); L.gens.push(g); salon(); return tous();
     }
     g.vu = Date.now();
@@ -354,7 +375,8 @@ const Ligne = (() => {
   };
   const range = g => { g.humains = G.humains; return g; };
   const envoieLien = b => { const u = adresse(), fait = () => navigator.clipboard?.writeText(`Rejoins ma partie de ${JEUX[S.jeu].nom} !\n${u}`).then(() => { b.textContent = 'Lien copié'; }, () => {}); if (navigator.share) navigator.share({ title: APPLI.nom, text: `Rejoins ma partie de ${JEUX[S.jeu].nom} !`, url: u }).catch(x => x.name === 'AbortError' || fait()); else fait(); };
-  document.addEventListener('visibilitychange', () => { if (L?.lien && document.visibilityState === 'visible') { L.lien.reveille(); if (!L.hote) salue(); navigator.wakeLock?.request('screen').then(x => { veille = x; }, () => {}); } });
+  const retour = () => { if (L?.lien && document.visibilityState === 'visible') { L.lien.reveille(); if (!L.hote) salue(); navigator.wakeLock?.request('screen').then(x => { veille = x; }, () => {}); } };
+  document.addEventListener('visibilitychange', retour); addEventListener('pageshow', retour); addEventListener('online', retour);
   return { actif, invite, absent, cree, saisie, entre, demarre, diffuse, demande, quitte, reprend, range, envoieLien };
 })();
 
