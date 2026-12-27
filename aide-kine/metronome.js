@@ -42,6 +42,7 @@
       <div class="choix"><button id="m-tap" aria-label="Taper le tempo">Taper</button><button id="m-p5" aria-label="Augmenter la cadence de 5 %">+5 %</button><button id="m-p10" aria-label="Augmenter la cadence de 10 %">+10 %</button></div>
       <div class="ligne"><span>Accent</span><div class="choix" id="m-accents" style="flex:0 1 250px">${[0, 2, 3, 4].map(v => `<button data-v="${v}" id="m-a${v}" ${v ? `aria-label="Tous les ${v} temps"` : ''}>${v || 'Non'}</button>`).join('')}</div></div>
       <button class="go" id="m-go"></button></div>`,
+    arrete: () => { if (marche) bascule(); },
     monte() {
       $('m-curseur').oninput = e => regle(+e.target.value); repete($('m-moins'), () => regle(s.bpm - 1)); repete($('m-plus'), () => regle(s.bpm + 1));
       $('m-reperes').onclick = e => { const b = e.target.closest('button'); if (b) regle(+b.dataset.v); };

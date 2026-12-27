@@ -15,5 +15,16 @@
     try { if (navigator.share) return await navigator.share({ title: 'Aide kiné', url: LIEN }); } catch (e) { if (e.name === 'AbortError') return; }
     try { await navigator.clipboard.writeText(LIEN); dit('Lien copié'); } catch { dit('Scannez le QR code'); } };
   ouvre(v.outil);
-  if (location.hostname.endsWith('.github.io') && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+  // Mises à jour : comparées au retour dans l'appli et toutes les 5 minutes, appliquées seulement si rien n'est en cours.
+  const ICI = document.documentElement.dataset.version, enLigne = location.hostname.endsWith('.github.io') || location.hostname === 'localhost';
+  $('r-version').textContent = 'Version ' + ICI;
+  const occupe = () => Ecran.occupe() || !$('p-course').hidden || !$('t-course').hidden || $('reglages').open || !!document.activeElement?.inputMode;
+  const verifie = async () => {
+    if (!enLigne || document.hidden) return;
+    try { const r = await fetch('version.txt?' + Date.now(), { cache: 'no-store' }), v = r.ok && (await r.text()).trim(); if (!v || v === ICI || occupe()) return;
+      if (sessionStorage.getItem('maj') === v) return; sessionStorage.setItem('maj', v); // un seul essai par version, jamais de boucle
+      await (await navigator.serviceWorker?.getRegistration())?.update(); location.reload(); } catch {}
+  };
+  if (enLigne && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' });
+  document.addEventListener('visibilitychange', verifie); addEventListener('pageshow', verifie); setInterval(verifie, 300000);
 }

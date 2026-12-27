@@ -48,7 +48,7 @@ const Ecran = (() => {
     if (!actifs.size) maj();
   };
   document.addEventListener('visibilitychange', maj);
-  return { actif: (id, oui) => { oui ? actifs.add(id) : actifs.delete(id); maj(); } };
+  return { occupe: () => actifs.size > 0, actif: (id, oui) => { oui ? actifs.add(id) : actifs.delete(id); maj(); } };
 })();
 
 // Bouton qui répète tant qu'on le garde appuyé.
