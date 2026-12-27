@@ -19,21 +19,13 @@ const Sons = (() => {
     o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .002); g.gain.setValueAtTime(v, t + d * .6); g.gain.exponentialRampToValueAtTime(.0001, t + d);
     o.connect(g).connect(A.destination); o.start(t); o.stop(t + d + .01);
   };
-  let tenu; const coupe = () => { if (!tenu) return; const [o, g] = tenu; tenu = null; try { const t = A.currentTime; g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(0, t, .01); o.stop(t + .06); } catch {} };
   document.addEventListener('visibilitychange', () => { if (!document.hidden && A && A.state !== 'running') A.resume().catch(() => {}); });
   return {
     r, reveille, regle: () => { Etat.ecrit('son', r); session(); }, heure: () => A ? A.currentTime : 0,
     clic: (quand, fort) => bip(fort ? 1760 : 1100, .045, quand, .5),
     decompte: () => bip(880, .12, undefined, .35), travail: () => bip(1568, .55, undefined, .45), repos: () => bip(523, .55, undefined, .5),
-    // Guide du tempo : la hauteur du son suit la charge. Il descend à l'excentrique, monte au concentrique, tient sur les pauses.
-    guide: (type, fait, d, explosif) => {
-      coupe(); if (!A || !r.son) return; const HAUT = 720, BAS = 300, reste = (explosif ? Math.min(d, .4) : d) - fait; if (reste < .06) return;
-      const [de, a] = { exc: [HAUT, BAS], bas: [BAS, BAS], conc: [BAS, HAUT], haut: [HAUT, HAUT] }[type], t = A.currentTime, f = t + reste - .05, o = A.createOscillator(), g = A.createGain(), v = de === a ? .16 : .42;
-      o.type = 'triangle'; o.frequency.value = de * (a / de) ** (fait / (fait + reste)); o.frequency.setValueAtTime(o.frequency.value, t); o.frequency.exponentialRampToValueAtTime(a, f);
-      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .025); g.gain.setValueAtTime(v, Math.max(t + .025, f - .04)); g.gain.linearRampToValueAtTime(0, f);
-      o.connect(g).connect(A.destination); o.start(t); o.stop(f + .02); tenu = [o, g];
-    },
-    coupe: () => coupe(), seconde: () => bip(1500, .03, undefined, .16, 'sine'),
+    // Bips doux du tempo : un par seconde, deux rapprochés quand la phase change.
+    doux: change => { bip(660, .09, undefined, .3, 'sine'); if (change && A) bip(660, .09, A.currentTime + .13, .3, 'sine'); },
     fin: () => { if (A) [784, 988, 1175, 1568].forEach((f, i) => bip(f, i === 3 ? .7 : .18, A.currentTime + i * .2, .4)); }
   };
 })();
