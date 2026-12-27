@@ -1,7 +1,7 @@
 {
   const s = Etat.lit('tempo', { t: [3, 1, 1, 0], reps: 8, series: 3, repos: 90, prep: 5, debut: 'exc', guide: 'voix', miens: [] });
   const NOMS = { prep: 'Préparez-vous', exc: 'Excentrique', bas: 'Pause basse', conc: 'Concentrique', haut: 'Pause haute', pause: 'Repos', fin: 'Terminé' };
-  const DIT = { exc: 'Descends', bas: 'Tiens', conc: 'Monte', haut: 'Tiens', pause: 'Repos' }, GUIDES = [['voix', 'Voix'], ['bips', 'Bips'], ['muet', 'Muet']];
+  const DIT = { exc: 'Descends', bas: 'Tiens', conc: 'Monte', haut: 'Tiens', pause: 'Repos' }, GUIDES = [['voix', 'Voix'], ['muet', 'Muet']];
   if (!GUIDES.some(([g]) => g === s.guide)) s.guide = 'voix';
   const COL = ['Excen- trique', 'Pause basse', 'Concen- trique', 'Pause haute'], AIDE = ['Excentrique', 'Pause basse', 'Concentrique', 'Pause haute'];
   const PRE = [[3, 1, 1, 0], [3, 0, 3, 0], [4, 1, 2, 0], [3, 1, 0, 0]], ecris = t => t.map((v, i) => i === 2 && !v ? 'X' : v).join('-');
@@ -22,9 +22,9 @@
   };
   // Un mot ou un chiffre par seconde : le nom de la phase, puis les secondes restantes (« Descends, 2, 1 »).
   const signal = (p, n, nouvelle) => {
-    if (s.guide === 'muet') return; const mvt = !!p.r, voix = s.guide === 'voix';
-    if (p.type === 'fin') return voix ? Voix.parle('Terminé') : Sons.fin();
-    if (mvt || nouvelle && p.type === 'pause' || n <= 3) voix ? Voix.parle(nouvelle && DIT[p.type] || String(n)) : Sons.doux(nouvelle);
+    if (s.guide === 'muet') return;
+    if (p.type === 'fin') return Voix.parle('Terminé');
+    if (p.r || nouvelle && p.type === 'pause' || n <= 3) Voix.parle(nouvelle && DIT[p.type] || String(n));
   };
   const depuis = () => pause ? ecoule : ecoule + (Date.now() - t0) / 1000;
   const tic = () => {
@@ -54,7 +54,7 @@
     html: `<div id="p-reglage"><div class="champ">${tete('Tempo')}<div id="p-temps">${COL.map((c, i) => `<div><span aria-hidden="true">${c.replace('- ', '&shy;')}</span><button id="p-t${i}-plus" aria-label="${AIDE[i]} : plus">+</button><input id="p-t${i}" inputmode="numeric" autocomplete="off" enterkeyhint="done" aria-label="${AIDE[i]}, en secondes"><button id="p-t${i}-moins" aria-label="${AIDE[i]} : moins">−</button></div>`).join('')}</div><p id="p-note"></p></div>
       <div class="bas"><small>Touchez un chiffre pour écrire votre tempo.</small><div class="choix" id="p-pre"></div><div class="choix" id="p-miens"></div><div class="ligne"><span>Départ</span><div class="choix" style="flex:0 1 250px"><button id="p-d-exc">Excentrique</button><button id="p-d-conc">Concentrique</button></div></div>
       <div class="ligne"><span>Guide</span><div class="choix" style="flex:0 1 250px">${GUIDES.map(([g, n]) => `<button id="p-g-${g}">${n}</button>`).join('')}</div></div>
-      <p class="alerte" id="p-sansvoix" hidden>Pas de voix française sur cet appareil : le tempo sera silencieux. Choisissez « Bips » si vous voulez un signal.</p>
+      <p class="alerte" id="p-sansvoix" hidden>Pas de voix française sur cet appareil : le tempo sera silencieux.</p>
       ${pas('p-reps', 'Répétitions', 1, 50, 1)}${pas('p-series', 'Séries', 1, 10, 1)}${pas('p-repos', 'Repos entre séries', 0, 600, 15)}${pas('p-prep', 'Préparation', 0, 60, 5)}
       <button class="go" id="p-go">Démarrer</button></div></div>
       <div id="p-course" class="champ" hidden><div><div class="tete"><p id="q-phase"></p></div><p id="q-info"></p></div><div id="q-scene"><div id="q-n" role="timer"></div><div id="q-rail" aria-hidden="true"><i id="q-charge"></i></div></div>

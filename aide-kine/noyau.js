@@ -24,8 +24,6 @@ const Sons = (() => {
     r, reveille, regle: () => { Etat.ecrit('son', r); session(); }, heure: () => A ? A.currentTime : 0,
     clic: (quand, fort) => bip(fort ? 1760 : 1100, .045, quand, .5),
     decompte: () => bip(880, .12, undefined, .35), travail: () => bip(1568, .55, undefined, .45), repos: () => bip(523, .55, undefined, .5),
-    // Bips doux du tempo : un par seconde, deux rapprochés quand la phase change.
-    doux: change => { bip(660, .09, undefined, .3, 'sine'); if (change && A) bip(660, .09, A.currentTime + .13, .3, 'sine'); },
     fin: () => { if (A) [784, 988, 1175, 1568].forEach((f, i) => bip(f, i === 3 ? .7 : .18, A.currentTime + i * .2, .4)); }
   };
 })();

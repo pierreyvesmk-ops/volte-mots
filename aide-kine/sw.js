@@ -1,5 +1,5 @@
 // Réseau d'abord, en contournant la mémoire du navigateur (GitHub la laisse servir une copie vieille de 10 minutes) ; copie locale si le téléphone est hors ligne.
-const VERSION = '1.5', CACHE = 'aide-kine-v' + VERSION;
+const VERSION = '1.6', CACHE = 'aide-kine-v' + VERSION;
 const FICHIERS = ['./', 'index.html', 'style.css', 'calculs.js', 'noyau.js', 'metronome.js', 'tempo.js', 'force.js', 'timer.js', 'app.js', 'qr.svg', 'barlow-500.woff2', 'barlow-700.woff2', 'barlow-condensed-700.woff2', 'manifest.webmanifest', 'icone-180.png', 'icone-192.png', 'icone-512.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(FICHIERS.map(f => new Request(f, { cache: 'reload' }))))); });
 self.addEventListener('activate', e => e.waitUntil((async () => {
@@ -9,5 +9,9 @@ self.addEventListener('activate', e => e.waitUntil((async () => {
 })()));
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || !e.request.url.startsWith(self.registration.scope) || e.request.url.includes('version.txt')) return;
-  e.respondWith(fetch(e.request.url, { cache: 'no-cache' }).then(r => { if (r.ok) { const c = r.clone(); e.waitUntil(caches.open(CACHE).then(k => k.put(e.request.url.split('?')[0], c))); } return r; }).catch(() => caches.match(e.request, { ignoreSearch: true })));
+  const local = () => caches.match(e.request, { ignoreSearch: true });
+  const reseau = fetch(e.request.url, { cache: 'no-cache' }).then(r => { if (r.ok) { const c = r.clone(); caches.open(CACHE).then(k => k.put(e.request.url.split('?')[0], c)); } return r; });
+  // Réseau absent ou trop lent (sous-sol, stade) : après 2,5 s, la copie locale prend le relais.
+  const lent = new Promise(ok => setTimeout(ok, 2500)).then(local).then(r => r || reseau);
+  e.respondWith(Promise.race([reseau.catch(async x => { const r = await local(); if (r) return r; throw x; }), lent]));
 });
