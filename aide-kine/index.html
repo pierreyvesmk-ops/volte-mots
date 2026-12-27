@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Aide kiné</title>
+<meta name="claude:search" content="Boîte à outils de terrain en français pour kiné du sport, sur téléphone. Un métronome avec tempo tapé et cadence de course, un tempo d'exercice à quatre temps, un calcul du 1RM avec table des pourcentages et disques à charger sur la barre, et un timer Tabata et EMOM lisible de loin. Couleurs des disques d'haltérophilie, gros chiffres. Minuteur d'intervalles, chronomètre, calculatrice de charge.">
+<meta name="description" content="Métronome, tempo à 4 temps, calcul du 1RM et timer Tabata / EMOM pour kiné du sport.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Aide kiné"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:title" content="Aide kiné"><meta property="og:description" content="Métronome, tempo, 1RM et timer pour kiné du sport."><meta property="og:image" content="https://pierreyvesmk-ops.github.io/volte-mots/aide-kine/icone-512.png">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<main id="outils"></main>
+<nav id="onglets" aria-label="Outils"></nav>
+<dialog id="reglages" aria-labelledby="reg-t">
+  <h2 id="reg-t">Son</h2>
+  <label class="bascule"><span>Signaux sonores</span><input type="checkbox" id="r-son"></label>
+  <label class="bascule"><span>Son même en mode silencieux<small>Peut mettre votre musique en pause.</small></span><input type="checkbox" id="r-silence"></label>
+  <div class="deux"><button id="r-essai">Essayer</button><button id="r-ok" class="plein">Fermer</button></div>
+  <div id="partage"><img src="qr.svg" alt="QR code de l'application" width="112" height="112"><div><b>Partager l'appli</b><small>À scanner avec l'appareil photo.</small><button id="r-lien">Envoyer le lien</button></div></div>
+</dialog>
+<script src="calculs.js"></script>
+<script src="noyau.js"></script>
+<script src="metronome.js"></script>
+<script src="tempo.js"></script>
+<script src="force.js"></script>
+<script src="timer.js"></script>
+<script src="app.js"></script>
+</body></html>
