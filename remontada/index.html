@@ -73,7 +73,16 @@ input,select{background:var(--w);padding:8px 14px;width:100%;font-size:18px}
 .p .o{background:var(--v)}.p .n{background:var(--x)}
 .grand{font-size:clamp(58px,20vw,88px)!important}
 .suite{padding-top:14px}.sm{font-size:15px}.qr{display:block;width:min(100%,260px);margin:10px auto}.copiable{overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}.etapes{margin:0;padding-left:38px}
+/* Téléphone couché : deux colonnes hors de l'encoche. Debout, .g et .d ne comptent pas. */
+.g,.d,.deuxcol{display:contents}
+@media(orientation:landscape) and (max-height:560px){
+main{max-width:940px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:10px 20px;padding:calc(8px + env(safe-area-inset-top,0px)) calc(14px + env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) calc(14px + env(safe-area-inset-left,0px))}
+main>*{grid-column:1/-1}main>.g,main>.d{grid-column:auto;display:flex;flex-direction:column;gap:10px;justify-content:center}main>.g.haute,main>.d.haute{justify-content:flex-start}
+.liste{grid-template-columns:repeat(2,minmax(0,1fr))}.liste li:has(.suite){display:contents}.liste li:has(.suite) h2{grid-column:1/-1}
+.hero{width:100%;margin:0;aspect-ratio:auto;height:min(46vh,190px);border-radius:18px}h1{font-size:clamp(26px,4.5vw,40px)}.go{min-height:52px}.tab .s{padding:4px 14px}.tab .t{font-size:25px}.q{padding:10px 12px}.gros{height:60px}.opts button{min-height:54px}.avis{margin-top:0;padding:10px 14px;bottom:calc(6px + env(safe-area-inset-bottom,0px))}.grand{font-size:64px!important}.fin{margin-top:0}.qr{width:min(100%,48vh);margin:6px auto}
+}
+@media(orientation:landscape) and (max-height:360px){.opts button{min-height:46px}.opts{gap:7px}.avis{gap:5px;padding:8px 12px}.avis .go{min-height:44px}.ligne{min-height:52px}.top button{min-height:40px}main{padding-bottom:calc(4px + env(safe-area-inset-bottom,0px))!important}}
 @keyframes but{0%{opacity:0;transform:scale(.4) rotate(-8deg)}25%,70%{opacity:1;transform:scale(1) rotate(-4deg)}100%{opacity:0;transform:scale(1.15)}}
 @media(prefers-reduced-motion:reduce){.balle{transition:none}.but{animation:none;display:none}}
 </style></head><body><main id="app"></main>
-<script src="contenu.js"></script><script src="moteur.js"></script><script src="jeu.js"></script></body></html>
+<script src="contenu.js"></script><script src="moteur.js"></script><script src="jeu.js?v=2"></script></body></html>

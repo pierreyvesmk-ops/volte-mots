@@ -65,11 +65,11 @@ ${joueurs([[34,56],[96,28],[96,86],[160,90],[232,24]],'#d3203b')}${joueurs([[366
 const RES=r=>r?`<span class="res ${bareme(...r)===3?'v':bareme(...r)?'':'d'}">${r[0]}-${r[1]}</span>`:'<span class="res">à jouer</span>';
 const suivant=()=>{const i=ETAPES.findIndex((_,i)=>!S.res[i]||bareme(...S.res[i])<3);return i<0?0:i};
 const accueil=()=>{const c=classement(S.res),n=suivant(),e=ETAPES[n],enCours=S.g&&!fini(S.g);
-return`<h1>La Remontada</h1>${hero}
-<div class="pts"><span class="t">${c.pts}</span><b>${c.pts>1?'points':'point'} au championnat, sur ${MAX}</b><span>${c.v} V, ${c.n} N, ${c.d} D · ${pl(acquis(),'mot')} acquis sur ${TOTAL}</span></div>
+return`<div class="g"><h1>La Remontada</h1>${hero}
+<div class="pts"><span class="t">${c.pts}</span><b>${c.pts>1?'points':'point'} au championnat, sur ${MAX}</b><span>${c.v} V, ${c.n} N, ${c.d} D · ${pl(acquis(),'mot')} acquis sur ${TOTAL}</span></div></div><div class="d">
 ${enCours?`<button class="go" data-a="reprendre">Reprendre à ${ETAPES[S.g.s].ville}<small>${S.g.nous}-${S.g.eux}, ${minute(S.g)}e minute</small></button>`:`<button class="go" data-a="ville" data-v="${n}">Jouer à ${e.ville}<small>${e.theme}</small></button>`}
 <div class="row"><button data-a="tirs">Tirs au but à deux</button><button data-a="entraine">Entraînement${aRevoir()?`<br><span class="sm">${aRevoir()} à revoir</span>`:''}</button></div>
-<div class="carte regle"><p class="t">La règle</p><p>Vous êtes mené 0-1. Une bonne réponse fait avancer le ballon d’un cran, une erreur le fait reculer. Trois crans d’avance et c’est but. Victoire 3 points, nul 1, défaite 0. Vos erreurs reviennent plus souvent, jusqu’à ce qu’elles soient sues.</p></div>
+<div class="carte regle"><p class="t">La règle</p><p>Vous êtes mené 0-1. Une bonne réponse fait avancer le ballon d’un cran, une erreur le fait reculer. Trois crans d’avance et c’est but. Victoire 3 points, nul 1, défaite 0. Vos erreurs reviennent plus souvent, jusqu’à ce qu’elles soient sues.</p></div></div>
 <h2>Le calendrier</h2><ol class="liste">${ETAPES.map((e,i)=>`${i===SUITE?'<li><h2 class="suite">Kiné du sport et terrain</h2></li>':''}<li><button data-a="ville" data-v="${i}"><div><span class="t">${e.ville}</span>${e.theme}</div>${RES(S.res[i])}</button></li>`).join('')}</ol>
 ${enLigne&&!installee?'<button data-a="partage">Installer l’icône ou partager le jeu</button>':'<button data-a="partage">Partager le jeu</button>'}
 <h2>Réglages</h2><p id="garde">${PHRASE[compte.etat]}</p><button data-a="reprise">Reprendre mon avancée ailleurs</button><p>Niveau</p><div class="row seg">${[['normal','Amateur'],['pro','Pro']].map(([v,t])=>`<button data-a="niveau" data-v="${v}" aria-pressed="${S.niveau===v}">${t}</button>`).join('')}</div>
@@ -79,9 +79,9 @@ ${voix()?'':'<p class="sm">Aucune voix espagnole trouvée sur cet appareil : le 
 ${S.raz?`<div class="carte"><p>Effacer tous vos points et vos mots acquis ? C’est définitif.</p><div class="row" style="margin-top:10px"><button data-a="raz" data-v="oui" style="background:var(--x);color:#fff">Tout effacer</button><button data-a="raz" data-v="non" style="background:var(--c)">Annuler</button></div></div>`:'<button class="lien" data-a="raz" data-v="?">Remise à zéro</button>'}`};
 const retour='<button data-a="accueil">Accueil</button>';
 const vestiaire=()=>{const e=ETAPES[S.s];return`<div class="top">${retour}<span>Match ${S.s+1} sur ${ETAPES.length}</span></div><h2>${e.ville}, ${e.theme.toLowerCase()}</h2>
-<div class="carte regle"><p class="t">${e.regle[0]}</p><p>${e.regle[1]}</p></div>
-<button class="go" data-a="coup">Coup d’envoi</button><p>Les mots du match, à relire avant d’entrer sur le terrain :</p>
-<ul class="carte mots">${MOTS[S.s].map(m=>`<li><b lang="es">${esc(m.es)}</b><span>${esc(m.fr)}</span>${hp(m.es)}</li>`).join('')}</ul>`};
+<div class="g haute"><div class="carte regle"><p class="t">${e.regle[0]}</p><p>${e.regle[1]}</p></div>
+<button class="go" data-a="coup">Coup d’envoi</button></div><div class="d haute"><p>Les mots du match, à relire avant d’entrer sur le terrain :</p>
+<ul class="carte mots">${MOTS[S.s].map(m=>`<li><b lang="es">${esc(m.es)}</b><span>${esc(m.fr)}</span>${hp(m.es)}</li>`).join('')}</ul></div>`};
 
 const CONSIGNE={es:'Que veut dire',fr:'Comment dit-on',ecoute:'Écoutez, puis choisissez le sens',article:'El ou la ?',trou:'Complétez',phrase:'Remettez la phrase en espagnol',tape:'Écrivez en espagnol'};
 const corps=()=>{const q=S.q,x=TOUT[q.id],r=S.rep;let tete='',bas='';
@@ -94,30 +94,30 @@ if(q.k==='phrase')tete=`<span class="ph">${esc(x.fr)}</span>`;
 if(q.opts&&q.k!=='phrase')bas=`<div class="opts${q.k==='trou'?' un':''}">${q.opts.map((o,i)=>`<button data-a="choix" data-v="${i}" ${r?'disabled':''} class="${r?o===q.ok?'bon':o===r.dit?'faux':'':''}">${esc(o)}</button>`).join('')}</div>`;
 if(q.k==='phrase')bas=`<div class="ligne" lang="es">${q.mis.map((o,i)=>`<button data-a="ote" data-v="${i}" ${r?'disabled':''}>${esc(q.opts[o])}</button>`).join('')}</div>${r?'':`<div class="banc" lang="es">${q.opts.map((o,i)=>`<button data-a="pose" data-v="${i}" ${q.mis.includes(i)?'disabled':''}>${esc(o)}</button>`).join('')}</div><button class="go" data-a="valide" ${q.mis.length?'':'disabled'}>Valider</button>`}`;
 if(q.k==='tape')bas=`<form id="f"><input id="rep" lang="es" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Votre réponse en espagnol" placeholder="Avec ou sans accents" value="${esc(S.txt)}" ${r?'disabled':''}>${r?'':'<button class="go" style="margin-top:12px">Valider</button>'}</form>`;
-return`<div class="carte q"><span>${CONSIGNE[q.k]}</span>${tete}</div>${bas}${r?avis():q.k==='tape'||q.k==='phrase'?'<button class="lien" data-a="passe">Je ne sais pas</button>':''}`};
+return`<div class="carte q"><span>${CONSIGNE[q.k]}</span>${tete}</div></div><div class="d">${bas}${r?avis():q.k==='tape'||q.k==='phrase'?'<button class="lien" data-a="passe">Je ne sais pas</button>':''}</div>`};
 const modele=q=>{const x=TOUT[q.id];return q.k==='trou'?x.ph.replace('_',q.ok):x.es};
 const avis=()=>{const q=S.q,x=TOUT[q.id],r=S.rep,es=modele(q);
 const plus=q.k==='trou'?x.note:r.nuance==='accent'?'Accepté. Attention aux accents.':r.nuance==='faute'?'Accepté, à une lettre près.':q.k==='article'&&!/^l’/.test(x.fr)?'Le genre change du français à l’espagnol.':'';
 return`<div class="avis ${r.bon?'':'faux'}" role="status"><p class="t">${r.titre}</p><div class="row"><p><b lang="es">${esc(es)}</b><br>${esc(x.fr)}</p><span style="flex:none">${hp(es)}</span></div>${plus?`<p class="sm">${plus}</p>`:''}<button class="go" data-a="suite" id="suite">Suite</button></div>`};
 const match=()=>{const g=S.g,e=ETAPES[g.s];return`<div class="top">${retour}<span>${minute(g)}e minute</span></div>
-<div class="tab"><div class="s"><span>Vous</span><span class="t">${g.nous} - ${g.eux}</span><span>${e.ville}</span></div>${terrain(S.rep?.ou??g.pos)}</div>${corps()}`};
-const finMatch=()=>{const g=S.g,p=bareme(g.nous,g.eux),c=classement(S.res);return`<p class="c fin">Coup de sifflet final à ${ETAPES[g.s].ville}</p><p class="t c grand">${g.nous} - ${g.eux}</p><h2 class="c">${p===3?'¡Remontada!':p?'Match nul':'Défaite'}</h2>
-<p class="c">${g.bon} ${g.bon>1?'bonnes réponses':'bonne réponse'} sur ${ACTIONS}</p>
+<div class="g"><div class="tab"><div class="s"><span>Vous</span><span class="t">${g.nous} - ${g.eux}</span><span>${e.ville}</span></div>${terrain(S.rep?.ou??g.pos)}</div>${corps()}`};
+const finMatch=()=>{const g=S.g,p=bareme(g.nous,g.eux),c=classement(S.res);return`<div class="g"><p class="c fin">Coup de sifflet final à ${ETAPES[g.s].ville}</p><p class="t c grand">${g.nous} - ${g.eux}</p><h2 class="c">${p===3?'¡Remontada!':p?'Match nul':'Défaite'}</h2>
+<p class="c">${g.bon} ${g.bon>1?'bonnes réponses':'bonne réponse'} sur ${ACTIONS}</p></div><div class="d">
 <div class="pts"><span class="t">+${p}</span><b>${p>1?'points':'point'} pour ce match</b><span>${c.pts} sur ${MAX} au championnat${p<3||c.pts?'. Seul votre meilleur résultat par ville compte.':''}</span></div>
 ${g.revoir.length?`<h2>À revoir</h2><ul class="carte mots">${g.revoir.map(id=>{const x=TOUT[id],es=x.es||x.ph.replace('_',x.ch[0]);return`<li><b lang="es">${esc(es)}</b><span>${esc(x.fr)}</span>${hp(es)}</li>`}).join('')}</ul>`:'<p class="c">Aucune erreur, bravo.</p>'}
-<button class="go" data-a="${p===3?'prochain':'revanche'}">${p===3?'Match suivant':'Jouer la revanche'}</button>${retour}`};
+<button class="go" data-a="${p===3?'prochain':'revanche'}">${p===3?'Match suivant':'Jouer la revanche'}</button>${retour}</div>`};
 const entrainement=()=>{const e=S.ent;if(!e)return`<div class="top">${retour}</div><h2>Entraînement</h2><div class="carte"><p>L’entraînement reprend les mots et les phrases que vous avez ratés ou peu vus. Jouez d’abord un match pour en avoir à travailler.</p></div><button class="go" data-a="ville" data-v="${suivant()}">Aller au match</button>`;
 if(e.t>=e.ids.length)return`<p class="c fin">Entraînement terminé</p><p class="t c grand">${e.bon}/${e.ids.length}</p><p class="c">${pl(acquis(),'mot')} acquis sur ${TOTAL}. Un mot est acquis après deux bonnes réponses de suite.</p><button class="go" data-a="entraine">Encore une série</button>${retour}`;
-return`<div class="top">${retour}<span>Question ${e.t+1} sur ${e.ids.length}</span></div><div class="pts"><span class="t">${e.bon}</span><b>${e.bon>1?'bonnes réponses':'bonne réponse'}</b><span>Les erreurs d’abord, puis les plus fragiles</span></div>${corps()}`};
-const prepa=()=>`<div class="top">${retour}</div><h2>Tirs au but</h2><p>Passez-vous le téléphone. Bonne réponse, but ; erreur, arrêt du gardien. Cinq tirs chacun, puis mort subite.</p>
+return`<div class="top">${retour}<span>Question ${e.t+1} sur ${e.ids.length}</span></div><div class="g"><div class="pts"><span class="t">${e.bon}</span><b>${e.bon>1?'bonnes réponses':'bonne réponse'}</b><span>Les erreurs d’abord, puis les plus fragiles</span></div>${corps()}`};
+const prepa=()=>`<div class="top">${retour}</div><div class="g"><h2>Tirs au but</h2><p>Passez-vous le téléphone. Bonne réponse, but ; erreur, arrêt du gardien. Cinq tirs chacun, puis mort subite.</p></div><div class="d">
 ${[0,1].map(i=>`<label>${i?'Deuxième':'Premier'} tireur<input id="n${i}" maxlength="14" autocomplete="off" value="${esc(S.noms[i])}"></label>`).join('')}
 <label>Thème<select id="theme"><option value="tout">Tout mélanger</option>${ETAPES.map((e,i)=>`<option value="${i}" ${S.theme==i?'selected':''}>${e.theme}</option>`).join('')}</select></label>
-<button class="go" data-a="tire">Commencer</button>`;
+<button class="go" data-a="tire">Commencer</button></div>`;
 const tirs=()=>{const b=S.tab,w=vainqueur(b.t),i=S.rep?b.qui:tireur(b.t),N=Math.max(5,...b.t.map(x=>x.length));
 const but=x=>x.filter(Boolean).length;
 const tableau=`<div class="tab"><div class="s"><span>${esc(S.noms[0])}</span><span class="t">${but(b.t[0])} - ${but(b.t[1])}</span><span>${esc(S.noms[1])}</span></div><div class="tirs" style="padding:0 14px 14px">${[0,1].map(j=>`<div class="${j===i&&w===null?'on':''}"><b>${esc(S.noms[j])}</b><span class="p">${[...Array(N)].map((_,k)=>k<b.t[j].length?`<span class="${b.t[j][k]?'o':'n'}">${b.t[j][k]?'✓':'✗'}</span>`:'<span></span>').join('')}</span></div>`).join('')}</div></div>`;
 if(w!==null&&!S.rep)return`<p class="c fin">Fin de la séance</p><h2 class="c">${esc(S.noms[w])} gagne !</h2>${tableau}<div class="pts"><span class="t">${b.vic[0]} - ${b.vic[1]}</span><b>Séances gagnées</b><span>${esc(S.noms[0])} contre ${esc(S.noms[1])}</span></div><button class="go" data-a="tire">La revanche</button>${retour}`;
-return`<div class="top">${retour}<span>${b.t[0].length>5||b.t[0].length===5&&b.t[1].length===5?'Mort subite':'Tir '+(b.t[i].length+(S.rep?0:1))+' sur 5'}</span></div>${tableau}<h2 class="c">Au tour de ${esc(S.noms[i])}</h2>${corps()}`};
+return`<div class="top">${retour}<span>${b.t[0].length>5||b.t[0].length===5&&b.t[1].length===5?'Mort subite':'Tir '+(b.t[i].length+(S.rep?0:1))+' sur 5'}</span></div><div class="g">${tableau}<h2 class="c">Au tour de ${esc(S.noms[i])}</h2>${corps()}`};
 const VUES={accueil,vestiaire,match,fin:finMatch,entrainement,prepa,tirs};
 
 // --- Affichage et sauvegarde ---
@@ -155,9 +155,9 @@ const installee=navigator.standalone||matchMedia('(display-mode: standalone)').m
 const iphone=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
 let info='',code='';
 const copie=async(t,ok)=>{try{await navigator.clipboard.writeText(t);info=ok}catch{info='Copie impossible : appuyez longuement sur le texte pour le copier.'}};
-const partage=()=>`<div class="top">${retour}</div><h2>Partager le jeu</h2><div class="carte c"><p>Vos amis scannent ce code avec leur appareil photo.</p><img class="qr" src="qr.svg" alt="QR code vers La Remontada"><p class="copiable sm">${ADRESSE}</p></div>
+const partage=()=>`<div class="top">${retour}</div><div class="g"><h2>Partager le jeu</h2><div class="carte c"><p>Vos amis scannent ce code avec leur appareil photo.</p><img class="qr" src="qr.svg" alt="QR code vers La Remontada"><p class="copiable sm">${ADRESSE}</p></div></div><div class="d">
 <button class="go" data-a="envoyer">Envoyer le lien</button><p role="status">${info}</p>
-${installee?'':`<h2>Installer l’icône</h2><ol class="carte etapes">${iphone||!enLigne?'<li>Ouvrez cette adresse dans Safari.</li><li>Touchez Partager, parfois rangé sous « ··· ».</li><li>Choisissez « Sur l’écran d’accueil », puis Ajouter.</li>':'<li>Ouvrez le menu du navigateur.</li><li>Choisissez « Ajouter à l’écran d’accueil » ou « Installer ».</li>'}</ol>`}`;
+${installee?'':`<h2>Installer l’icône</h2><ol class="carte etapes">${iphone||!enLigne?'<li>Ouvrez cette adresse dans Safari.</li><li>Touchez Partager, parfois rangé sous « ··· ».</li><li>Choisissez « Sur l’écran d’accueil », puis Ajouter.</li>':'<li>Ouvrez le menu du navigateur.</li><li>Choisissez « Ajouter à l’écran d’accueil » ou « Installer ».</li>'}</ol>`}</div>`;
 const reprise=()=>`<div class="top">${retour}</div><h2>Reprendre ailleurs</h2><p>Ce code contient vos points et vos mots acquis. Collez-le dans La Remontada sur un autre appareil, ou dans l’icône installée, pour y retrouver votre avancée.</p>
 <div class="carte"><p class="copiable" id="moncode">${versCode(S)}</p></div><button data-a="copiecode">Copier mon code</button>
 <form id="fc"><label for="code">Coller un code</label><input id="code" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="${esc(code)}"><button class="go" style="margin-top:12px">Reprendre cette avancée</button></form><p role="status">${info}</p>`;

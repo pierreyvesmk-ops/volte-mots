@@ -174,6 +174,25 @@ dialog{border:0;border-radius:22px;background:var(--blanc);color:var(--noir);wid
 .bulle{padding:11px 14px;gap:7px}.bulle h2{font-size:23px}.de{width:70px;height:70px;padding:10px;border-radius:17px}.go{min-height:46px;font-size:20px}.score{padding-bottom:8px}.fond{padding-block:6px calc(7px + env(safe-area-inset-bottom,0px))}.lignes{gap:3px}.ligne{min-height:38px;padding-block:2px}.ligne .tete{width:30px;height:30px}.jeton{--ch:27px}.mescartes{--cw:40px;--ch:54px;min-height:54px}.monciel{gap:6px}.grande{--cw:50px;--ch:70px}.grande b{font-size:32px}
 .g12 .carte{height:20px}.grilles{gap:5px}.tt{margin-bottom:2px}.scores{gap:4px}.scores .tete{width:28px;height:28px}.scores li{font-size:15px;line-height:1.2}.haut h1{font-size:min(12vw,50px)}.haut{padding-top:calc(8px + env(safe-area-inset-top,0px))}.bas{padding-top:9px;border-top-width:6px}.bas .in{gap:6px}.affiche{height:min(29vh,58vw)}.recu input,.duo>.blanc{min-height:44px}.recu{gap:2px}.acc{font-size:15px;line-height:1.3;min-height:3.9em}.bas h2{font-size:25px}.eventail{width:78%;margin:auto}
 .serre .tapis.ciel{display:none}.serre .lignes{gap:2px}.serre .ligne{min-height:35px;padding-block:1px}.serre .g12 .carte{height:17px}.serre .g12 b{font-size:14px}.serre .tapis{--ch:52px;min-height:0}.serre .grilles{gap:4px}.serre .petite{padding:3px 4px}.serre .adv:not(.gout) .tete{width:27px;height:27px}.serre .trou{--ch:42px;margin-top:1px}.serre .trou .g{display:none}.serre .pt{line-height:1.15}.serre .moi .bulle{font-size:13px;line-height:1.2;padding:5px 9px;gap:1px;width:min(270px,72vw)}}
+/* Téléphone couché : la table à gauche, la main et les boutons à droite, le tout hors de l'encoche. */
+@media(orientation:landscape) and (max-height:560px){
+:root{--g:env(safe-area-inset-left,0px);--d:env(safe-area-inset-right,0px);--b:env(safe-area-inset-bottom,0px)}
+#jeu{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr)}
+#table{grid-area:1/1/-1/2;padding:calc(6px + env(safe-area-inset-top,0px)) 10px calc(4px + var(--b)) calc(10px + var(--g));max-width:none}
+#jeu>header{grid-area:1/2;padding:calc(6px + env(safe-area-inset-top,0px)) calc(10px + var(--d)) 6px 10px;gap:6px}#manche{padding:5px 11px 6px;font-size:13px;line-height:1.15}#jeu>header b{display:block;font-size:18px;margin:0}
+#bandeau{grid-area:2/2;padding-right:calc(10px + var(--d))}#etat{grid-area:3/2;padding-right:calc(14px + var(--d));box-shadow:none}
+.fond{grid-area:4/2;display:flex;flex-direction:column;min-height:0;padding:7px var(--d) calc(4px + var(--b)) 0}.score{width:100%;padding-bottom:4px;flex:none}
+#main{flex:1;min-height:0;overflow-y:auto;justify-content:safe center;padding-top:8px}#main.finie{max-height:none;justify-content:flex-start}.poignee{padding-top:10px}
+#main .duo{width:100%}.magrille{width:100%;grid-template-columns:repeat(4,minmax(0,58px))}.t-marche .poignee{--cw:min(48px,7.2vw)}
+.large{padding-block:8px;gap:4px}.scores{margin:0}.scores:has(li:nth-child(7)) li{line-height:1.05}.scores:has(li:nth-child(7)){gap:2px}.scores:has(li:nth-child(7)) .tete{width:23px;height:23px}.scores:has(li:nth-child(7)) strong{font-size:20px}.scores:has(li:nth-child(7)) .barre{height:5px}
+#accueil{flex-direction:row}#accueil>.in{max-width:none;margin:0}
+.haut{flex:1.2;overflow:hidden;padding-left:calc(14px + var(--g));padding-right:14px;justify-content:center}.haut h1,.haut h1.long,.t-marche .haut h1.long{font-size:min(6.2vw,58px)}
+.haut{padding-top:calc(16px + env(safe-area-inset-top,0px))}.duo.egal>*{font-size:17px}.eventail{width:min(84%,105vh)}.affiche{height:min(56vh,40vw)}.qrs{width:min(24vw,46vh)}
+.bas{flex:1;border-top:0;border-left:7px solid var(--blanc);display:grid;align-content:safe center;padding:calc(8px + env(safe-area-inset-top,0px)) var(--d) calc(8px + var(--b)) 0}.bas .in{gap:7px;max-width:520px;padding-inline:14px}.acc{min-height:0}
+dialog{width:min(calc(100vw - 2*max(var(--g),var(--d)) - 16px),620px);max-height:94vh;max-height:94dvh;padding:16px}
+}
+@media(orientation:landscape) and (max-height:560px) and (max-width:620px){#jeu>header b{font-size:14.5px}#manche{padding-inline:9px}}
+@media(orientation:landscape) and (max-height:360px){#main{padding-top:3px}#main .go{min-height:42px;font-size:18px}.monciel{gap:4px}.fond{padding-top:4px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body class="t-goutte">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -196,11 +215,11 @@ dialog{border:0;border-radius:22px;background:var(--blanc);color:var(--noir);wid
 <dialog id="dreg" aria-label="Réglages"><div></div><button class="go" id="okreg">C’est bon</button></dialog>
 <dialog id="points" aria-labelledby="tg"><h2 id="tg" tabindex="-1" autofocus>Scores</h2><div id="grille"></div><button class="go" id="fermer4">Continuer</button></dialog>
 <dialog id="partager" aria-labelledby="tq"><h2 id="tq" tabindex="-1" autofocus>Partager La Goutte d’Eau</h2><p>Vos amis scannent ce code avec leur appareil photo.</p><img id="qr" src="qr.svg" alt="QR code vers le jeu"><p class="lien sm">https://pierreyvesmk-ops.github.io/volte-mots/goutte-d-eau/</p><p class="sm">Pour garder l’icône sur iPhone : ouvrir ce lien dans Safari, toucher Partager, puis « Sur l’écran d’accueil ».</p><button class="go" id="envoyer">Envoyer le lien</button><button class="vert" id="fermer3">Fermer</button></dialog>
-<script src="config.js?v=9184cf5b"></script>
-<script src="noyau.js?v=9184cf5b"></script>
-<script src="qrcode.js?v=9184cf5b"></script>
-<script src="reseau.js?v=9184cf5b"></script>
-<script src="sons.js?v=9184cf5b"></script>
-<script src="goutte.js?v=9184cf5b"></script>
-<script src="app.js?v=9184cf5b"></script>
+<script src="config.js?v=993ba17d"></script>
+<script src="noyau.js?v=993ba17d"></script>
+<script src="qrcode.js?v=993ba17d"></script>
+<script src="reseau.js?v=993ba17d"></script>
+<script src="sons.js?v=993ba17d"></script>
+<script src="goutte.js?v=993ba17d"></script>
+<script src="app.js?v=993ba17d"></script>
 </body></html>

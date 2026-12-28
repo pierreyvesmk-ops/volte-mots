@@ -73,7 +73,7 @@ const nom = j => j === moi && !passe() ? 'Vous' : G.noms[j] + (Ligne.absent(j) ?
 const dit = i => !i ? '' : i[0] === moi && !passe() ? `Vous ${i[2]}${i[3] ? ' ' + i[3] : ''}` : `${G.noms[i[0]]} ${i[1]}${i[3] ? ' ' + i[3] : ''}`;
 // Range la main sur une ou plusieurs lignes qui se chevauchent.
 const rangs = (l, une) => {
-  const cw = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cw')), L = Math.min(innerWidth, 1100) - 20;
+  const cw = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cw')), L = Math.min($('main').clientWidth || innerWidth, 1100) - 20;
   const par = Math.max(1, Math.floor((L - cw) / (une ? 33 : 40)) + 1), n = Math.ceil(l.length / par) || 1, k = Math.ceil(l.length / n), pas = Math.min(cw + 5, k > 1 ? (L - cw) / (k - 1) : cw);
   return serie(n).map(i => `<div class="rang" style="--pas:${pas}px">${l.slice(i * k, i * k + k).join('')}</div>`).join('');
 };
@@ -240,7 +240,9 @@ const options = () => $('options').innerHTML = seg('son', 'Sons', [1, 0], ['Avec
 const regles = enJeu => { options(); $('tr').textContent = J().nom; $('texte').innerHTML = J().regles; $('quitter').hidden = !enJeu; clearTimeout(minuteur); $('regles').showModal(); $('regles').scrollTop = 0; };
 for (const d of ['regles', 'points']) $(d).addEventListener('close', () => { if (ecran === 'jeu' && G && voile < 0) avance(); });
 $('dreg').addEventListener('close', () => { if (ecran === 'accueil') accueil(); });
-addEventListener('resize', () => { if (ecran === 'jeu') dessine(); });
+// L'iPhone annonce parfois la rotation avant d'avoir ses nouvelles mesures : on redessine une seconde fois.
+let tourne = 0;
+addEventListener('resize', () => { if (ecran !== 'jeu') return; dessine(); clearTimeout(tourne); tourne = setTimeout(() => { if (ecran === 'jeu') dessine(); }, 350); });
 
 // ---------- Chacun sur son téléphone ----------
 // Le téléphone qui crée la partie fait l'arbitre : il garde les cartes et envoie à chacun seulement ce qu'il peut voir.

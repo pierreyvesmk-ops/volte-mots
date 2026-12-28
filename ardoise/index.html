@@ -15,7 +15,7 @@
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;color:var(--craie);font:600 16px/1.4 Figtree,system-ui,sans-serif;overflow-x:clip;background:repeating-linear-gradient(91deg,var(--bois) 0 13px,var(--veine) 14px 15px,var(--bois) 17px 34px)}
-#app{min-height:100%;min-height:100dvh;max-width:620px;margin:auto;display:flex;flex-direction:column;padding:calc(9px + env(safe-area-inset-top,0px)) 9px 9px}
+#app{min-height:100%;min-height:100dvh;max-width:620px;margin:auto;display:flex;flex-direction:column;padding:calc(9px + env(safe-area-inset-top,0px)) max(9px,env(safe-area-inset-right,0px)) 9px max(9px,env(safe-area-inset-left,0px))}
 main{flex:1;display:flex;flex-direction:column;gap:18px;background:var(--ard);border-radius:16px;padding:16px 14px 0;box-shadow:0 0 0 2px #7d4f25,inset 0 3px 0 #1d272b}
 h1,h2,.t{font-family:Gochi,"Marker Felt",cursive;font-weight:400;line-height:1;margin:0}
 h1{font-size:clamp(50px,16vw,76px)}h2{font-size:27px}p{margin:0}
@@ -71,4 +71,15 @@ td button{padding:0;width:46px;min-height:44px}
 .qr{display:block;width:min(100%,280px,38vh);margin:auto;border-radius:14px}.lien{text-align:center;overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
 .etapes{list-style:decimal;padding-left:26px;display:grid;gap:6px}
 @media(max-height:640px){.pave button{min-height:45px}.cases button{min-height:46px}main{gap:12px;padding-top:12px}}
-</style></head><body><div id="app"></div><script src="jeu.js"></script></body></html>
+/* Téléphone couché : deux colonnes hors de l'encoche. Debout, .g et .d ne comptent pas. */
+.g,.d,.deuxcol{display:contents}
+@media(orientation:landscape) and (max-height:560px){
+#app{max-width:none;padding-top:calc(6px + env(safe-area-inset-top,0px));padding-bottom:6px}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;align-content:start;gap:12px 22px;padding:10px 16px 0}
+main>*{grid-column:1/-1}main>.g,main>.d{grid-column:auto;display:flex;flex-direction:column;gap:12px}
+h1,.fin h1{font-size:clamp(40px,7vw,60px)}.tete svg{max-height:62px}.pied{padding:6px 0 calc(8px + env(safe-area-inset-bottom,0px));gap:6px}.go{min-height:50px}
+main.v-direct{grid-template-rows:auto minmax(0,1fr) auto}.dir,.dir.deux{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));grid-auto-rows:minmax(150px,1fr)}.eq{min-height:0}.eq .s,.deux .eq .s{font-size:clamp(56px,24vh,110px)}
+.pave{gap:6px}.pave button{min-height:min(48px,11.5vh)}.v-saisie{gap:8px 22px!important}.v-saisie .d .pied{position:static;margin:0;padding-top:0}.v-saisie .cases button{min-height:44px;scroll-margin:60px 0}
+.cl li{padding:5px 0}.cl .s,.cl.gd li:first-child .s{font-size:40px}.fin svg{width:min(70%,200px)}.qr{width:min(100%,40vh)}.v-fin .pied{grid-template-columns:1fr 2fr;align-items:end}.v-fin .pied button{min-height:50px!important}
+}
+</style></head><body><div id="app"></div><script src="jeu.js?v=2"></script></body></html>

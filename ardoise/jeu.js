@@ -54,17 +54,17 @@ const puce = (id, a, v, on, txt) => `<button id="${id}" data-a="${a}" data-v="${
 const VUES = {
   accueil() {
     const r = regle(), l = liste(), p = S.p, eq = JEUX[S.jeu].equipes;
-    return `<div class="tete"><h1>L'Ardoise</h1>${batons(20, COUL)}</div>
+    return `<div class="g"><div class="tete"><h1>L'Ardoise</h1>${batons(20, COUL)}</div>
 ${enLigne && !installee ? '<button id="installer" data-a="installer">Installer sur mon téléphone</button>' : ''}
 ${p && !p.clos ? `<button id="reprendre" class="clair rang" data-a="reprendre"><span class="f" style="text-align:left"><b>Reprendre : ${esc(p.nom)}</b><br>${p.m.length ? esc(et(premiers(p).map(x => p.noms[x.i]))) + ' en tête, ' + pts(premiers(p)[0].s) : 'Aucun point noté'}</span><span class="t" style="font-size:30px">→</span></button>` : ''}
-<section><h2>À quoi jouez-vous ?</h2><div class="puces">${Object.entries(JEUX).map(([k, j]) => puce('j-' + k, 'jeu', k, k === S.jeu, j.nom)).join('')}</div></section>
-<section><h2>${eq ? 'Équipes ou joueurs' : 'Joueurs'}</h2>${l.map((n, i) => `<div class="rang" style="--c:${COUL[i]}"><i class="pt"></i><input class="f" id="nom-${i}" data-nom="${i}" value="${esc(n)}" placeholder="${defaut(i)}" aria-label="Nom ${i + 1}" maxlength="18" autocomplete="off" autocapitalize="words" enterkeyhint="next">${l.length > 2 ? `<button class="x" id="oter-${i}" data-a="oter" data-v="${i}" aria-label="Retirer ${esc(n || defaut(i))}">×</button>` : ''}</div>`).join('')}
+<section><h2>À quoi jouez-vous ?</h2><div class="puces">${Object.entries(JEUX).map(([k, j]) => puce('j-' + k, 'jeu', k, k === S.jeu, j.nom)).join('')}</div></section></div>
+<div class="d"><section><h2>${eq ? 'Équipes ou joueurs' : 'Joueurs'}</h2>${l.map((n, i) => `<div class="rang" style="--c:${COUL[i]}"><i class="pt"></i><input class="f" id="nom-${i}" data-nom="${i}" value="${esc(n)}" placeholder="${defaut(i)}" aria-label="Nom ${i + 1}" maxlength="18" autocomplete="off" autocapitalize="words" enterkeyhint="next">${l.length > 2 ? `<button class="x" id="oter-${i}" data-a="oter" data-v="${i}" aria-label="Retirer ${esc(n || defaut(i))}">×</button>` : ''}</div>`).join('')}
 ${l.length < COUL.length ? `<button id="ajouter" data-a="ajouter">Ajouter ${eq ? 'une équipe' : 'un joueur'}</button>` : ''}</section>
 <section><h2>Règles</h2>
 ${r.direct ? `<div class="puces">${PAS.map((x, i) => puce('pas-' + i, 'pas', i, i === S.pas, `${x[0]}<br><span style="font-size:14px">${x[1].map(v => '+' + v).join(' ')}</span>`)).join('')}</div>` : ''}
 <div class="puces">${puce('s1', 'sens', 1, r.sens > 0, 'Le plus de points gagne')}${puce('s2', 'sens', -1, r.sens < 0, 'Le moins de points gagne')}</div>
 <div class="puces">${puce('f1', 'fin', 'libre', r.fin === 'libre', 'Fin libre')}${puce('f2', 'fin', 'score', r.fin === 'score', 'Fin à un score')}${r.direct ? '' : puce('f3', 'fin', 'manches', r.fin === 'manches', 'Nombre de manches')}</div>
-${r.fin === 'libre' ? '' : `<label class="rang"><span class="f">${r.fin === 'score' ? "La partie s'arrête à" : 'Manches à jouer'}</span><input class="nb" id="n" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="5" value="${r.n}"></label>`}</section>
+${r.fin === 'libre' ? '' : `<label class="rang"><span class="f">${r.fin === 'score' ? "La partie s'arrête à" : 'Manches à jouer'}</span><input class="nb" id="n" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="5" value="${r.n}"></label>`}</section></div>
 ${S.hist.length ? `<section><h2>Parties précédentes</h2>${S.hist.map((h, i) => `<button class="rang" id="h-${i}" data-a="rouvrir" data-v="${i}"><span class="f" style="text-align:left">${esc(h.nom)}<br><span class="sm">${new Date(h.d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}, ${h.clos ? '' : 'pas finie, '}${esc(et(premiers(h).map(x => h.noms[x.i])))} ${h.clos ? premiers(h).length > 1 ? 'gagnent' : 'gagne' : 'en tête'}</span></span><span class="t" style="font-size:26px">${nb(premiers(h)[0].s)}</span></button>`).join('')}</section>` : ''}
 <button id="partager" data-a="partager">Partager L'Ardoise</button>
 <div class="pied"><button class="go" id="commencer" data-a="commencer">Commencer la partie</button></div>`;
@@ -72,8 +72,8 @@ ${S.hist.length ? `<section><h2>Parties précédentes</h2>${S.hist.map((h, i) =>
 
   partage() {
     return `<div class="barre"><button id="accueil" data-a="accueil">Accueil</button><span class="t">Partager</span><span style="width:76px"></span></div>
-<section><p style="text-align:center">Vos amis scannent ce code avec leur appareil photo.</p><img class="qr" src="qr.svg" alt="QR code vers L'Ardoise"><p class="lien sm">${ADRESSE}</p></section>
-${installee ? '' : `<section><h2>Installer l'icône</h2><ol class="etapes">${iphone || !enLigne ? `<li>Ouvrez cette adresse dans Safari.</li><li>Touchez Partager, parfois rangé sous « ··· ».</li><li>Choisissez « Sur l'écran d'accueil », puis Ajouter.</li>` : `<li>Ouvrez le menu du navigateur.</li><li>Choisissez « Ajouter à l'écran d'accueil » ou « Installer ».</li>`}</ol><p class="sm">L'Ardoise s'ouvre ensuite comme une appli, même sans réseau.</p></section>`}
+<div class="g"><section><p style="text-align:center">Vos amis scannent ce code avec leur appareil photo.</p><img class="qr" src="qr.svg" alt="QR code vers L'Ardoise"><p class="lien sm">${ADRESSE}</p></section></div><div class="d">
+${installee ? '' : `<section><h2>Installer l'icône</h2><ol class="etapes">${iphone || !enLigne ? `<li>Ouvrez cette adresse dans Safari.</li><li>Touchez Partager, parfois rangé sous « ··· ».</li><li>Choisissez « Sur l'écran d'accueil », puis Ajouter.</li>` : `<li>Ouvrez le menu du navigateur.</li><li>Choisissez « Ajouter à l'écran d'accueil » ou « Installer ».</li>`}</ol><p class="sm">L'Ardoise s'ouvre ensuite comme une appli, même sans réseau.</p></section>`}</div>
 <div class="pied"><button class="go" id="envoyer" data-a="envoyer">Envoyer le lien</button></div>`;
   },
 
@@ -86,9 +86,9 @@ ${installee ? '' : `<section><h2>Installer l'icône</h2><ol class="etapes">${iph
 <div class="pied"><button id="annuler" data-a="annuler" ${d ? '' : 'disabled style="opacity:.5"'}>${d ? `Annuler ${esc(p.noms[q])} +${d[q]}` : 'Touchez un bouton pour marquer'}</button></div>`;
     }
     const d = p.m.at(-1), max = p.fin === 'score' ? p.n : 0;
-    return `${barre}<p class="sm" style="text-align:center">${but(p)}</p>
-<ol class="cl">${classement(p).map(x => `<li style="--c:${COUL[x.i]}"><span class="r">${d ? x.r : ''}</span><span class="n">${esc(p.noms[x.i])}${d ? `<span class="d">${signe(d[x.i])}</span>` : ''}</span><span class="s">${nb(x.s)}</span>${max ? `<span class="jauge"><i style="width:${Math.min(100, Math.max(0, x.s / max * 100))}%"></i></span>` : ''}</li>`).join('')}</ol>
-${d ? `<section><h2>Feuille de score</h2><p class="sm">Touchez un numéro de manche pour la corriger.</p><div class="scroll"><table><thead><tr><th style="--c:var(--gris)"><span aria-label="Manche">N°</span></th>${p.noms.map((n, i) => `<th style="--c:${COUL[i]}">${esc(n)}</th>`).join('')}</tr></thead><tbody>${p.m.map((m, k) => `<tr><td><button id="m-${k}" data-a="corriger" data-v="${k}" aria-label="Corriger la manche ${k + 1}">${k + 1}</button></td>${m.map(v => `<td>${nb(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>` : ''}
+    return `${barre}<div class="g"><p class="sm" style="text-align:center">${but(p)}</p>
+<ol class="cl">${classement(p).map(x => `<li style="--c:${COUL[x.i]}"><span class="r">${d ? x.r : ''}</span><span class="n">${esc(p.noms[x.i])}${d ? `<span class="d">${signe(d[x.i])}</span>` : ''}</span><span class="s">${nb(x.s)}</span>${max ? `<span class="jauge"><i style="width:${Math.min(100, Math.max(0, x.s / max * 100))}%"></i></span>` : ''}</li>`).join('')}</ol></div><div class="d">
+${d ? `<section><h2>Feuille de score</h2><p class="sm">Touchez un numéro de manche pour la corriger.</p><div class="scroll"><table><thead><tr><th style="--c:var(--gris)"><span aria-label="Manche">N°</span></th>${p.noms.map((n, i) => `<th style="--c:${COUL[i]}">${esc(n)}</th>`).join('')}</tr></thead><tbody>${p.m.map((m, k) => `<tr><td><button id="m-${k}" data-a="corriger" data-v="${k}" aria-label="Corriger la manche ${k + 1}">${k + 1}</button></td>${m.map(v => `<td>${nb(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>` : ''}</div>
 <div class="pied"><button class="go" id="noter" data-a="noter">Noter la manche ${p.m.length + 1}</button></div>`;
   },
 
@@ -96,16 +96,16 @@ ${d ? `<section><h2>Feuille de score</h2><p class="sm">Touchez un numéro de man
     const p = S.p, z = S.saisie, som = z.v.reduce((a, v) => a + (+v || 0), 0), ecart = p.somme - som;
     const T = (a, txt, c = '', l = '') => `<button id="k-${a}" data-a="t" data-v="${a}" class="${c}" ${l ? `aria-label="${l}"` : ''}>${txt}</button>`;
     return `<div class="barre"><button id="retour" data-a="retour">Retour</button><span class="t">Manche ${z.k + 1}</span>${z.k < p.m.length ? '<button id="suppr" data-a="suppr">Supprimer</button>' : '<span style="width:76px"></span>'}</div>
-<div class="cases ${p.noms.length > 5 ? 'deux' : ''}">${p.noms.map((n, i) => `<button id="c-${i}" data-a="case" data-v="${i}" aria-current="${i === z.i}" style="--c:${COUL[i]}"><span class="n">${esc(n)}</span><span class="v">${z.v[i] === '' ? '<span style="color:#a9b7bb">0</span>' : nb(z.v[i])}</span></button>`).join('')}</div>
-<p class="sm" style="text-align:center" aria-live="polite">${p.somme ? `Total ${nb(som)} sur ${p.somme}${ecart ? ecart > 0 ? `, il manque ${ecart}` : `, ${-ecart} de trop` : ', le compte est bon'}` : `Total de la manche : ${nb(som)}`}</p>
-<div class="pied"><div class="pave">${T(1, 1)}${T(2, 2)}${T(3, 3)}${T('eff', '⌫', '', 'Effacer')}${T(4, 4)}${T(5, 5)}${T(6, 6)}${T('neg', '+/−', '', 'Changer le signe')}${T(7, 7)}${T(8, 8)}${T(9, 9)}${p.somme ? T('reste', 'Le reste', 'txt') : T('x2', '× 2', '', 'Doubler')}${T('00', '00')}${T(0, 0)}<button id="k-suiv" data-a="t" data-v="suiv" class="txt clair" style="grid-column:span 2">Joueur suivant</button></div>
-<button class="go" id="valider" data-a="valider">Valider la manche</button></div>`;
+<div class="g"><div class="cases ${p.noms.length > 5 ? 'deux' : ''}">${p.noms.map((n, i) => `<button id="c-${i}" data-a="case" data-v="${i}" aria-current="${i === z.i}" style="--c:${COUL[i]}"><span class="n">${esc(n)}</span><span class="v">${z.v[i] === '' ? '<span style="color:#a9b7bb">0</span>' : nb(z.v[i])}</span></button>`).join('')}</div>
+<p class="sm" style="text-align:center" aria-live="polite">${p.somme ? `Total ${nb(som)} sur ${p.somme}${ecart ? ecart > 0 ? `, il manque ${ecart}` : `, ${-ecart} de trop` : ', le compte est bon'}` : `Total de la manche : ${nb(som)}`}</p></div>
+<div class="d"><div class="pied"><div class="pave">${T(1, 1)}${T(2, 2)}${T(3, 3)}${T('eff', '⌫', '', 'Effacer')}${T(4, 4)}${T(5, 5)}${T(6, 6)}${T('neg', '+/−', '', 'Changer le signe')}${T(7, 7)}${T(8, 8)}${T(9, 9)}${p.somme ? T('reste', 'Le reste', 'txt') : T('x2', '× 2', '', 'Doubler')}${T('00', '00')}${T(0, 0)}<button id="k-suiv" data-a="t" data-v="suiv" class="txt clair" style="grid-column:span 2">Joueur suivant</button></div>
+<button class="go" id="valider" data-a="valider">Valider la manche</button></div></div>`;
   },
 
   fin() {
     const p = S.p, g = premiers(p), c = classement(p);
-    return `<div class="fin">${batons(15, g.map(x => COUL[x.i]))}<h1 ${g.length < 2 ? `style="color:${COUL[g[0].i]}"` : ''}>${esc(et(g.map(x => p.noms[x.i])))}</h1><p>${g.length > 1 ? 'Égalité' : 'Victoire'} avec ${pts(g[0].s)} (${esc(p.nom)}${p.direct ? '' : `, ${p.m.length} manche${p.m.length > 1 ? 's' : ''}`})</p></div>
-<ol class="cl gd">${c.map(x => `<li style="--c:${COUL[x.i]}"><span class="r">${x.r}</span><span class="n">${esc(p.noms[x.i])}</span><span class="s">${nb(x.s)}</span></li>`).join('')}</ol>
+    return `<div class="g"><div class="fin">${batons(15, g.map(x => COUL[x.i]))}<h1 ${g.length < 2 ? `style="color:${COUL[g[0].i]}"` : ''}>${esc(et(g.map(x => p.noms[x.i])))}</h1><p>${g.length > 1 ? 'Égalité' : 'Victoire'} avec ${pts(g[0].s)} (${esc(p.nom)}${p.direct ? '' : `, ${p.m.length} manche${p.m.length > 1 ? 's' : ''}`})</p></div></div><div class="d">
+<ol class="cl gd">${c.map(x => `<li style="--c:${COUL[x.i]}"><span class="r">${x.r}</span><span class="n">${esc(p.noms[x.i])}</span><span class="s">${nb(x.s)}</span></li>`).join('')}</ol></div>
 <div class="pied"><button id="continuer" data-a="continuer">Revenir à la partie</button><div class="rang"><button class="f" id="accueil" data-a="accueil" style="min-height:58px">Accueil</button><button class="go f" id="revanche" data-a="revanche" style="flex:1.6">Revanche</button></div></div>`;
   },
 };
@@ -113,7 +113,7 @@ ${d ? `<section><h2>Feuille de score</h2><p class="sm">Touchez un numéro de man
 function rendre(haut) {
   if (!VUES[S.vue] || !['accueil', 'partage'].includes(S.vue) && !S.p || S.vue === 'saisie' && !S.saisie) S.vue = 'accueil';
   const f = document.activeElement?.id;
-  app.innerHTML = `<main>${VUES[S.vue]()}</main>`;
+  app.innerHTML = `<main class="v-${S.vue === 'partie' && S.p.direct ? 'direct' : S.vue}">${VUES[S.vue]()}</main>`;
   if (haut) scrollTo(0, 0); else if (f) document.getElementById(f)?.focus({ preventScroll: true });
   document.querySelector('.cases [aria-current=true]')?.scrollIntoView({ block: 'nearest' });
   garde();
