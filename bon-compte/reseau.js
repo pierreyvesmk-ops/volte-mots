@@ -42,7 +42,7 @@ const Reseau = (() => {
     };
     const battement = setInterval(() => { if (!pret) return; if (Date.now() - vie > 55000) return ouvre(); envoie(paquet(0xC0, [])); }, 20000);
     // Retour au premier plan : la liaison peut être morte sans que le téléphone le dise.
-    const reveille = () => { attente = 1000; if (!pret) { if (!ws || Date.now() - ne > 4000) ouvre(); return; } const t = Date.now(); envoie(paquet(0xC0, [])); setTimeout(() => { if (!ferme && pret && vie < t) ouvre(); }, 4000); };
+    const reveille = force => { attente = 1000; if (force) return ouvre(); if (!pret) { if (!ws || Date.now() - ne > 4000) ouvre(); return; } const t = Date.now(); envoie(paquet(0xC0, [])); setTimeout(() => { if (!ferme && pret && vie < t) ouvre(); }, 4000); };
     ouvre();
     return { get pret() { return pret; }, reveille, publie: d => { const t = texte(sujet), p = new Uint8Array(t.length + d.length); p.set(t); p.set(d, t.length); envoie(paquet(0x31, p)); },
       ferme: () => { ferme = true; clearInterval(battement); clearTimeout(relance); clearTimeout(garde); try { ws?.close(); } catch {} } };
@@ -79,7 +79,7 @@ const Reseau = (() => {
         }, pret => { l.vu = null; l.texte = null; l.libre = Date.now() + 1500; dit(); if (pret) bientot(1600); }); // le temps de recevoir la version conservée avant d'écrire
         return l; });
     })();
-    return { change: () => { dit(); bientot(250); }, reveille: () => liens.forEach(l => l.c.reveille()), ferme: () => { clos = true; clearTimeout(minuteur); liens.forEach(l => l.c.ferme()); } };
+    return { change: () => { dit(); bientot(250); }, reveille: force => liens.forEach(l => l.c.reveille(force)), ferme: () => { clos = true; clearTimeout(minuteur); liens.forEach(l => l.c.ferme()); } };
   };
   return { ouvre };
 })();

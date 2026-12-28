@@ -11,7 +11,7 @@
 // Sur iPhone, l'icône garde l'adresse affichée, donc le code du groupe, à condition de ne pas annoncer de manifeste.
 if (!/iPhone|iPad|iPod/.test(navigator.userAgent) && !(navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) document.write('<link rel="manifest" href="manifest.webmanifest">');
 </script>
-<link rel="stylesheet" href="style.css?v=32e95dbe">
+<link rel="stylesheet" href="style.css?v=f0459acb">
 </head><body>
 <main id="accueil" hidden></main>
 <div id="appli" hidden>
@@ -24,6 +24,7 @@ if (!/iPhone|iPad|iPod/.test(navigator.userAgent) && !(navigator.platform === 'M
   <main id="vues">
     <section id="liste" aria-label="Liste de courses">
       <div id="rayonnage">
+        <div id="direct"></div>
         <form id="ajout" autocomplete="off"><input id="saisie" placeholder="Ajouter : lait, 2 kg de pommes…" aria-label="Ajouter un article" enterkeyhint="done" maxlength="200"><button class="plein" aria-label="Ajouter">+</button></form>
         <div id="idees" class="puces"></div>
         <div id="acheter"></div>
@@ -37,11 +38,11 @@ if (!/iPhone|iPad|iPod/.test(navigator.userAgent) && !(navigator.platform === 'M
 </div>
 <dialog id="boite"><div id="contenu"></div></dialog>
 <div id="annonce" role="status"></div>
-<script src="config.js?v=32e95dbe"></script>
-<script src="comptes.js?v=32e95dbe"></script>
-<script src="fusion.js?v=32e95dbe"></script>
-<script src="reseau.js?v=32e95dbe"></script>
-<script src="catalogue.js?v=32e95dbe"></script>
-<script src="qrcode.js?v=32e95dbe"></script>
-<script src="app.js?v=32e95dbe"></script>
+<script src="config.js?v=f0459acb"></script>
+<script src="comptes.js?v=f0459acb"></script>
+<script src="fusion.js?v=f0459acb"></script>
+<script src="reseau.js?v=f0459acb"></script>
+<script src="catalogue.js?v=f0459acb"></script>
+<script src="qrcode.js?v=f0459acb"></script>
+<script src="app.js?v=f0459acb"></script>
 </body></html>

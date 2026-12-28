@@ -31,6 +31,7 @@ header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
 #vues[data-o=liste]>#liste{gap:0}#rayonnage{display:contents}#panier{order:1}#panier:not(:empty){margin-top:20px}#proposer{order:2}
 
 #ajout{display:flex;gap:8px;position:sticky;top:0;z-index:3;background:var(--fond);padding:calc(var(--sh)*0 + 8px) 0}#ajout button{flex:none;width:50px;padding:0;font-size:26px;line-height:1}
+#direct{display:grid;gap:8px;margin:4px 0}#direct:empty{display:none}.bandeau{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:9px 14px;border:0;border-radius:10px;background:var(--carte);text-align:left;font-weight:400}.bandeau p{flex:1;min-width:0;line-height:1.25}.bandeau small{display:block}.bandeau button{flex:none}.bandeau.vif{background:var(--jaune);color:var(--noir)}.vif small{color:inherit}.voir{font-weight:600;text-decoration:underline}.pris{display:block}
 .puces{display:flex;flex-wrap:wrap;gap:8px}.puces button{font-weight:500;padding:6px 12px}.puces button:disabled{opacity:.45}#idees:not(:empty){padding-bottom:8px}
 .rayon{font-size:15px;color:var(--gris);font-weight:600;margin:16px 0 8px}#acheter>.rayon:first-child{margin-top:8px}
 .grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(102px,1fr));gap:8px}

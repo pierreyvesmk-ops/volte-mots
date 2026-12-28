@@ -30,7 +30,7 @@
   const ecrit = lot => { const t = Fusion.heure(E), avant = {}; for (const [k, f] of Object.entries(lot)) { avant[k] = E[k]; E[k] = { ...f, t }; delete E[k].id; }
     garde('bon-compte-g-' + app.actif, E); salon?.change(); rend();
     return () => { ecrit(Object.fromEntries(Object.entries(avant).map(([k, f]) => [k, f || { x: 1 }]))); }; };
-  const recoit = s => { let autre; try { autre = JSON.parse(s); } catch { return; } if (!Fusion.fusionne(E, autre)) return; garde('bon-compte-g-' + app.actif, E); rendPlusTard(); };
+  const recoit = s => { let autre; try { autre = JSON.parse(s); } catch { return; } const avant = { ...E }; if (!Fusion.fusionne(E, autre)) return; garde('bon-compte-g-' + app.actif, E); rendPlusTard(); nouvelles(avant); };
   // Ne jamais redessiner un champ pendant que quelqu'un y écrit.
   let enAttente = false;
   const saisieEnCours = () => { const a = document.activeElement; return a && a.matches('input,select') && a.id !== 'saisie' && $('vues').contains(a); };
@@ -59,6 +59,27 @@
   const deuxTemps = (b, texte, fait) => { let arme = 0; const t = b.textContent; b.onclick = () => { if (arme) return fait(); arme = 1; b.textContent = texte; setTimeout(() => { arme = 0; b.textContent = t; }, 4000); }; };
   const erreur = (id, t) => { const p = $(id); p.textContent = t; p.hidden = !t; if (t) p.scrollIntoView({ block: 'nearest' }); return false; };
 
+  // ---------- En direct : qui fait les courses, ce qui a déjà été pris ou acheté ----------
+  const DUREE = 3 * 36e5, liste2 = l => l.length > 2 ? `${l.slice(0, 2).join(', ')} et ${l.length - 2} autre${l.length > 3 ? 's' : ''}` : l.join(' et ');
+  const ilYa = t => { const m = Math.max(0, Math.round((Date.now() - t) / 6e4)); return m < 1 ? 'à l’instant' : m < 60 ? `il y a ${m} min` : `il y a ${Math.floor(m / 60)} h${m % 60 ? ' ' + String(m % 60).padStart(2, '0') : ''}`; };
+  const heureDe = t => new Date(t).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+  const quand = d => { const n = Math.round((dateDe(jour()) - dateDe(d.j)) / 864e5), t = n === 0 ? 'aujourd’hui' : n === 1 ? 'hier' : 'le ' + dateDe(d.j).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }); return t + (d.h && jour(new Date(d.h)) === d.j ? ' à ' + heureDe(d.h) : ''); };
+  const dernieres = () => depenses().filter(d => d.type === 'courses').sort((a, b) => a.j < b.j ? 1 : a.j > b.j ? -1 : (b.h || b.t) - (a.h || a.t))[0];
+  const enCourses = () => { const pan = articles().filter(a => a.e === 1 && a.pt); return membres().map(m => { const l = pan.filter(a => a.par === m.id); return { id: m.id, n: l.length, debut: +m.c || 0, vu: Math.max(+m.c || 0, ...l.map(a => a.pt)) }; }).filter(x => x.vu && Date.now() - x.vu < DUREE); };
+  const rendDirect = () => { const l = enCourses(), autres = l.filter(x => x.id !== moi()), jy = +E['m:' + moi()]?.c && Date.now() - E['m:' + moi()].c < DUREE, d = dernieres(), auj = d && d.j === jour(), qui = d && (d.qui || d.par);
+    $('direct').innerHTML = autres.map(x => `<div class="bandeau vif">${pastille(x.id)}<p><b>${h(nom(x.id))} fait les courses${Date.now() - x.vu < 18e5 ? ' en ce moment' : ''}</b><small>${x.n ? `${x.n} article${x.n > 1 ? 's' : ''} au panier, dernier signe ${ilYa(x.vu)}` : `Départ ${ilYa(x.debut)}`}</small></p></div>`).join('')
+      + (d ? `<button class="bandeau${auj ? ' vif' : ''}" id="voir-courses">${pastille(qui)}<p><b>${auj ? 'Courses déjà faites aujourd’hui' : 'Dernières courses'}</b><small>${h(nomMoi(qui))}, ${quand(d)} · ${argent(d.m)}</small></p><span class="voir">Voir</span></button>` : '')
+      + (jy ? '<div class="bandeau"><p><b>Tu fais les courses</b><small>Le groupe le voit.</small></p><button id="fini-courses">Arrêter</button></div>' : membres().length > 1 && !autres.length ? '<button class="discret" id="pars-courses">Prévenir que je fais les courses</button>' : ''); };
+  setInterval(() => { if (actif()?.moi && !document.hidden && !$('appli').hidden) rendDirect(); }, 30000);
+  const voitCourses = id => { const d = depenses().find(x => x.id === id); if (!d) return; const q = d.qui || d.par, l = d.art || [];
+    boite(`${entete('Courses')}<p>Faites par <b>${h(q === moi() ? 'toi' : nom(q))}</b> ${quand(d)}. Payées par <b>${h(d.par === moi() ? 'toi' : nom(d.par))}</b> : <b>${argent(d.m)}</b>.</p>${l.length ? `<h2>Déjà acheté</h2><ul class="achats">${l.map(a => `<li><span>${h(a[0])}</span><span>${a[1] ? argent(a[1]) : ''}</span></li>`).join('')}</ul>` : '<p class="note">Aucun article détaillé.</p>'}<button id="v-mod">Modifier</button>`); $('v-mod').onclick = () => depense(id); };
+  // Ce que les autres viennent de faire, annoncé pendant que l'application est ouverte.
+  const nouvelles = avant => { if (!moi() || $('appli').hidden) return; const neuf = Object.entries(E).filter(([k, f]) => avant[k] !== f && !f.x);
+    const d = neuf.filter(([k, f]) => k.startsWith('d:') && !avant[k] && f.type === 'courses' && (f.qui || f.par) !== moi()).map(x => x[1]).sort((a, b) => (b.h || 0) - (a.h || 0))[0];
+    if (d) return annonce(`${nom(d.qui || d.par)} a fait les courses ${quand(d)} : ${argent(Math.round(+d.m) || 0)}.`);
+    const pris = neuf.filter(([k, f]) => k.startsWith('a:') && f.e === 1 && avant[k]?.e !== 1 && f.par && f.par !== moi()); if (pris.length) return annonce(`${nom(pris[0][1].par)} a pris : ${liste2(pris.filter(x => x[1].par === pris[0][1].par).map(x => x[1].n))}.`);
+    const part = neuf.find(([k, f]) => k.startsWith('m:') && f.c && !avant[k]?.c && k.slice(2) !== moi() && Date.now() - f.c < DUREE); if (part) annonce(`${part[1].n} part faire les courses.`); };
+
   // ---------- Liste ----------
   const met = (n, q = '', r) => { const k = racine(n); if (!k) return null; const v = E['a:' + k], c = reconnait(n);
     if (v && !v.x && v.e === 0) return [k, { ...v, q: q || v.q || '' }];
@@ -66,7 +87,7 @@
   const ajoute = l => { const lot = {}; for (const a of l) { const x = met(a.n, a.q, a.r); if (x) lot['a:' + x[0]] = x[1]; } if (Object.keys(lot).length) ecrit(lot); };
   const totalPanier = l => l.reduce((s, a) => s + (+a.p || 0), 0);
   const tuile = a => `<div class="tuile"><button class="corps" data-prend="${h(a.id)}" aria-label="${h(a.n)}${a.q ? ', ' + h(a.q) : ''}, mettre au panier"><span class="em" aria-hidden="true">${image(a)}</span><span class="nm">${h(a.n)}</span>${a.q ? `<span class="qt">${h(a.q)}</span>` : ''}</button><button class="plus" data-detail="${h(a.id)}" aria-label="Modifier ${h(a.n)}">···</button></div>`;
-  const rendListe = () => {
+  const rendListe = () => { rendDirect();
     const tout = articles(), faire = tout.filter(a => a.e === 0), pan = tout.filter(a => a.e === 1).sort((a, b) => String(a.n).localeCompare(String(b.n), 'fr'));
     $('n-liste').hidden = !faire.length; $('n-liste').textContent = faire.length;
     const par = RAYONS.map((r, i) => [r, faire.filter(a => rayon(a) === i).sort((a, b) => String(a.n).localeCompare(String(b.n), 'fr'))]).filter(x => x[1].length);
@@ -77,7 +98,7 @@
     $('proposer').innerHTML = (hab.length ? `<h2 class="rayon">Tes habitudes</h2><div class="puces">${hab.map(a => `<button data-ajoute="${h(a.n)}">${image(a)} ${h(a.n)}</button>`).join('')}</div>` : '')
       + `<h2 class="rayon">Tous les rayons</h2><div class="rayons">${RAYONS.slice(0, -1).map((r, i) => `<details data-r="${i}"${ouverts.has(String(i)) ? ' open' : ''}><summary><span aria-hidden="true">${r.e}</span>${r.nom}</summary><div class="puces">${r.articles.map(a => { const d = deja.has(racine(a.n)); return `<button data-ajoute="${h(a.n)}"${d ? ' disabled' : ''}>${a.e} ${h(a.n)}</button>`; }).join('')}</div></details>`).join('')}</div>`;
     const t = totalPanier(pan), sans = pan.filter(a => !a.p).length;
-    $('panier').innerHTML = pan.length ? `<div class="ticket"><h2>Dans le panier</h2><ul>${pan.map(a => `<li><button class="retire" data-remet="${h(a.id)}" aria-label="Remettre ${h(a.n)} dans la liste">↩</button><span class="nm">${h(a.n)}${a.q ? ` <small>${h(a.q)}</small>` : ''}</span><input inputmode="decimal" data-prix="${h(a.id)}" value="${champ(a.p)}" placeholder="${a.l ? champ(a.l) : 'prix'}" aria-label="Prix de ${h(a.n)}" maxlength="9"></li>`).join('')}</ul>
+    $('panier').innerHTML = pan.length ? `<div class="ticket"><h2>Dans le panier</h2><ul>${pan.map(a => `<li><button class="retire" data-remet="${h(a.id)}" aria-label="Remettre ${h(a.n)} dans la liste">↩</button><span class="nm">${h(a.n)}${a.q ? ` <small>${h(a.q)}</small>` : ''}${a.par && a.par !== moi() ? `<small class="pris">pris par ${h(nom(a.par))}</small>` : ''}</span><input inputmode="decimal" data-prix="${h(a.id)}" value="${champ(a.p)}" placeholder="${a.l ? champ(a.l) : 'prix'}" aria-label="Prix de ${h(a.n)}" maxlength="9"></li>`).join('')}</ul>
       <div class="total"><span>Total</span><output id="t-total">${argent(t)}</output></div><p class="note" id="t-note">${noteTicket(sans, pan.length)}</p><button class="plein" id="caisse">Passer en caisse</button></div>` : '';
     $('liste').classList.toggle('avec', !!pan.length);
   };
@@ -91,11 +112,14 @@
   $('panier').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('[data-prix]')) { const l = [...$('panier').querySelectorAll('[data-prix]')], s = l[l.indexOf(e.target) + 1]; s ? s.focus() : e.target.blur(); } });
   $('liste').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
-    if (d.prend) { const a = E['a:' + d.prend]; if (a) ecrit({ ['a:' + d.prend]: { ...a, e: 1 } }); }
+    if (d.prend) { const a = E['a:' + d.prend]; if (a) ecrit({ ['a:' + d.prend]: { ...a, e: 1, par: moi(), pt: Date.now() } }); }
     else if (d.remet) { const a = E['a:' + d.remet]; if (a) ecrit({ ['a:' + d.remet]: { ...a, e: 0 } }); }
     else if (d.detail) detail(d.detail);
     else if (d.ajoute) { ajoute([{ n: d.ajoute }]); if (b.closest('#idees')) { $('saisie').value = ''; idees(); } }
     else if (b.id === 'caisse') depense(null, true);
+    else if (b.id === 'voir-courses') voitCourses(dernieres().id);
+    else if (b.id === 'pars-courses') { ecrit({ ['m:' + moi()]: { ...E['m:' + moi()], c: Date.now() } }); annonce('Le groupe voit que tu fais les courses.'); }
+    else if (b.id === 'fini-courses') ecrit({ ['m:' + moi()]: { ...E['m:' + moi()], c: 0 } });
   });
   // La virgule sépare les articles, sauf dans un nombre (« 1,5 l de lait »).
   $('ajout').onsubmit = e => { e.preventDefault(); const l = $('saisie').value.split(/,(?!\d)|[;\n]/).map(decoupe).filter(a => racine(a.n)); if (!l.length) return; ajoute(l); $('saisie').value = ''; idees(); };
@@ -132,11 +156,11 @@
     f.addEventListener('input', calcule); f.addEventListener('change', calcule); calcule();
     f.onsubmit = e => { e.preventDefault(); const m = Comptes.lit($('f-m').value), par = f.querySelector('[name=par]:checked')?.value, l = coches();
       if (!m) { $('f-m').focus(); return erreur('f-e', 'Entre le montant, par exemple 42,30.'); } if (!par) return erreur('f-e', 'Choisis qui a payé.');
-      const o = { n: $('f-n').value.trim() || (caisse ? 'Courses' : 'Dépense'), m, par, j: $('f-j').value || jour(), type: d.type || (caisse ? 'courses' : 'autre') };
+      const o = { n: $('f-n').value.trim() || (caisse ? 'Courses' : 'Dépense'), m, par, j: $('f-j').value || jour(), type: d.type || (caisse ? 'courses' : 'autre'), h: d.h || (v ? 0 : Date.now()), qui: d.qui || (v ? d.par : moi()) };
       if (libre()) { const s = saisies(); if (Object.values(s).includes(null)) return erreur('f-e', 'Une part n’est pas un montant valable.'); if (Object.values(s).reduce((a, c) => a + c, 0) !== m) return erreur('f-e', 'Le total des parts doit être égal au montant.'); o.parts = Object.fromEntries(Object.entries(s).filter(([, c]) => c)); }
       else { if (!l.length) return erreur('f-e', 'Choisis au moins une personne.'); o.pour = l; }
       if (d.art) o.art = d.art; const lot = { ['d:' + idD]: o };
-      if (caisse) { o.art = pan.map(a => [a.q ? `${a.n} (${a.q})` : a.n, a.p || 0]); for (const a of pan) { const x = E['a:' + a.id]; if (x) lot['a:' + a.id] = { ...x, e: 2, l: a.p || x.l || 0, p: 0, c: (x.c || 0) + 1 }; } }
+      if (caisse) { o.art = pan.map(a => [a.q ? `${a.n} (${a.q})` : a.n, a.p || 0]); for (const a of pan) { const x = E['a:' + a.id]; if (x) lot['a:' + a.id] = { ...x, e: 2, l: a.p || x.l || 0, p: 0, c: (x.c || 0) + 1 }; } if (E['m:' + moi()]?.c) lot['m:' + moi()] = { ...E['m:' + moi()], c: 0 }; }
       ferme(); const u = ecrit(lot); if (caisse) { ouvre('comptes'); annonce(`Courses enregistrées : ${argent(m)}.`, u); } else annonce('Dépense enregistrée.', u); };
     if (v) $('f-x').onclick = () => { ferme(); annonce('Dépense supprimée.', ecrit({ ['d:' + id]: { x: 1 } })); };
   };
@@ -155,7 +179,7 @@
       <div class="historique"><h2>Historique</h2>${l.length ? Object.entries(lignes).map(([k, ds]) => `<h3>${dateDe(k + '-01').toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' })}</h3><ul>${ds.map(d => `<li><button data-dep="${h(d.id)}"><time>${dateDe(d.j).toLocaleDateString('fr-FR', { day: 'numeric' })}</time><span class="nm">${d.type === 'remb' ? 'Remboursement' : h(d.n)}<small>${d.type === 'remb' ? `${h(nomMoi(d.par))} → ${h((d.pour || []).map(nomMoi).join(', '))}` : `Payé par ${h(d.par === moi() ? 'toi' : nom(d.par))}`}</small></span><b>${argent(d.m)}</b></button></li>`).join('')}</ul>`).join('') : '<p class="vide">Passe en caisse depuis la liste, ou ajoute une dépense : le partage se calcule tout seul.</p>'}</div>`;
     $('c-plus').onclick = () => depense();
     $('comptes').querySelectorAll('[data-regle]').forEach(b => { const x = v[b.dataset.regle]; b.onclick = () => regle(x); });
-    $('comptes').querySelectorAll('[data-dep]').forEach(b => { b.onclick = () => { const d = E['d:' + b.dataset.dep]; d.type === 'remb' ? voitRemb(b.dataset.dep) : depense(b.dataset.dep); }; });
+    $('comptes').querySelectorAll('[data-dep]').forEach(b => { b.onclick = () => { const d = E['d:' + b.dataset.dep]; d.type === 'remb' ? voitRemb(b.dataset.dep) : d.type === 'courses' ? voitCourses(b.dataset.dep) : depense(b.dataset.dep); }; });
     if ($('c-recap')) $('c-recap').onclick = () => partage({ text: `${nomGroupe()}, pour être quittes :\n` + v.map(x => `${nom(x.de)} doit ${argent(x.m)} à ${nom(x.a)}`).join('\n') }, 'Récapitulatif copié.');
   };
   const regle = x => { boite(`${entete('Remboursement')}<form id="f"><p>${h(x.de === moi() ? 'Tu as remboursé ' : nom(x.de) + ' a remboursé ')}<b>${h(x.a === moi() ? 'toi' : nom(x.a))}</b> ?</p><label class="etiquette"><span>Montant</span><input id="f-m" inputmode="decimal" value="${champ(x.m)}" maxlength="11"></label><p class="faute" id="f-e" role="alert" hidden></p><button class="plein">Noter le remboursement</button></form>`);
@@ -225,7 +249,8 @@
   const lien = () => { const c = location.hash.startsWith('#g=') && codeDe(location.hash); if (c && c !== app.actif) { rejoint(c); return true; } };
   addEventListener('hashchange', lien);
   addEventListener('storage', e => { if (e.key === 'bon-compte-g-' + app.actif && e.newValue) recoit(e.newValue); });
-  const reveil = () => { if (!document.hidden) salon?.reveille(); };
+  // Après une pause, la liaison d'un iPhone est presque toujours morte : on la rouvre sans attendre, pour recevoir aussitôt ce que les autres ont fait.
+  let cache = 0; const reveil = () => { if (document.hidden) { cache = Date.now(); return; } salon?.reveille(cache && Date.now() - cache > 8000); cache = 0; if (moi() && !$('appli').hidden) rendDirect(); };
   document.addEventListener('visibilitychange', () => { reveil(); verifie(); }); addEventListener('pageshow', reveil); addEventListener('online', () => { reveil(); rendLien(); }); addEventListener('offline', rendLien);
   // Le clavier de l'iPhone recouvre le bas de l'écran : la feuille remonte d'autant.
   const vv = window.visualViewport; if (vv) { const f = () => { document.documentElement.style.setProperty('--clavier', Math.max(0, innerHeight - vv.height - vv.offsetTop) + 'px'); document.documentElement.style.setProperty('--haut', vv.height + 'px'); }; vv.addEventListener('resize', f); vv.addEventListener('scroll', f); f(); }
