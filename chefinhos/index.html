@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Les petits chefinhos</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Le réveillon se cuisine ensemble : toutes les recettes, étape par étape.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Chefinhos">
+<meta property="og:title" content="Les petits chefinhos"><meta property="og:description" content="Le réveillon se cuisine ensemble. Choisis un plat, enfile ta toque !"><meta property="og:image" content="https://pierreyvesmk-ops.github.io/volte-mots/chefinhos/apercu.png">
+<meta name="theme-color" content="#ffcf33">
+<style>
+@font-face{font-family:Grandstander;src:url(grandstander.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Figtree;src:url(figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:light dark;--sun:#ffcf33;--pot:#14594c;--tom:light-dark(#c9321f,#ff7d66);--bg:light-dark(#ffffff,#0f2622);--ink:light-dark(#12302a,#f3f1e4);--soft:light-dark(#4a635d,#b3c7c0);--line:light-dark(#d5e0dc,#2b4a43);--field:light-dark(#e6f2ec,#17362f);--sheet:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3,.f{font-family:Grandstander,"Trebuchet MS",sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--tom);outline-offset:3px;border-radius:8px}
+.w{max-width:760px;margin:0 auto;padding-inline:max(18px,env(safe-area-inset-left,0px))}
+[hidden]{display:none!important}img{max-width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--sun);color:#12302a;overflow:hidden}
+header .w{padding-top:max(14px,env(safe-area-inset-top,0px))}
+.lang{display:flex;gap:6px;justify-content:center}
+.lang button{min-height:44px;padding:0 14px;border-radius:22px;font-weight:700;font-size:15px}
+.lang [aria-pressed=true]{background:#12302a;color:#fff}
+h1{font-size:clamp(40px,12.4vw,68px);text-align:center;padding-top:30px;line-height:.92}
+h1 span{position:relative;display:inline-block}h1 .tq{position:absolute;width:.92em;right:-.76em;top:-.36em;transform:rotate(16deg)}
+header p{text-align:center;margin:12px auto 0;max-width:30em;font-weight:600}
+#trio{display:block;width:min(100%,560px);margin:12px auto 0;overflow:visible}
+</style>
+<header id="head"><div class="w">
+<div class="lang" role="group" aria-label="Langue, idioma"><button data-l="0">Français</button><button data-l="1">Español</button><button data-l="2">Português</button></div>
+<h1>Les petits <span>chefinhos<svg class="tq" viewBox="0 0 100 92" aria-hidden="true"><path d="M24 56C4 54 2 26 24 24 28 4 54 0 62 14 84 6 104 34 78 54L76 80Q50 90 26 80Z" fill="#fff" stroke="#12302a" stroke-width="5" stroke-linejoin="round"/><path d="M25 66Q50 75 77 66M40 40v14M52 38v17M64 40v14" fill="none" stroke="#12302a" stroke-width="4" stroke-linecap="round"/></svg></span></h1>
+<p data-t="sub"></p>
+<svg id="trio" viewBox="0 0 566 232" aria-hidden="true"></svg>
+</div></header>
+<style>
+#now{background:var(--pot);color:#fff}#now .w{padding-block:20px 22px}
+#day #now h2{font-size:27px;margin:2px 0 6px;padding:0}#now p{margin:0}#now .k{font-weight:700;color:var(--sun)}
+#now .r{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.b{min-height:46px;padding:0 18px;border-radius:23px;font-weight:700;background:var(--sun);color:#12302a}
+.b.o{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+#prog{height:10px;border-radius:5px;background:#0b3e35;margin-top:18px;overflow:hidden}#prog i{display:block;height:100%;background:var(--sun);width:0;transition:width .4s}
+#day h2,#menu h2{font-size:32px;padding-top:30px}
+.lead{color:var(--soft);margin:8px 0 6px}
+#line{list-style:none;margin:14px 0 0;padding:0}
+#line li{display:grid;grid-template-columns:78px minmax(0,1fr) 48px;gap:0 10px;align-items:start;border-top:1px solid var(--line);padding:14px 0}
+#line .h{font-size:19px;white-space:nowrap;padding-top:2px;font-variant-numeric:tabular-nums}
+#line a{color:inherit;text-decoration:none;display:block}#line a b{color:var(--tom)}
+#line .q{color:var(--soft);font-weight:600}
+.tick{width:46px;height:46px;display:grid;place-items:center}.tick i{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 2.5px var(--soft);display:grid;place-items:center}
+.tick[aria-pressed=true] i{background:var(--pot);box-shadow:none}.tick[aria-pressed=true] i::after{content:"";width:13px;height:7px;border:solid #fff;border-width:0 0 3px 3px;transform:translateY(-2px) rotate(-45deg)}
+.done a,.done .h,.done p{opacity:.5}.done p{text-decoration:line-through}
+#line .cur{background:var(--field);margin-inline:-12px;padding-inline:12px;border-radius:14px;border-color:transparent}
+</style>
+<main id="day">
+<section id="now"><div class="w"><p class="k" id="nk"></p><h2 id="nt"></h2><p id="np"></p><div class="r" id="nr"></div><div id="prog"><i></i></div></div></section>
+<div class="w"><h2 data-t="day"></h2><p class="lead" data-t="dayl"></p><ol id="line"></ol></div>
+</main>
+<style>
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:18px}
+.card{display:block;text-decoration:none;color:inherit;border-radius:22px;overflow:hidden;background:var(--field)}
+.card .im{background:var(--sheet);height:190px;display:grid;place-items:center;padding:12px;border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0}
+.card img{max-height:166px;object-fit:contain;display:block}
+.card .tx{padding:14px 18px 16px}.card h3{font-size:24px}.card p{margin:5px 0 0;color:var(--soft)}.card .n{color:var(--tom);font-weight:700}
+#share{margin:22px 0 10px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.msg{color:var(--soft);font-weight:600}
+</style>
+<main id="menu" hidden><div class="w"><h2 data-t="menu"></h2><p class="lead" data-t="menul"></p><div id="grid"></div>
+<div id="share"><button class="b" id="cpall" data-t="cpall"></button><span class="msg" id="m1" role="status"></span></div></div></main>
+<style>
+#dish .top{background:var(--sheet);color:#12302a}#dish .top .w{padding-block:12px 14px}
+#dish .bk{min-height:44px;font-weight:700;display:inline-flex;align-items:center;gap:6px;color:#12302a;text-decoration:none}
+#dish .top img{display:block;margin:4px auto 0;max-height:min(42vh,340px)}
+#dish .hd{background:var(--sun);color:#12302a}#dish .hd .w{padding-block:18px 20px}
+#dish .hd h2{font-size:clamp(32px,9vw,46px)}#dish .hd p{margin:8px 0 0;font-weight:600}
+#dish h3{font-size:25px;margin:28px 0 8px}
+#who{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:20px;font-weight:700}
+#who input{flex:1 1 170px;min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:0 14px;font-size:17px;font-weight:600}
+#ing{list-style:none;margin:0;padding:0;columns:1}#ing button{display:grid;grid-template-columns:46px minmax(0,1fr);align-items:center;width:100%;text-align:start;min-height:46px;border-bottom:1px solid var(--line);padding:4px 0}
+#ing .tick{height:40px}#ing .tick i{width:24px;height:24px;border-radius:7px}#ing .on span:last-child{opacity:.5;text-decoration:line-through}
+#ing b{font-weight:700}
+.al{background:var(--field);border-radius:14px;padding:12px 16px;margin:18px 0 0}
+.hot{background:#c9321f;color:#fff;border-radius:14px;padding:12px 16px;margin:14px 0 0;font-weight:600}
+#steps{list-style:none;margin:0;padding:0}#steps li{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:0 10px;border-top:1px solid var(--line);padding:18px 0}
+#steps .h{font-size:22px;color:var(--tom)}#steps p{margin:4px 0 0;font-size:18px}
+#steps .b{margin-top:12px;font-variant-numeric:tabular-nums}#steps .run{background:#c9321f;color:#fff}
+.foot{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:20px 0}
+nav{position:fixed;inset:auto 0 0;background:var(--pot);color:#fff;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav div{display:grid;grid-template-columns:1fr 1fr;max-width:760px;margin:auto}
+nav a{color:#fff;text-decoration:none;font-weight:700;min-height:60px;display:grid;place-items:center;font-size:18px}
+nav a[aria-current]{background:var(--sun);color:#12302a}
+#tm{position:fixed;inset:auto 0 calc(60px + env(safe-area-inset-bottom,0px));z-index:4}
+#tm button{display:flex;justify-content:space-between;gap:12px;width:100%;max-width:760px;margin:auto;padding:12px 18px;background:#c9321f;color:#fff;font-weight:700;text-align:start}
+#tm .z{background:var(--sun);color:#12302a}#tm span:last-child{font-variant-numeric:tabular-nums;flex:none}
+</style>
+<main id="dish" hidden></main>
+<div id="tm" role="status"></div>
+<nav><div><a href="#journee" id="n0" data-t="tday"></a><a href="#plats" id="n1" data-t="tmenu"></a></div></nav>
+<script>{
+// Textes : toujours [français, español, português do Brasil]
+const T={
+sub:["Le réveillon se cuisine ensemble. Choisis un plat, enfile ta toque !","La Nochevieja se cocina entre todos. ¡Elige un plato y ponte el gorro!","A ceia de Réveillon a gente faz junto. Escolha um prato e vista o chapéu!"],
+day:["La cuisson de la viande","La cocción de la carne","O cozimento da carne"],dayl:["Pour servir à 21 h 30. Coche chaque étape finie.","Para servir a las 21:30. Marca cada paso terminado.","Para servir às 21:30. Marque cada etapa pronta."],
+menu:["Les plats","Los platos","Os pratos"],menul:["Tout est prévu pour 7 personnes.","Todo está pensado para 7 personas.","Tudo calculado para 7 pessoas."],
+tday:["La viande","La carne","A carne"],tmenu:["Les plats","Los platos","Os pratos"],next:["Prochaine étape","Siguiente paso","Próxima etapa"],
+did:["C'est fait","Hecho","Feito"],open:["Voir la recette","Ver la receta","Ver a receita"],fin:["La viande est prête !","¡La carne está lista!","A carne está pronta!"],finp:["Posez les toques et passez à table. Bonne année !","Quitaos el gorro y a la mesa. ¡Feliz año!","Tirem os chapéus e venham para a mesa. Feliz ano novo!"],
+undo:["Annuler la dernière coche","Deshacer la última marca","Desfazer a última marca"],
+ing:["Ingrédients","Ingredientes","Ingredientes"],steps:["Étapes","Pasos","Modo de preparo"],who:["Qui s'en occupe ?","¿Quién se encarga?","Quem cuida deste?"],name:["Prénom","Nombre","Nome"],
+back:["Tous les plats","Todos los platos","Todos os pratos"],cp:["Copier la recette","Copiar la receta","Copiar a receita"],cpall:["Copier qui fait quoi","Copiar quién hace qué","Copiar quem faz o quê"],
+ok:["Copié, colle-le dans WhatsApp","Copiado, pégalo en WhatsApp","Copiado, cole no WhatsApp"],ko:["La copie n'a pas marché ici","No se ha podido copiar aquí","Não deu para copiar aqui"],
+min:["Minuteur","Temporizador","Timer"],stop:["Arrêter","Parar","Parar"],end:["C'est l'heure !","¡Ya es la hora!","Deu a hora!"],st:["étapes","pasos","etapas"],free:["à prendre","sin asignar","sem dono"],allerg:["Allergies","Alergias","Alergias"],
+screen:["Garde l'écran allumé pour entendre la sonnerie.","Deja la pantalla encendida para oír el aviso.","Deixe a tela ligada para ouvir o aviso."]};
+// h : heure (paleron seulement), m : minuteur en minutes
+const D=[
+{id:"sucettes",n:["Les petites pommes d'amour","Piruletas de tomate cherry","Pirulitos de tomate-cereja"],d:["Tomates cerises, caramel et cacahuètes","Tomates cherry, caramelo y cacahuetes","Tomate-cereja, caramelo e amendoim"],
+a:["Cacahuètes. Garde quelques sucettes nature à part, et vérifie avec les invités.","Cacahuetes. Reserva algunas piruletas sin ellos y pregunta a los invitados.","Amendoim. Separe alguns pirulitos sem ele e pergunte aos convidados."],
+w:["Le caramel brûle très fort : pas de doigts dedans, pas d'enfants autour, un saladier d'eau froide à côté.","El caramelo quema muchísimo: nada de dedos, niños lejos y un bol de agua fría al lado.","O caramelo queima muito: nada de dedos, crianças longe e uma tigela de água fria por perto."],
+i:[["28","tomates cerises bien fermes","tomates cherry bien firmes","tomates-cereja bem firmes"],["28","piques en bois","palillos de madera","palitos de madeira"],["250 g","sucre","azúcar","açúcar"],["75 ml","eau","agua","água"],["","quelques gouttes de citron","unas gotas de limón","algumas gotas de limão"],["80 g","cacahuètes grillées salées","cacahuetes tostados y salados","amendoim torrado e salgado"]],
+s:[{t:["Lave les tomates et sèche-les parfaitement : la moindre goutte empêche le caramel de coller. Plante une pique dans chacune.","Lava los tomates y sécalos muy bien: con una sola gota el caramelo no se pega. Pincha un palillo en cada uno.","Lave os tomates e seque muito bem: com uma gota de água o caramelo não gruda. Espete um palito em cada um."]},
+{t:["Concasse les cacahuètes dans une assiette. Pose du papier cuisson sur un plateau.","Machaca los cacahuetes en un plato. Pon papel de horno en una bandeja.","Triture o amendoim num prato. Forre uma bandeja com papel-manteiga."]},
+{t:["Mets le sucre, l'eau et le citron dans une petite casserole. Chauffe à feu moyen sans remuer, 8 à 10 minutes, jusqu'à une couleur ambre clair. Ne quitte pas la casserole des yeux.","Pon el azúcar, el agua y el limón en un cazo. Calienta a fuego medio sin remover, de 8 a 10 minutos, hasta un color ámbar claro. No lo pierdas de vista.","Coloque o açúcar, a água e o limão numa panelinha. Aqueça em fogo médio sem mexer, de 8 a 10 minutos, até ficar âmbar claro. Não tire o olho da panela."]},
+{t:["Hors du feu, penche la casserole. Trempe chaque tomate, laisse égoutter, passe la base dans les cacahuètes et pose sur le papier. Si le caramel durcit, réchauffe-le doucement.","Fuera del fuego, inclina el cazo. Moja cada tomate, deja escurrir, pasa la base por los cacahuetes y colócalo sobre el papel. Si el caramelo se endurece, caliéntalo un poco.","Fora do fogo, incline a panela. Mergulhe cada tomate, deixe escorrer, passe a base no amendoim e coloque no papel. Se o caramelo endurecer, aqueça de leve."]},
+{t:["Sers à l'apéro. Pas de frigo : l'humidité ramollit le caramel.","Sirve en el aperitivo. Nada de nevera: la humedad ablanda el caramelo.","Sirva no aperitivo. Nada de geladeira: a umidade amolece o caramelo."]}]},
+{id:"pao",n:["Quentinho","Quentinho","Quentinho"],d:["Les pães de queijo, à croquer tout chauds","Pães de queijo, recién salidos del horno","Pão de queijo saindo do forno"],
+a:["Lait, œufs, fromage. La recette est sans blé.","Leche, huevos, queso. La receta no lleva trigo.","Leite, ovos, queijo. A receita não leva trigo."],
+i:[["500 g","polvilho azedo (fécule de manioc aigre)","polvilho azedo (almidón agrio de yuca)","polvilho azedo"],["300 g","fromage râpé : moitié parmesan, moitié mozzarella (ou queijo meia cura)","queso rallado: mitad parmesano, mitad mozzarella (o queijo meia cura)","queijo meia cura ralado (ou metade parmesão, metade muçarela)"],["3","œufs","huevos","ovos"],["125 ml","lait","leche","leite"],["125 ml","eau","agua","água"],["125 ml","huile neutre","aceite suave","óleo"],["1 c. à c.","sel","sal","sal"]],
+s:[{m:15,t:["Fais bouillir le lait, l'eau, l'huile et le sel. Verse aussitôt sur le polvilho et mélange à la cuillère. Laisse tiédir 15 minutes.","Lleva a ebullición la leche, el agua, el aceite y la sal. Viértelo enseguida sobre el polvilho y mezcla con una cuchara. Deja templar 15 minutos.","Ferva o leite, a água, o óleo e o sal. Despeje na hora sobre o polvilho e misture com uma colher. Deixe amornar 15 minutos."]},
+{t:["Ajoute les œufs un par un, puis le fromage. Pétris jusqu'à une pâte souple, un peu collante.","Añade los huevos uno a uno y luego el queso. Amasa hasta tener una masa blanda y algo pegajosa.","Junte os ovos um a um e depois o queijo. Sove até a massa ficar macia e um pouco grudenta."]},
+{t:["Mains huilées, roule environ 35 boules de 3 à 4 cm. Pose-les espacées sur une plaque, couvre et mets au frigo. S'il y en a trop, congèle-les crues.","Con las manos aceitadas, forma unas 35 bolas de 3 a 4 cm. Colócalas separadas en una bandeja, tapa y a la nevera. Si sobran, congélalas crudas.","Com as mãos untadas, enrole umas 35 bolinhas de 3 a 4 cm. Coloque espaçadas na assadeira, cubra e leve à geladeira. Se sobrar, congele cru."]},
+{m:30,t:["Enfourne à 180 °C pour 30 minutes, jusqu'à ce qu'ils soient gonflés et dorés. N'ouvre pas le four avant 20 minutes.","Hornea a 180 °C durante 30 minutos, hasta que estén inflados y dorados. No abras el horno antes de 20 minutos.","Asse a 180 °C por 30 minutos, até ficarem estufados e dourados. Não abra o forno antes de 20 minutos."]},
+{t:["Sers tout de suite, bien chauds, dans un torchon propre.","Sirve enseguida, bien calientes, en un paño limpio.","Sirva na hora, bem quentinho, num pano limpo."]}]},
+{id:"focaccia",n:["Du bout des doigts","Con la punta de los dedos","Na ponta dos dedos"],d:["Focaccia, tomates écrasées, burrata et jambon espagnol","Focaccia, tomate chafado, burrata y jamón","Focaccia, tomate amassado, burrata e presunto espanhol"],
+a:["Blé, lait. Garde un morceau sans jambon si besoin.","Trigo, leche. Reserva un trozo sin jamón si hace falta.","Trigo, leite. Separe um pedaço sem presunto se precisar."],
+i:[["1","focaccia prête à enfourner","focaccia lista para hornear","focaccia pronta para assar"],["400 g","tomates cerises","tomates cherry","tomates-cereja"],["3","burratas","burratas","burratas"],["150 g","jambon espagnol en tranches fines","jamón en lonchas finas","presunto espanhol em fatias finas"],["1","gousse d'ail","diente de ajo","dente de alho"],["3 c. à s.","huile d'olive","aceite de oliva","azeite de oliva"],["","sel, poivre, basilic","sal, pimienta, albahaca","sal, pimenta, manjericão"]],
+s:[{m:15,t:["Fais cuire les tomates à la poêle avec 2 cuillères d'huile, l'ail et une pincée de sel, 15 minutes à feu moyen, jusqu'à ce qu'elles éclatent.","Cocina los tomates en la sartén con 2 cucharadas de aceite, el ajo y una pizca de sal, 15 minutos a fuego medio, hasta que revienten.","Refogue os tomates na frigideira com 2 colheres de azeite, o alho e uma pitada de sal, 15 minutos em fogo médio, até estourarem."]},
+{t:["Écrase-les à la fourchette, en gardant des morceaux. Laisse tiédir, puis mets au frigo.","Cháfalos con un tenedor, dejando trozos. Deja templar y guarda en la nevera.","Amasse com um garfo, deixando pedaços. Deixe amornar e leve à geladeira."]},
+{t:["Sors la burrata et le jambon du frigo. Égoutte la burrata. Réchauffe doucement les tomates.","Saca la burrata y el jamón de la nevera. Escurre la burrata. Calienta el tomate a fuego suave.","Tire a burrata e o presunto da geladeira. Escorra a burrata. Aqueça o tomate em fogo baixo."]},
+{m:8,t:["Enfourne la focaccia 8 minutes, à la température indiquée sur l'emballage.","Hornea la focaccia 8 minutos, a la temperatura que indica el envase.","Asse a focaccia por 8 minutos, na temperatura indicada na embalagem."]},
+{t:["Hors du four, étale les tomates écrasées, déchire la burrata par-dessus et finis par le jambon. Il ne cuit pas : la chaleur du pain suffit. Un filet d'huile, du poivre, du basilic.","Fuera del horno, extiende el tomate, desgarra la burrata por encima y termina con el jamón. No se cocina: basta el calor del pan. Un hilo de aceite, pimienta y albahaca.","Fora do forno, espalhe o tomate, rasgue a burrata por cima e termine com o presunto. Ele não vai ao forno: o calor do pão basta. Um fio de azeite, pimenta e manjericão."]},
+{t:["Coupe en carrés et sers aussitôt.","Corta en cuadrados y sirve enseguida.","Corte em quadrados e sirva na hora."]}]},
+{id:"paleron",n:["Devagarinho","Devagarinho","Devagarinho"],d:["Paleron de bœuf cuit 6 heures, puis effiloché","Espaldilla de ternera cocinada 6 horas y deshilachada","Paleta bovina cozida por 6 horas e desfiada"],
+a:["Farine de blé, porc, vin, céleri possible dans le bouillon.","Harina de trigo, cerdo, vino, posible apio en el caldo.","Farinha de trigo, porco, vinho, possível aipo no caldo."],
+i:[["2 kg","paleron de bœuf","espaldilla de ternera","paleta bovina"],["250 g","poitrine de porc fumée, en tranche épaisse","panceta ahumada en una loncha gruesa","barriga de porco defumada em fatia grossa"],["75 cl","vin rouge","vino tinto","vinho tinto"],["50 cl","bouillon de bœuf","caldo de carne","caldo de carne"],["7","carottes","zanahorias","cenouras"],["3","oignons","cebollas","cebolas"],["5","gousses d'ail","dientes de ajo","dentes de alho"],["2 c. à s.","concentré de tomate","concentrado de tomate","extrato de tomate"],["2 c. à s.","farine","harina","farinha de trigo"],["2 c. à s.","huile neutre","aceite suave","óleo"],["1","bouquet garni (thym, laurier, persil)","ramillete de tomillo, laurel y perejil","amarrado de tomilho, louro e salsinha"],["","sel, poivre","sal, pimienta","sal, pimenta"]],
+s:[{h:"12:15",t:["Sors le paleron du frigo et coupe-le en 4 gros morceaux. Sèche-le bien, sale légèrement, poivre.","Saca la espaldilla de la nevera y córtala en 4 trozos grandes. Sécala bien, pon poca sal y pimienta.","Tire a paleta da geladeira e corte em 4 pedaços grandes. Seque bem, ponha pouco sal e pimenta."]},
+{h:"12:30",t:["Taille la poitrine en gros lardons. Émince les oignons, écrase l'ail, coupe les carottes en tronçons de 3 à 4 cm.","Corta la panceta en tacos grandes. Pica las cebollas en láminas, chafa el ajo y corta las zanahorias en trozos de 3 a 4 cm.","Corte a barriga em cubos grandes. Fatie as cebolas, amasse o alho e corte as cenouras em pedaços de 3 a 4 cm."]},
+{h:"13:00",m:8,t:["Dore les lardons 8 minutes dans la cocotte, sans matière grasse. Mets-les au frigo, couverts. Laisse le gras dans la cocotte.","Dora la panceta 8 minutos en la cazuela, sin grasa añadida. Guárdala tapada en la nevera. Deja la grasa en la cazuela.","Doure a barriga por 8 minutos na panela, sem óleo. Guarde tampada na geladeira. Deixe a gordura na panela."]},
+{h:"13:10",t:["Ajoute l'huile et saisis la viande à feu vif, en deux fois, jusqu'à une croûte bien brune partout. C'est le goût de la sauce !","Añade el aceite y sella la carne a fuego fuerte, en dos tandas, hasta que esté bien dorada por todos lados. ¡Ahí está el sabor de la salsa!","Junte o óleo e sele a carne em fogo alto, em duas vezes, até dourar bem todos os lados. É daí que vem o sabor do molho!"]},
+{h:"13:30",t:["Allume le four à 120 °C. Réserve la viande. Fais blondir les oignons, ajoute l'ail, le concentré, puis la farine. Remue 2 minutes.","Enciende el horno a 120 °C. Aparta la carne. Dora las cebollas, añade el ajo, el concentrado y después la harina. Remueve 2 minutos.","Ligue o forno a 120 °C. Reserve a carne. Doure as cebolas, junte o alho, o extrato e depois a farinha. Mexa por 2 minutos."]},
+{h:"13:40",m:10,t:["Verse le vin en grattant le fond. Laisse bouillir 10 minutes, il doit réduire d'un tiers. Ajoute le bouillon et le bouquet garni.","Vierte el vino rascando el fondo. Deja hervir 10 minutos, debe reducirse un tercio. Añade el caldo y las hierbas.","Despeje o vinho raspando o fundo. Deixe ferver 10 minutos, até reduzir um terço. Junte o caldo e as ervas."]},
+{h:"14:00",t:["Remets la viande, porte à frémissement, couvre et enfourne à 120 °C. C'est parti pour 6 heures. Le four est pris jusqu'à 20 h.","Vuelve a poner la carne, espera a que hierva suave, tapa y al horno a 120 °C. Empiezan 6 horas. El horno queda ocupado hasta las 20 h.","Volte a carne, espere levantar fervura leve, tampe e leve ao forno a 120 °C. Começam as 6 horas. O forno fica ocupado até as 20 h."]},
+{h:"17:00",t:["Retourne la viande et glisse les carottes autour. Referme vite.","Dale la vuelta a la carne y pon las zanahorias alrededor. Cierra rápido.","Vire a carne e coloque as cenouras em volta. Feche rápido."]},
+{h:"19:00",t:["Teste : la fourchette doit tourner sans effort. Dans tous les cas, laisse au four jusqu'à 20 h.","Prueba: el tenedor debe girar sin esfuerzo. En cualquier caso, deja en el horno hasta las 20 h.","Teste: o garfo deve girar sem esforço. De qualquer jeito, deixe no forno até as 20 h."]},
+{h:"20:00",m:15,t:["Sors la cocotte, le four est libre. Pose la viande et les carottes dans un plat, couvre, laisse reposer 15 minutes.","Saca la cazuela, el horno queda libre. Pasa la carne y las zanahorias a una fuente, tapa y deja reposar 15 minutos.","Tire a panela, o forno fica livre. Passe a carne e as cenouras para uma travessa, cubra e deixe descansar 15 minutos."]},
+{h:"20:15",t:["Retire le gras de la sauce à la louche, enlève le bouquet garni. Fais réduire jusqu'à ce qu'elle nappe la cuillère. Goûte, puis sale.","Quita la grasa de la salsa con un cucharón y saca las hierbas. Reduce hasta que cubra la cuchara. Prueba y luego sala.","Tire a gordura do molho com uma concha e retire as ervas. Reduza até cobrir a colher. Prove e depois acerte o sal."]},
+{h:"20:30",t:["Effiloche la viande à la fourchette, en gros morceaux. Remets-la dans la sauce avec carottes, lardons, champignons et petits oignons. Porte à frémissement, puis garde bien chaud à couvert, sur feu tout doux.","Deshilacha la carne con un tenedor, en trozos grandes. Devuélvela a la salsa con zanahorias, panceta, champiñones y cebollitas. Lleva a hervor suave y mantén bien caliente, tapado, a fuego mínimo.","Desfie a carne com um garfo, em pedaços grandes. Volte ao molho com cenouras, barriga, cogumelos e cebolinhas. Espere ferver de leve e mantenha bem quente, tampado, em fogo mínimo."]},
+{h:"21:30",t:["À table : écrasé d'un côté, viande de l'autre, sauce par-dessus.","A la mesa: el puré a un lado, la carne al otro y salsa por encima.","À mesa: o purê de um lado, a carne do outro e molho por cima."]}]},
+{id:"ecrase",n:["L'écrasé maison","Puré rústico","Purê rústico"],d:["Pommes de terre à la fourchette, champignons et petits oignons","Patatas chafadas con tenedor, champiñones y cebollitas","Batata amassada no garfo, cogumelos e cebolinhas"],
+a:["Lait, beurre.","Leche, mantequilla.","Leite, manteiga."],
+i:[["1,6 kg","pommes de terre à purée","patatas para puré","batatas para purê"],["150 g","beurre","mantequilla","manteiga"],["20 cl","lait","leche","leite"],["400 g","champignons de Paris","champiñones","cogumelos-de-paris"],["200 g","petits oignons grelots","cebollitas","cebolinhas para conserva"],["","sel, poivre, persil","sal, pimienta, perejil","sal, pimenta, salsinha"]],
+s:[{t:["Épluche les pommes de terre, coupe-les en gros morceaux et garde-les dans l'eau froide. Épluche les petits oignons.","Pela las patatas, córtalas en trozos grandes y déjalas en agua fría. Pela las cebollitas.","Descasque as batatas, corte em pedaços grandes e deixe em água fria. Descasque as cebolinhas."]},
+{t:["Poêle les champignons à feu vif avec un peu de beurre. Fais cuire les petits oignons avec un fond d'eau, puis laisse-les dorer. Donne tout au chef du paleron.","Saltea los champiñones a fuego fuerte con un poco de mantequilla. Cuece las cebollitas con un dedo de agua y déjalas dorar. Dáselo todo a quien cocina la carne.","Salteie os cogumelos em fogo alto com um pouco de manteiga. Cozinhe as cebolinhas com um fundo de água e deixe dourar. Entregue tudo a quem cuida da carne."]},
+{m:25,t:["Change l'eau, sale-la et fais cuire les pommes de terre 25 minutes après l'ébullition, jusqu'à ce que le couteau entre tout seul.","Cambia el agua, sálala y cuece las patatas 25 minutos desde que hierva, hasta que el cuchillo entre solo.","Troque a água, salgue e cozinhe as batatas por 25 minutos depois de ferver, até a faca entrar sozinha."]},
+{t:["Égoutte et laisse sécher 2 minutes. Écrase à la fourchette avec le beurre et le lait chaud, en gardant de vrais morceaux. Sale, couvre.","Escurre y deja secar 2 minutos. Chafa con un tenedor con la mantequilla y la leche caliente, dejando trozos de verdad. Sala y tapa.","Escorra e deixe secar 2 minutos. Amasse com um garfo, com a manteiga e o leite quente, deixando pedaços de verdade. Salgue e tampe."]},
+{t:["Monte l'écrasé en petit dôme dans chaque assiette, avec un peu de persil.","Sirve el puré en montoncito en cada plato, con un poco de perejil.","Monte o purê em montinho em cada prato, com um pouco de salsinha."]}]},
+{id:"fromages",n:["La ronde des fromages","La ronda de quesos","A roda de queijos"],d:["Le plateau, avant le dessert","La tabla, antes del postre","A tábua, antes da sobremesa"],
+a:["Lait, noix.","Leche, nueces.","Leite, nozes."],
+i:[["500 g","fromages variés (une pâte molle, un bleu, une pâte dure)","quesos variados (uno cremoso, uno azul, uno curado)","queijos variados (um cremoso, um azul, um curado)"],["1","petite grappe de raisin","racimo pequeño de uvas","cacho pequeno de uvas"],["1 poignée","noix","nueces","nozes"],["1","pain de campagne","pan de pueblo","pão rústico"]],
+s:[{t:["Sors les fromages du frigo une heure avant, sans les déballer.","Saca los quesos de la nevera una hora antes, sin desenvolverlos.","Tire os queijos da geladeira uma hora antes, sem desembrulhar."]},
+{t:["Dispose-les en cercle, du plus doux au plus fort. Ajoute le raisin, les noix et un couteau par fromage. Tranche le pain.","Colócalos en círculo, del más suave al más fuerte. Añade las uvas, las nueces y un cuchillo por queso. Corta el pan.","Arrume em círculo, do mais suave ao mais forte. Junte as uvas, as nozes e uma faca por queijo. Corte o pão."]},
+{t:["Fais tourner le plateau.","Haz circular la tabla.","Passe a tábua pela mesa."]}]},
+{id:"buche",n:["Sobremesa","Sobremesa","Sobremesa"],d:["La bûche glacée, version banquise","El tronco helado, versión banquisa","O tronco gelado, versão banquisa"],
+a:["Regarde l'étiquette : lait, œufs, fruits à coque possibles.","Mira la etiqueta: leche, huevos, posibles frutos secos.","Veja o rótulo: leite, ovos, possíveis castanhas."],
+i:[["1","bûche glacée","tronco helado","tronco gelado"],["1","grand plat, à mettre au congélateur","fuente grande, para el congelador","travessa grande, para gelar no freezer"],["","sucre glace, noix de coco râpée pour la neige (si tu veux)","azúcar glas, coco rallado para la nieve (si quieres)","açúcar de confeiteiro, coco ralado para a neve (se quiser)"]],
+s:[{t:["Vérifie que la bûche est bien au congélateur. Lis sur la boîte le temps de sortie conseillé : c'est lui qui compte. Mets le plat au congélateur.","Comprueba que el tronco está en el congelador. Lee en la caja cuánto antes hay que sacarlo: eso es lo que vale. Mete la fuente en el congelador.","Confira se o tronco está no freezer. Leia na caixa quanto tempo antes tirar: é isso que vale. Coloque a travessa no freezer."]},
+{t:["Passe la bûche au frigo 15 à 20 minutes avant de la servir, sauf si la boîte dit autre chose.","Pasa el tronco a la nevera de 15 a 20 minutos antes de servirlo, salvo que la caja diga otra cosa.","Passe o tronco para a geladeira 15 a 20 minutos antes de servir, a não ser que a caixa diga outra coisa."]},
+{t:["Pose-la sur le plat glacé, décore. Coupe avec un couteau passé sous l'eau chaude et essuyé. Sers vite !","Ponlo en la fuente helada y decora. Corta con un cuchillo pasado por agua caliente y seco. ¡Sirve rápido!","Coloque na travessa gelada e decore. Corte com uma faca passada na água quente e seca. Sirva rápido!"]}]},
+{id:"raisins",n:["Les douze coups","Las doce uvas","As doze uvas"],d:["Douze raisins par personne, un par coup de minuit","Doce uvas por persona, una por campanada","Doze uvas por pessoa, uma por badalada"],
+w:["Un raisin à la fois, bien mâché. Pour les enfants, coupe-les en quatre dans la longueur.","Una uva cada vez, bien masticada. Para los niños, córtalas en cuatro a lo largo.","Uma uva de cada vez, bem mastigada. Para crianças, corte em quatro no comprimento."],
+i:[["84","grains de raisin sans pépins (12 par personne)","uvas sin pepitas (12 por persona)","uvas sem semente (12 por pessoa)"],["7","petits verres","vasitos","copinhos"]],
+s:[{t:["Lave et sèche les raisins. Compte 12 grains par verre, 7 verres. Mets au frigo.","Lava y seca las uvas. Cuenta 12 por vasito, 7 vasitos. A la nevera.","Lave e seque as uvas. Conte 12 por copinho, 7 copinhos. Leve à geladeira."]},
+{t:["Juste avant minuit, donne un verre de raisins à chacun et remplis les coupes.","Justo antes de medianoche, da un vasito de uvas a cada uno y llena las copas.","Pouco antes da meia-noite, dê um copinho de uvas para cada um e encha as taças."]},
+{t:["À chaque coup, un raisin et un vœu. Bonne année !","Con cada campanada, una uva y un deseo. ¡Feliz año!","A cada badalada, uma uva e um desejo. Feliz ano novo!"]}]},
+{id:"boissons",n:["Santé, saúde, salud","Salud, santé, saúde","Saúde, santé, salud"],d:["Les vins, les bulles et l'eau","Los vinos, las burbujas y el agua","Os vinhos, as bolhas e a água"],
+i:[["","vin blanc pour les entrées","vino blanco para los entrantes","vinho branco para as entradas"],["","vin rouge pour le paleron","vino tinto para la carne","vinho tinto para a carne"],["","bulles pour le dessert et minuit","burbujas para el postre y la medianoche","espumante para a sobremesa e a meia-noite"],["","eau et une boisson sans alcool","agua y una bebida sin alcohol","água e uma bebida sem álcool"]],
+s:[{t:["Mets le blanc, les bulles et l'eau au frigo. Garde le rouge à l'ombre, dans une pièce fraîche.","Mete en la nevera el blanco, las burbujas y el agua. Deja el tinto a la sombra, en un sitio fresco.","Leve à geladeira o branco, o espumante e a água. Deixe o tinto na sombra, em lugar fresco."]},
+{t:["Sors le blanc et une carafe d'eau pour l'apéro.","Saca el blanco y una jarra de agua para el aperitivo.","Sirva o branco e uma jarra de água no aperitivo."]},
+{t:["Ouvre le rouge pour qu'il respire.","Abre el tinto para que respire.","Abra o tinto para respirar."]},
+{t:["Sors les bulles et les coupes. Garde une bouteille au frais pour minuit.","Saca las burbujas y las copas. Guarda una botella fría para la medianoche.","Traga o espumante e as taças. Guarde uma garrafa gelada para a meia-noite."]}]}];
+
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let S={l:null,d:{},w:{},o:[],t:[]};try{Object.assign(S,JSON.parse(localStorage.getItem('chefinhos')||'{}'))}catch(e){}
+S.o=S.o.filter(k=>/^paleron-\d/.test(k));if(S.l===null){const n=(navigator.language||'fr').slice(0,2);S.l=n==='es'?1:n==='pt'?2:0}
+const save=()=>{try{localStorage.setItem('chefinhos',JSON.stringify(S))}catch(e){}};
+const t=k=>T[k][S.l],H=h=>{const[a,b]=h.split(':');return S.l===0?`${a==='24'?'00':a} h ${b}`:`${a==='24'?'00':a}:${b}`};
+const P=D.flatMap(d=>d.s.map((s,i)=>({...s,k:d.id+'-'+i,x:d}))).filter(Boolean),V=P.filter(p=>p.x.id==='paleron');
+const tick=(k,lab)=>`<button class="tick" data-k="${k}" aria-pressed="${!!S.d[k]}" aria-label="${E(lab)}"><i></i></button>`;
+const cur=()=>V.find(p=>!S.d[p.k]);
+
+// Les cinq petits cuisiniers
+const K='stroke="#12302a" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"';
+const chef=(x,s,hr,bk,fr,ap,tool,o={})=>`<g transform="translate(${x} 0)"><path d="M43 186v32M67 186v32" stroke="${o.leg||'#2c4a6e'}" stroke-width="15"/><path d="M33 226q0-11 17-10v10zM77 226q0-11-17-10v10z" fill="#12302a" ${K}/>
+${bk}<path d="M31 140q-17 14-14 34M79 140q17 14 14 34" fill="none" stroke="#12302a" stroke-width="17" stroke-linecap="round"/><path d="M31 140q-17 14-14 34M79 140q17 14 14 34" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"/>
+<path d="M29 134q26-16 52 0l4 60H25z" fill="#fff" ${K}/><path d="M37 146h36l3 13q5 18 5 38H29q0-20 5-38z" fill="${ap}" ${K}/><path d="M43 172h24v9q-12 8-24 0z" fill="none" ${K}/><path d="M36 128q19 14 38 0l1 9q-20 13-40 0z" fill="${o.sc||ap}" ${K}/>
+${o.ear||''}<ellipse cx="55" cy="94" rx="${o.w||31}" ry="32" fill="${s}" ${K}/>${fr}
+<circle cx="37" cy="105" r="5.5" fill="#e8563b" opacity=".38"/><circle cx="73" cy="105" r="5.5" fill="#e8563b" opacity=".38"/>
+<circle cx="44" cy="95" r="3.7" fill="#12302a"/><circle cx="66" cy="95" r="3.7" fill="#12302a"/><path d="M53 101q2 3 5 0" fill="none" stroke="#12302a" stroke-width="2.4" stroke-linecap="round"/>${o.smile||`<path d="M44 108q11 12 22 0" fill="none" ${K}/>`}${o.top||''}
+<path d="M27 58C6 54 9 28 30 30 35 12 67 9 75 26 99 20 107 50 86 58l-2 20q-28 8-56 0z" fill="#fff" ${K}/><path d="M28 68q28 8 57 0M43 42v12M55 40v14M67 42v12" fill="none" stroke="#12302a" stroke-width="2.8" stroke-linecap="round"/>
+<g>${tool}</g><circle cx="17" cy="176" r="7.5" fill="${s}" ${K}/><circle cx="93" cy="176" r="7.5" fill="${s}" ${K}/></g>`;
+const lun=(c,r)=>`<g fill="none" stroke="${c}" stroke-width="3.4"><circle cx="43" cy="95" r="${r}"/><circle cx="67" cy="95" r="${r}"/><path d="M${43+r} 93q2-3 ${24-2*r} 0" fill="none"/></g>`;
+const grin=`<path d="M42 108q13 4 26 0-3 10-13 10t-13-10z" fill="#fff" ${K}/>`;
+const B='#5b3a28';
+$('trio').innerHTML=
+chef(4,'#f6cfae',B,`<circle cx="89" cy="112" r="12" fill="${B}" ${K}/><path d="M84 106q8 0 10 9" fill="none" stroke="#8a6048" stroke-width="2.6" stroke-linecap="round"/><path d="M24 72q-5 18 0 32h62q5-14 0-32z" fill="${B}" ${K}/>`,`<path d="M27 88q6-12 28-14 22 2 28 14" fill="none" stroke="${B}" stroke-width="8" stroke-linecap="round"/><path d="M25 92q-3 12 0 20" fill="none" stroke="${B}" stroke-width="3" stroke-linecap="round"/>`,'#6d3fa6',`<path d="M93 186v-46" stroke="#12302a" stroke-width="10" stroke-linecap="round"/><path d="M93 186v-46" stroke="#c98b4b" stroke-width="5" stroke-linecap="round"/><ellipse cx="93" cy="132" rx="9.5" ry="13" fill="#c98b4b" ${K}/>`,{w:32,smile:grin,top:lun('#25323d',10),sc:'#f3b52c'})
++chef(116,'#eab68d','',`<path d="M27 74q-13 16-7 32-7 13 0 26 5 11 18 8h34q13 3 18-8 7-13 0-26 6-16-7-32z" fill="#2c1b16" ${K}/>`,`<path d="M25 96q2-22 26-24 24 0 34 24" fill="none" stroke="#2c1b16" stroke-width="7" stroke-linecap="round"/>`,'#c9321f',`<path d="M93 188v-24" stroke="#12302a" stroke-width="8" stroke-linecap="round"/><path d="M93 164q-17-22 0-38 17 16 0 38zM93 164v-38M93 164q-7-20 0-38 7 18 0 38" fill="none" stroke="#12302a" stroke-width="2.6"/>`)
++chef(228,'#f3c7a0','',`<path d="M23 78q-9 28 0 46 12 4 20 0h24q8 4 20 0 9-18 0-46z" fill="#a8602c" ${K}/>`,`<path d="M27 87q12-3 14-12 14 9 41 11" fill="none" stroke="#a8602c" stroke-width="9" stroke-linecap="round"/>`,'#14594c',`<g fill="#eea63f" ${K}><circle cx="38" cy="166" r="9"/><circle cx="55" cy="164" r="10"/><circle cx="72" cy="166" r="9"/></g><path d="M10 174h90l-7 9H17z" fill="#dfe8ec" ${K}/>`)
++chef(340,'#edbd94','','',`<path d="M25 100q-2-14 4-22M85 100q2-14-4-22" fill="none" stroke="#33211a" stroke-width="7" stroke-linecap="round"/>`,'#2f6fb0',`<path d="M27 164q28-9 56 0" fill="#8a3b1e" ${K}/><circle cx="46" cy="162" r="4" fill="#f07b2a"/><circle cx="63" cy="162" r="4" fill="#f07b2a"/><path d="M22 165h66l-4 25q-29 8-58 0z" fill="#2b8a74" ${K}/><path d="M22 171H12M88 171h10" ${K}/>`,{leg:'#3d3f46'})
++chef(452,'#f5cdb0','',`<path d="M26 74q-17 8-11 24-6 14 8 20 6 6 14 1h36q8 5 14-1 14-6 8-20 6-16-11-24z" fill="#cfd4da" ${K}/>`,`<path d="M27 90q4-14 17-15 12 6 24 0 12 2 16 15" fill="none" stroke="#cfd4da" stroke-width="8" stroke-linecap="round"/><path d="M34 112q-3-2-4-5M76 112q3-2 4-5" fill="none" stroke="#12302a" stroke-width="1.8" stroke-linecap="round"/>`,'#d9578a',`<path d="M8 176h94" stroke="#12302a" stroke-width="10" stroke-linecap="round"/><path d="M8 176h94" stroke="#a8602c" stroke-width="4.5" stroke-linecap="round"/><rect x="27" y="166" width="56" height="20" rx="9" fill="#e2b077" ${K}/>`,{top:lun('#b0782a',8.5)});
+
+const drawDay=()=>{
+ const c=cur(),n=V.filter(p=>S.d[p.k]).length;
+ $('nk').textContent=c?`${t('next')}, ${H(c.h)}`:'';$('nt').textContent=c?c.x.n[S.l]:t('fin');$('np').textContent=c?c.t[S.l]:t('finp');
+ $('nr').innerHTML=(c?`<button class="b" id="ndone">${t('did')}</button><a class="b o" style="display:inline-grid;place-items:center;text-decoration:none" href="#${c.x.id}">${t('open')}</a>`:'')+(S.o.length?`<button class="b o" id="undo">${t('undo')}</button>`:'');
+ document.querySelector('#prog i').style.width=100*n/V.length+'%';
+ $('line').innerHTML=V.map(p=>`<li class="${S.d[p.k]?'done':p===c?'cur':''}"><span class="h f">${H(p.h)}</span><a href="#${p.x.id}"><p style="margin:2px 0 0">${E(p.t[S.l])}</p></a>${tick(p.k,t('did'))}</li>`).join('')};
+const drawMenu=()=>{$('grid').innerHTML=D.map(d=>`<a class="card" href="#${d.id}"><div class="im"><img src="${d.id}.webp" alt=""></div><div class="tx"><h3>${E(d.n[S.l])}</h3><p>${E(d.d[S.l])}</p><p><span class="n">${E(S.w[d.id]||t('free'))}</span>, ${d.s.filter((s,i)=>S.d[d.id+'-'+i]).length}/${d.s.length} ${t('st')}</p></div></a>`).join('')};
+const drawDish=d=>{const l=S.l,j=D.indexOf(d),nx=D[(j+1)%D.length];
+ $('dish').innerHTML=`<div class="top"><div class="w"><a class="bk" href="#plats"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>${t('back')}</a><img src="${d.id}.webp" alt=""></div></div>
+<div class="hd"><div class="w"><h2>${E(d.n[l])}</h2><p>${E(d.d[l])}</p></div></div><div class="w">
+<label id="who">${t('who')}<input id="wn" autocomplete="off" maxlength="40" placeholder="${t('name')}" value="${E(S.w[d.id]||'')}"></label>
+<h3>${t('ing')}</h3><ul id="ing">${d.i.map((x,i)=>{const k=d.id+'-i'+i;return`<li><button data-k="${k}" class="${S.d[k]?'on':''}" aria-pressed="${!!S.d[k]}"><span class="tick" aria-hidden="true"><i></i></span><span>${x[0]?`<b>${q(x[0])}</b> `:''}${E(x[l+1])}</span></button></li>`}).join('')}</ul>
+${d.a?`<p class="al"><b>${t('allerg')}.</b> ${E(d.a[l])}</p>`:''}<h3>${t('steps')}</h3>${d.w?`<p class="hot" style="margin:0 0 16px">${E(d.w[l])}</p>`:''}
+<ol id="steps">${d.s.map((s,i)=>{const k=d.id+'-'+i;return`<li class="${S.d[k]?'done':''}"><div><span class="h f">${s.h?H(s.h):i+1}</span><p>${E(s.t[l])}</p>${s.m?`<button class="b" data-m="${k}">${t('min')} ${s.m} min</button>`:''}</div>${tick(k,t('did'))}</li>`}).join('')}</ol>
+<div class="foot"><button class="b" id="cp1">${t('cp')}</button><a class="b o" style="display:inline-grid;place-items:center;text-decoration:none" href="#${nx.id}">${E(nx.n[l])}</a><span class="msg" id="m2" role="status"></span></div></div>`;btns()};
+const q=x=>{const l=S.l;return l?x.replace('c. à c.',l===1?'cdta.':'colher (chá)').replace('c. à s.','cda.|colheres (sopa)'.split('|')[l-1]).replace('poignée',l===1?'puñado':'punhado')+(/^\d.*(cl|g|kg|ml)$/.test(x)||/c\. à|poignée/.test(x)?' de':''):x};
+const pages={journee:'day',plats:'menu'};
+const route=(top=true)=>{const h=location.hash.slice(1),d=D.find(x=>x.id===h),v=d?'dish':pages[h]||'day';
+ for(const i of['day','menu','dish'])$(i).hidden=i!==v;$('head').hidden=!!d;
+ $('n0').toggleAttribute('aria-current',v==='day');$('n1').toggleAttribute('aria-current',v!=='day');
+ if(d)drawDish(d);else if(v==='menu')drawMenu();else drawDay();if(top)scrollTo(0,0)};
+const langs=()=>{document.documentElement.lang=['fr','es','pt-BR'][S.l];document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[e.dataset.t][S.l]);document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===S.l));route(false);tm()};
+
+// Minuteurs : l'heure de fin est gardée, donc justes même après une mise en veille
+let ac=null,bell=0;const left=x=>Math.ceil((x.e-Date.now())/1000),ft=s=>{s=Math.max(0,s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const ding=()=>{if(!ac)return;for(let i=0;i<4;i++){const o=ac.createOscillator(),g=ac.createGain(),a=ac.currentTime+i*.28;o.frequency.value=i%2?1175:880;g.gain.setValueAtTime(.0001,a);g.gain.exponentialRampToValueAtTime(.35,a+.02);g.gain.exponentialRampToValueAtTime(.0001,a+.26);o.connect(g).connect(ac.destination);o.start(a);o.stop(a+.3)}};
+const btns=()=>document.querySelectorAll('[data-m]').forEach(b=>{const x=S.t.find(z=>z.k===b.dataset.m),p=P.find(z=>z.k===b.dataset.m);b.classList.toggle('run',!!x);b.textContent=x?`${t('stop')} ${ft(left(x))}`:`${t('min')} ${p.m} min`});
+const tm=()=>{const el=$('tm');if(el.childElementCount!==S.t.length)el.innerHTML=S.t.map(()=>'<button><span></span><span></span></button>').join('');
+ S.t.forEach((x,i)=>{const b=el.children[i],p=P.find(z=>z.k===x.k),s=left(x);if(!p)return;b.className=s<=0?'z':'';b.dataset.x=x.k;b.children[0].textContent=p.x.n[S.l]+(s<=0?', '+t('end'):'');b.children[1].textContent=s<=0?t('stop'):ft(s)});btns();
+ if(S.t.some(x=>left(x)<=0&&left(x)>-120)&&Date.now()-bell>4000){bell=Date.now();ding()}};
+setInterval(()=>{if(S.t.length)tm()},500);
+
+const copy=async(s,m)=>{let ok=false;try{await navigator.clipboard.writeText(s);ok=true}catch(e){const a=document.createElement('textarea');a.value=s;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch(e){}a.remove()}$(m).textContent=t(ok?'ok':'ko')};
+const flip=k=>{if(S.d[k]){delete S.d[k];S.o=S.o.filter(x=>x!==k)}else{S.d[k]=1;if(V.some(p=>p.k===k))S.o.push(k)}save()};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=b.dataset;
+ if(g.l){S.l=+g.l;save();langs()}
+ else if(g.k){flip(g.k);const y=scrollY;route(false);scrollTo(0,y);document.querySelector(`[data-k="${g.k}"]`)?.focus({preventScroll:true})}
+ else if(b.id==='ndone'){flip(cur().k);drawDay()}
+ else if(b.id==='undo'){const k=S.o.pop();if(k)delete S.d[k];save();drawDay()}
+ else if(g.m){try{ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume()}catch(e){}const x=S.t.findIndex(z=>z.k===g.m);if(x>=0)S.t.splice(x,1);else{S.t.push({k:g.m,e:Date.now()+P.find(p=>p.k===g.m).m*6e4});$('m2').textContent=t('screen')}save();tm()}
+ else if(g.x){S.t=S.t.filter(z=>z.k!==g.x);save();tm()}
+ else if(b.id==='cpall')copy(`*Les petits chefinhos*\n\n`+D.map(d=>`${d.n[S.l]} (${d.d[S.l]}) : ${S.w[d.id]||t('free')}`).join('\n'),'m1')
+ else if(b.id==='cp1'){const d=D.find(x=>x.id===location.hash.slice(1));copy(`*${d.n[S.l]}*\n${d.d[S.l]}\n\n${t('ing')}\n`+d.i.map(x=>`- ${x[0]?q(x[0])+' ':''}${x[S.l+1]}`).join('\n')+(d.a?`\n\n${t('allerg')}. ${d.a[S.l]}`:'')+(d.w?`\n\n${d.w[S.l]}`:'')+`\n\n${t('steps')}\n`+d.s.map((s,i)=>`${s.h?H(s.h)+' :':i+1+'.'} ${s.t[S.l]}`).join('\n'),'m2')}});
+document.addEventListener('input',e=>{if(e.target.id==='wn'){const id=location.hash.slice(1);S.w[id]=e.target.value.trim();save()}});
+addEventListener('hashchange',()=>route());langs();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}</script></body></html>
