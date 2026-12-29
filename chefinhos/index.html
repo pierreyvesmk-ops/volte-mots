@@ -14,7 +14,7 @@
 :root{color-scheme:light dark;--sun:#ffcf33;--pot:#14594c;--tom:light-dark(#c9321f,#ff7d66);--bg:light-dark(#ffffff,#0f2622);--ink:light-dark(#12302a,#f3f1e4);--soft:light-dark(#4a635d,#b3c7c0);--line:light-dark(#d5e0dc,#2b4a43);--field:light-dark(#e6f2ec,#17362f);--sheet:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 h1,h2,h3,.f{font-family:Grandstander,"Trebuchet MS",sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
 button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
 :focus-visible{outline:3px solid var(--tom);outline-offset:3px;border-radius:8px}
@@ -40,81 +40,47 @@ header p{text-align:center;margin:12px auto 0;max-width:30em;font-weight:600}
 <svg id="trio" viewBox="0 0 566 232" aria-hidden="true"></svg>
 </div></header>
 <style>
-#now{background:var(--pot);color:#fff}#now .w{padding-block:20px 22px}
-#day #now h2{font-size:27px;margin:2px 0 6px;padding:0}#now p{margin:0}#now .k{font-weight:700;color:var(--sun)}
-#now .r{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
 .b{min-height:46px;padding:0 18px;border-radius:23px;font-weight:700;background:var(--sun);color:#12302a}
 .b.o{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
-#prog{height:10px;border-radius:5px;background:#0b3e35;margin-top:18px;overflow:hidden}#prog i{display:block;height:100%;background:var(--sun);width:0;transition:width .4s}
-#day h2,#menu h2{font-size:32px;padding-top:30px}
-.lead{color:var(--soft);margin:8px 0 6px}
-#line{list-style:none;margin:14px 0 0;padding:0}
-#line li{display:grid;grid-template-columns:78px minmax(0,1fr) 48px;gap:0 10px;align-items:start;border-top:1px solid var(--line);padding:14px 0}
-#line .h{font-size:19px;white-space:nowrap;padding-top:2px;font-variant-numeric:tabular-nums}
-#line a{color:inherit;text-decoration:none;display:block}#line a b{color:var(--tom)}
-#line .q{color:var(--soft);font-weight:600}
+#menu h2{font-size:32px;padding-top:26px}.lead{color:var(--soft);margin:8px 0 18px}
 .tick{width:46px;height:46px;display:grid;place-items:center}.tick i{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 2.5px var(--soft);display:grid;place-items:center}
 .tick[aria-pressed=true] i{background:var(--pot);box-shadow:none}.tick[aria-pressed=true] i::after{content:"";width:13px;height:7px;border:solid #fff;border-width:0 0 3px 3px;transform:translateY(-2px) rotate(-45deg)}
-.done a,.done .h,.done p{opacity:.5}.done p{text-decoration:line-through}
-#line .cur{background:var(--field);margin-inline:-12px;padding-inline:12px;border-radius:14px;border-color:transparent}
-</style>
-<main id="day">
-<section id="now"><div class="w"><p class="k" id="nk"></p><h2 id="nt"></h2><p id="np"></p><div class="r" id="nr"></div><div id="prog"><i></i></div></div></section>
-<div class="w"><h2 data-t="day"></h2><p class="lead" data-t="dayl"></p><ol id="line"></ol></div>
-</main>
-<style>
-#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:18px}
-.card{display:block;text-decoration:none;color:inherit;border-radius:22px;overflow:hidden;background:var(--field)}
-.card .im{background:var(--sheet);height:190px;display:grid;place-items:center;padding:12px;border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0}
-.card img{max-height:166px;object-fit:contain;display:block}
-.card .tx{padding:14px 18px 16px}.card h3{font-size:24px}.card p{margin:5px 0 0;color:var(--soft)}.card .n{color:var(--tom);font-weight:700}
-#share{margin:22px 0 10px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.msg{color:var(--soft);font-weight:600}
-</style>
-<main id="menu" hidden><div class="w"><h2 data-t="menu"></h2><p class="lead" data-t="menul"></p><div id="grid"></div>
-<div id="share"><button class="b" id="cpall" data-t="cpall"></button><span class="msg" id="m1" role="status"></span></div></div></main>
-<style>
-#dish .top{background:var(--sheet);color:#12302a}#dish .top .w{padding-block:12px 14px}
-#dish .bk{min-height:44px;font-weight:700;display:inline-flex;align-items:center;gap:6px;color:#12302a;text-decoration:none}
-#dish .top img{display:block;margin:4px auto 0;max-height:min(42vh,340px)}
-#dish .hd{background:var(--sun);color:#12302a}#dish .hd .w{padding-block:18px 20px}
-#dish .hd h2{font-size:clamp(32px,9vw,46px)}#dish .hd p{margin:8px 0 0;font-weight:600}
-#dish h3{font-size:25px;margin:28px 0 8px}
-#who{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:20px;font-weight:700}
-#who input{flex:1 1 170px;min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:0 14px;font-size:17px;font-weight:600}
-#ing{list-style:none;margin:0;padding:0;columns:1}#ing button{display:grid;grid-template-columns:46px minmax(0,1fr);align-items:center;width:100%;text-align:start;min-height:46px;border-bottom:1px solid var(--line);padding:4px 0}
+.done .h,.done p{opacity:.5}.done p{text-decoration:line-through}
+#grid{display:grid;gap:16px;overflow-anchor:none}
+article{border-radius:22px;overflow:hidden;border:1px solid var(--line);scroll-margin-top:10px}
+.card{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr) 34px;align-items:center;text-decoration:none;color:inherit;background:var(--field)}
+.card .im{background:var(--sheet);height:138px;display:grid;place-items:center;padding:8px}
+.card img{max-height:120px;object-fit:contain;display:block}
+.card .tx{padding:12px 4px 12px 14px}.card h3{font-size:clamp(20px,5.6vw,25px)}.card p{margin:5px 0 0;color:var(--soft);font-size:15px;line-height:1.35}
+.card svg{transition:transform .2s;color:var(--tom)}
+.open .card{grid-template-columns:minmax(0,1fr) 50px;background:var(--sun);color:#12302a}.open .im{grid-column:1/-1;height:auto;padding:14px}.open .card img{max-height:300px}
+.open .card p{color:#12302a}.open .card h3{font-size:clamp(28px,8vw,40px)}.open .card svg{transform:rotate(180deg);color:#12302a}
+.body{padding:0 16px 20px}.body h3{font-size:25px;margin:26px 0 8px}
+#ing{list-style:none;margin:0;padding:0}#ing button{display:grid;grid-template-columns:46px minmax(0,1fr);align-items:center;width:100%;text-align:start;min-height:46px;border-bottom:1px solid var(--line);padding:4px 0}
 #ing .tick{height:40px}#ing .tick i{width:24px;height:24px;border-radius:7px}#ing .on span:last-child{opacity:.5;text-decoration:line-through}
-#ing b{font-weight:700}
 .al{background:var(--field);border-radius:14px;padding:12px 16px;margin:18px 0 0}
-.hot{background:#c9321f;color:#fff;border-radius:14px;padding:12px 16px;margin:14px 0 0;font-weight:600}
+.hot{background:#c9321f;color:#fff;border-radius:14px;padding:12px 16px;font-weight:600}
 #steps{list-style:none;margin:0;padding:0}#steps li{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:0 10px;border-top:1px solid var(--line);padding:18px 0}
 #steps .h{font-size:22px;color:var(--tom)}#steps p{margin:4px 0 0;font-size:18px}
 #steps .b{margin-top:12px;font-variant-numeric:tabular-nums}#steps .run{background:#c9321f;color:#fff}
-.foot{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:20px 0}
-nav{position:fixed;inset:auto 0 0;background:var(--pot);color:#fff;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
-nav div{display:grid;grid-template-columns:1fr 1fr;max-width:760px;margin:auto}
-nav a{color:#fff;text-decoration:none;font-weight:700;min-height:60px;display:grid;place-items:center;font-size:18px}
-nav a[aria-current]{background:var(--sun);color:#12302a}
-#tm{position:fixed;inset:auto 0 calc(60px + env(safe-area-inset-bottom,0px));z-index:4}
-#tm button{display:flex;justify-content:space-between;gap:12px;width:100%;max-width:760px;margin:auto;padding:12px 18px;background:#c9321f;color:#fff;font-weight:700;text-align:start}
+.foot{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}.msg{color:var(--soft);font-weight:600}
+#tm{position:fixed;inset:auto 0 0;z-index:4;background:#c9321f}
+#tm button{display:flex;justify-content:space-between;gap:12px;width:100%;max-width:760px;margin:auto;padding:14px 18px;background:#c9321f;color:#fff;font-weight:700;text-align:start}
+#tm button:last-child{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
 #tm .z{background:var(--sun);color:#12302a}#tm span:last-child{font-variant-numeric:tabular-nums;flex:none}
 </style>
-<main id="dish" hidden></main>
+<main id="menu"><div class="w"><h2 data-t="menu"></h2><p class="lead" data-t="menul"></p><div id="grid"></div></div></main>
 <div id="tm" role="status"></div>
-<nav><div><a href="#journee" id="n0" data-t="tday"></a><a href="#plats" id="n1" data-t="tmenu"></a></div></nav>
 <script>{
 // Textes : toujours [français, español, português do Brasil]
 const T={
 sub:["Le réveillon se cuisine ensemble. Choisis un plat, enfile ta toque !","La Nochevieja se cocina entre todos. ¡Elige un plato y ponte el gorro!","A ceia de Réveillon a gente faz junto. Escolha um prato e vista o chapéu!"],
-day:["La cuisson de la viande","La cocción de la carne","O cozimento da carne"],dayl:["Pour servir à 21 h 30. Coche chaque étape finie.","Para servir a las 21:30. Marca cada paso terminado.","Para servir às 21:30. Marque cada etapa pronta."],
-menu:["Les plats","Los platos","Os pratos"],menul:["Tout est prévu pour 7 personnes.","Todo está pensado para 7 personas.","Tudo calculado para 7 pessoas."],
-tday:["La viande","La carne","A carne"],tmenu:["Les plats","Los platos","Os pratos"],next:["Prochaine étape","Siguiente paso","Próxima etapa"],
+menu:["Les recettes","Las recetas","As receitas"],menul:["Pour 7 personnes. Touche un plat pour ouvrir sa recette.","Para 7 personas. Toca un plato para abrir su receta.","Para 7 pessoas. Toque num prato para abrir a receita."],
 did:["C'est fait","Hecho","Feito"],open:["Voir la recette","Ver la receta","Ver a receita"],fin:["La viande est prête !","¡La carne está lista!","A carne está pronta!"],finp:["Posez les toques et passez à table. Bonne année !","Quitaos el gorro y a la mesa. ¡Feliz año!","Tirem os chapéus e venham para a mesa. Feliz ano novo!"],
-undo:["Annuler la dernière coche","Deshacer la última marca","Desfazer a última marca"],
-ing:["Ingrédients","Ingredientes","Ingredientes"],steps:["Étapes","Pasos","Modo de preparo"],who:["Qui s'en occupe ?","¿Quién se encarga?","Quem cuida deste?"],name:["Prénom","Nombre","Nome"],
-back:["Tous les plats","Todos los platos","Todos os pratos"],cp:["Copier la recette","Copiar la receta","Copiar a receita"],cpall:["Copier qui fait quoi","Copiar quién hace qué","Copiar quem faz o quê"],
+ing:["Ingrédients","Ingredientes","Ingredientes"],steps:["Étapes","Pasos","Modo de preparo"],
+cp:["Copier la recette","Copiar la receta","Copiar a receita"],
 ok:["Copié, colle-le dans WhatsApp","Copiado, pégalo en WhatsApp","Copiado, cole no WhatsApp"],ko:["La copie n'a pas marché ici","No se ha podido copiar aquí","Não deu para copiar aqui"],
-min:["Minuteur","Temporizador","Timer"],stop:["Arrêter","Parar","Parar"],end:["C'est l'heure !","¡Ya es la hora!","Deu a hora!"],st:["étapes","pasos","etapas"],free:["à prendre","sin asignar","sem dono"],allerg:["Allergies","Alergias","Alergias"],
+min:["Minuteur","Temporizador","Timer"],stop:["Arrêter","Parar","Parar"],end:["C'est l'heure !","¡Ya es la hora!","Deu a hora!"],allerg:["Allergies","Alergias","Alergias"],
 screen:["Garde l'écran allumé pour entendre la sonnerie.","Deja la pantalla encendida para oír el aviso.","Deixe a tela ligada para ouvir o aviso."]};
 // h : heure (paleron seulement), m : minuteur en minutes
 const D=[
@@ -194,13 +160,12 @@ s:[{t:["Mets le blanc, les bulles et l'eau au frigo. Garde le rouge à l'ombre, 
 {t:["Sors les bulles et les coupes. Garde une bouteille au frais pour minuit.","Saca las burbujas y las copas. Guarda una botella fría para la medianoche.","Traga o espumante e as taças. Guarde uma garrafa gelada para a meia-noite."]}]}];
 
 const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-let S={l:null,d:{},w:{},o:[],t:[]};try{Object.assign(S,JSON.parse(localStorage.getItem('chefinhos')||'{}'))}catch(e){}
-S.o=S.o.filter(k=>/^paleron-\d/.test(k));if(S.l===null){const n=(navigator.language||'fr').slice(0,2);S.l=n==='es'?1:n==='pt'?2:0}
+let S={l:null,d:{},t:[]};try{Object.assign(S,JSON.parse(localStorage.getItem('chefinhos')||'{}'))}catch(e){}
+if(S.l===null){const n=(navigator.language||'fr').slice(0,2);S.l=n==='es'?1:n==='pt'?2:0}
 const save=()=>{try{localStorage.setItem('chefinhos',JSON.stringify(S))}catch(e){}};
 const t=k=>T[k][S.l],H=h=>{const[a,b]=h.split(':');return S.l===0?`${a==='24'?'00':a} h ${b}`:`${a==='24'?'00':a}:${b}`};
-const P=D.flatMap(d=>d.s.map((s,i)=>({...s,k:d.id+'-'+i,x:d}))).filter(Boolean),V=P.filter(p=>p.x.id==='paleron');
+const P=D.flatMap(d=>d.s.map((s,i)=>({...s,k:d.id+'-'+i,x:d})));
 const tick=(k,lab)=>`<button class="tick" data-k="${k}" aria-pressed="${!!S.d[k]}" aria-label="${E(lab)}"><i></i></button>`;
-const cur=()=>V.find(p=>!S.d[p.k]);
 
 // Les cinq petits cuisiniers
 const K='stroke="#12302a" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"';
@@ -222,28 +187,15 @@ chef(4,'#f6cfae',B,`<circle cx="89" cy="112" r="12" fill="${B}" ${K}/><path d="M
 +chef(340,'#edbd94','','',`<path d="M25 100q-2-14 4-22M85 100q2-14-4-22" fill="none" stroke="#33211a" stroke-width="7" stroke-linecap="round"/>`,'#2f6fb0',`<path d="M27 164q28-9 56 0" fill="#8a3b1e" ${K}/><circle cx="46" cy="162" r="4" fill="#f07b2a"/><circle cx="63" cy="162" r="4" fill="#f07b2a"/><path d="M22 165h66l-4 25q-29 8-58 0z" fill="#2b8a74" ${K}/><path d="M22 171H12M88 171h10" ${K}/>`,{leg:'#3d3f46'})
 +chef(452,'#f5cdb0','',`<path d="M26 74q-17 8-11 24-6 14 8 20 6 6 14 1h36q8 5 14-1 14-6 8-20 6-16-11-24z" fill="#cfd4da" ${K}/>`,`<path d="M27 90q4-14 17-15 12 6 24 0 12 2 16 15" fill="none" stroke="#cfd4da" stroke-width="8" stroke-linecap="round"/><path d="M34 112q-3-2-4-5M76 112q3-2 4-5" fill="none" stroke="#12302a" stroke-width="1.8" stroke-linecap="round"/>`,'#d9578a',`<path d="M8 176h94" stroke="#12302a" stroke-width="10" stroke-linecap="round"/><path d="M8 176h94" stroke="#a8602c" stroke-width="4.5" stroke-linecap="round"/><rect x="27" y="166" width="56" height="20" rx="9" fill="#e2b077" ${K}/>`,{top:lun('#b0782a',8.5)});
 
-const drawDay=()=>{
- const c=cur(),n=V.filter(p=>S.d[p.k]).length;
- $('nk').textContent=c?`${t('next')}, ${H(c.h)}`:'';$('nt').textContent=c?c.x.n[S.l]:t('fin');$('np').textContent=c?c.t[S.l]:t('finp');
- $('nr').innerHTML=(c?`<button class="b" id="ndone">${t('did')}</button><a class="b o" style="display:inline-grid;place-items:center;text-decoration:none" href="#${c.x.id}">${t('open')}</a>`:'')+(S.o.length?`<button class="b o" id="undo">${t('undo')}</button>`:'');
- document.querySelector('#prog i').style.width=100*n/V.length+'%';
- $('line').innerHTML=V.map(p=>`<li class="${S.d[p.k]?'done':p===c?'cur':''}"><span class="h f">${H(p.h)}</span><a href="#${p.x.id}"><p style="margin:2px 0 0">${E(p.t[S.l])}</p></a>${tick(p.k,t('did'))}</li>`).join('')};
-const drawMenu=()=>{$('grid').innerHTML=D.map(d=>`<a class="card" href="#${d.id}"><div class="im"><img src="${d.id}.webp" alt=""></div><div class="tx"><h3>${E(d.n[S.l])}</h3><p>${E(d.d[S.l])}</p><p><span class="n">${E(S.w[d.id]||t('free'))}</span>, ${d.s.filter((s,i)=>S.d[d.id+'-'+i]).length}/${d.s.length} ${t('st')}</p></div></a>`).join('')};
-const drawDish=d=>{const l=S.l,j=D.indexOf(d),nx=D[(j+1)%D.length];
- $('dish').innerHTML=`<div class="top"><div class="w"><a class="bk" href="#plats"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>${t('back')}</a><img src="${d.id}.webp" alt=""></div></div>
-<div class="hd"><div class="w"><h2>${E(d.n[l])}</h2><p>${E(d.d[l])}</p></div></div><div class="w">
-<label id="who">${t('who')}<input id="wn" autocomplete="off" maxlength="40" placeholder="${t('name')}" value="${E(S.w[d.id]||'')}"></label>
-<h3>${t('ing')}</h3><ul id="ing">${d.i.map((x,i)=>{const k=d.id+'-i'+i;return`<li><button data-k="${k}" class="${S.d[k]?'on':''}" aria-pressed="${!!S.d[k]}"><span class="tick" aria-hidden="true"><i></i></span><span>${x[0]?`<b>${q(x[0])}</b> `:''}${E(x[l+1])}</span></button></li>`}).join('')}</ul>
+const body=d=>{const l=S.l;return`<div class="body"><h3>${t('ing')}</h3><ul id="ing">${d.i.map((x,i)=>{const k=d.id+'-i'+i;return`<li><button data-k="${k}" class="${S.d[k]?'on':''}" aria-pressed="${!!S.d[k]}"><span class="tick" aria-hidden="true"><i></i></span><span>${x[0]?`<b>${q(x[0])}</b> `:''}${E(x[l+1])}</span></button></li>`}).join('')}</ul>
 ${d.a?`<p class="al"><b>${t('allerg')}.</b> ${E(d.a[l])}</p>`:''}<h3>${t('steps')}</h3>${d.w?`<p class="hot" style="margin:0 0 16px">${E(d.w[l])}</p>`:''}
 <ol id="steps">${d.s.map((s,i)=>{const k=d.id+'-'+i;return`<li class="${S.d[k]?'done':''}"><div><span class="h f">${s.h?H(s.h):i+1}</span><p>${E(s.t[l])}</p>${s.m?`<button class="b" data-m="${k}">${t('min')} ${s.m} min</button>`:''}</div>${tick(k,t('did'))}</li>`}).join('')}</ol>
-<div class="foot"><button class="b" id="cp1">${t('cp')}</button><a class="b o" style="display:inline-grid;place-items:center;text-decoration:none" href="#${nx.id}">${E(nx.n[l])}</a><span class="msg" id="m2" role="status"></span></div></div>`;btns()};
+<div class="foot"><button class="b" id="cp1">${t('cp')}</button><span class="msg" id="m2" role="status"></span></div></div>`};
+// La recette ouverte est celle du lien : #focaccia, #pao, #paleron...
+const ouvert=()=>D.find(x=>x.id===location.hash.slice(1));
+const draw=()=>{const o=ouvert();$('grid').innerHTML=D.map(d=>`<article id="r-${d.id}" class="${d===o?'open':''}"><a class="card" href="#${d===o?'recettes':d.id}" aria-expanded="${d===o}"><div class="im"><img src="${d.id}.webp" alt=""></div><div class="tx"><h3>${E(d.n[S.l])}</h3><p>${E(d.d[S.l])}</p></div><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>${d===o?body(d):''}</article>`).join('');btns()};
 const q=x=>{const l=S.l;return l?x.replace('c. à c.',l===1?'cdta.':'colher (chá)').replace('c. à s.','cda.|colheres (sopa)'.split('|')[l-1]).replace('poignée',l===1?'puñado':'punhado')+(/^\d.*(cl|g|kg|ml)$/.test(x)||/c\. à|poignée/.test(x)?' de':''):x};
-const pages={journee:'day',plats:'menu'};
-const route=(top=true)=>{const h=location.hash.slice(1),d=D.find(x=>x.id===h),v=d?'dish':pages[h]||'day';
- for(const i of['day','menu','dish'])$(i).hidden=i!==v;$('head').hidden=!!d;
- $('n0').toggleAttribute('aria-current',v==='day');$('n1').toggleAttribute('aria-current',v!=='day');
- if(d)drawDish(d);else if(v==='menu')drawMenu();else drawDay();if(top)scrollTo(0,0)};
-const langs=()=>{document.documentElement.lang=['fr','es','pt-BR'][S.l];document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[e.dataset.t][S.l]);document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===S.l));route(false);tm()};
+const langs=()=>{document.documentElement.lang=['fr','es','pt-BR'][S.l];document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[e.dataset.t][S.l]);document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===S.l));draw();tm()};
 
 // Minuteurs : l'heure de fin est gardée, donc justes même après une mise en veille
 let ac=null,bell=0;const left=x=>Math.ceil((x.e-Date.now())/1000),ft=s=>{s=Math.max(0,s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
@@ -255,17 +207,13 @@ const tm=()=>{const el=$('tm');if(el.childElementCount!==S.t.length)el.innerHTML
 setInterval(()=>{if(S.t.length)tm()},500);
 
 const copy=async(s,m)=>{let ok=false;try{await navigator.clipboard.writeText(s);ok=true}catch(e){const a=document.createElement('textarea');a.value=s;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch(e){}a.remove()}$(m).textContent=t(ok?'ok':'ko')};
-const flip=k=>{if(S.d[k]){delete S.d[k];S.o=S.o.filter(x=>x!==k)}else{S.d[k]=1;if(V.some(p=>p.k===k))S.o.push(k)}save()};
+const flip=k=>{if(S.d[k])delete S.d[k];else S.d[k]=1;save()};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=b.dataset;
  if(g.l){S.l=+g.l;save();langs()}
- else if(g.k){flip(g.k);const y=scrollY;route(false);scrollTo(0,y);document.querySelector(`[data-k="${g.k}"]`)?.focus({preventScroll:true})}
- else if(b.id==='ndone'){flip(cur().k);drawDay()}
- else if(b.id==='undo'){const k=S.o.pop();if(k)delete S.d[k];save();drawDay()}
- else if(g.m){try{ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume()}catch(e){}const x=S.t.findIndex(z=>z.k===g.m);if(x>=0)S.t.splice(x,1);else{S.t.push({k:g.m,e:Date.now()+P.find(p=>p.k===g.m).m*6e4});$('m2').textContent=t('screen')}save();tm()}
+ else if(g.k){flip(g.k);const y=scrollY;draw();scrollTo(0,y);document.querySelector(`[data-k="${g.k}"]`)?.focus({preventScroll:true})}
+ else if(g.m){try{ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume()}catch(e){}const x=S.t.findIndex(z=>z.k===g.m);if(x>=0)S.t.splice(x,1);else{S.t.push({k:g.m,e:Date.now()+P.find(p=>p.k===g.m).m*6e4});if($('m2'))$('m2').textContent=t('screen')}save();tm()}
  else if(g.x){S.t=S.t.filter(z=>z.k!==g.x);save();tm()}
- else if(b.id==='cpall')copy(`*Les petits chefinhos*\n\n`+D.map(d=>`${d.n[S.l]} (${d.d[S.l]}) : ${S.w[d.id]||t('free')}`).join('\n'),'m1')
- else if(b.id==='cp1'){const d=D.find(x=>x.id===location.hash.slice(1));copy(`*${d.n[S.l]}*\n${d.d[S.l]}\n\n${t('ing')}\n`+d.i.map(x=>`- ${x[0]?q(x[0])+' ':''}${x[S.l+1]}`).join('\n')+(d.a?`\n\n${t('allerg')}. ${d.a[S.l]}`:'')+(d.w?`\n\n${d.w[S.l]}`:'')+`\n\n${t('steps')}\n`+d.s.map((s,i)=>`${s.h?H(s.h)+' :':i+1+'.'} ${s.t[S.l]}`).join('\n'),'m2')}});
-document.addEventListener('input',e=>{if(e.target.id==='wn'){const id=location.hash.slice(1);S.w[id]=e.target.value.trim();save()}});
-addEventListener('hashchange',()=>route());langs();
+ else if(b.id==='cp1'){const d=ouvert();copy(`*${d.n[S.l]}*\n${d.d[S.l]}\n\n${t('ing')}\n`+d.i.map(x=>`- ${x[0]?q(x[0])+' ':''}${x[S.l+1]}`).join('\n')+(d.a?`\n\n${t('allerg')}. ${d.a[S.l]}`:'')+(d.w?`\n\n${d.w[S.l]}`:'')+`\n\n${t('steps')}\n`+d.s.map((s,i)=>`${s.h?H(s.h)+' :':i+1+'.'} ${s.t[S.l]}`).join('\n'),'m2')}});
+addEventListener('hashchange',()=>{const v=$('grid').querySelector('.open')?.id;draw();const e=$('r-'+(ouvert()?.id))||$(v);requestAnimationFrame(()=>e?.scrollIntoView())});langs();if(ouvert())$('r-'+ouvert().id).scrollIntoView();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }</script></body></html>
