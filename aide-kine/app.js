@@ -11,14 +11,21 @@
   $('r-son').onchange = e => { Sons.r.son = e.target.checked; Sons.regle(); }; $('r-silence').onchange = e => { Sons.r.silence = e.target.checked; Sons.regle(); };
   $('r-essai').onclick = () => { Sons.reveille(); Sons.travail(); }; $('r-ok').onclick = () => $('reglages').close();
   const LIEN = 'https://pierreyvesmk-ops.github.io/volte-mots/aide-kine/';
-  $('r-lien').onclick = async () => { const dit = t => { $('r-lien').textContent = t; setTimeout(() => { $('r-lien').textContent = 'Envoyer le lien'; }, 2500); };
-    try { if (navigator.share) return await navigator.share({ title: 'Aide kiné', url: LIEN }); } catch (e) { if (e.name === 'AbortError') return; }
-    try { await navigator.clipboard.writeText(LIEN); dit('Lien copié'); } catch { dit('Scannez le QR code'); } };
+  const feuille = $('feuille'), copie = async () => {
+    let ok = false;
+    try { await navigator.clipboard.writeText(LIEN); ok = true; } catch {
+      const a = document.createElement('textarea'); a.value = LIEN; a.style.cssText = 'position:fixed;opacity:0'; feuille.append(a); a.select(); try { ok = document.execCommand('copy'); } catch {} a.remove();
+    }
+    $('msg').textContent = ok ? 'Lien copié, collez-le dans un message.' : "La copie n'a pas marché ici : faites scanner le QR code.";
+  };
+  document.querySelectorAll('.partager').forEach(b => b.onclick = () => { $('msg').textContent = ''; $('envoyer').hidden = !navigator.share; feuille.showModal(); });
+  $('envoyer').onclick = () => navigator.share({ title: 'Aide kiné', url: LIEN }).catch(e => { if (e.name !== 'AbortError') copie(); });
+  $('copier').onclick = copie; $('fermer').onclick = () => feuille.close(); feuille.onclick = e => { if (e.target === feuille) feuille.close(); };
   ouvre(v.outil);
   // Mises à jour : comparées au retour dans l'appli et toutes les 5 minutes, appliquées seulement si rien n'est en cours.
   const ICI = document.documentElement.dataset.version, enLigne = location.hostname.endsWith('.github.io') || location.hostname === 'localhost';
   $('r-version').textContent = 'Version ' + ICI;
-  const occupe = () => Ecran.occupe() || !$('p-course').hidden || !$('t-course').hidden || $('reglages').open || !!document.activeElement?.inputMode;
+  const occupe = () => Ecran.occupe() || !$('p-course').hidden || !$('t-course').hidden || $('reglages').open || feuille.open || !!document.activeElement?.inputMode;
   const verifie = async () => {
     if (!enLigne || document.hidden) return;
     try { const r = await fetch('version.txt?' + Date.now(), { cache: 'no-store' }), v = r.ok && (await r.text()).trim(); if (!v || v === ICI || occupe()) return;
