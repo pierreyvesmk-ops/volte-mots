@@ -51,14 +51,15 @@ let codeTape = '';
 const ailleurs = x => {
   let s = {}; try { s = JSON.parse(localStorage.getItem(x.cle)) || {}; } catch {}
   const b = x.bilan(s);
-  return `<div class="bas"><div class="in"><div><h2>${x.nom}</h2><p class="sm">${x.regles}</p></div><p class="acc">${x.accroche}</p>
+  return `<div class="bas"><div class="in"><div><h2>${x.nom}</h2><p class="sm">${x.regles}</p></div><p class="acc">${x.accroche.replace(/ ([:?])/g, '\u00a0$1')}</p>
 <a class="go" id="ouvrir" href="${x.dossier}">${x.enCours(s) ? 'Reprendre' : 'Jouer'}</a><div class="liens sm"><button id="partage">Partager l’application</button></div>${b ? `<p class="sm c">${b}</p>` : ''}</div></div>`;
 };
 const accueil = () => {
   clearTimeout(minuteur); G = null; voile = -1; montre('accueil'); if (!EXT[S.ext]) S.ext = ''; const choisi = S.ext || S.jeu, x = EXT[S.ext]; theme(choisi);
   const solo = APPLI.solo, j = JEUX[S.jeu], R = reg(), sel = ORDRE.indexOf(choisi), b = S.bilan[S.jeu], enCours = S.G[S.jeu];
-  const der = ORDRE.length - 1, pas = (sel === der ? 71 : 47) / der; // Cartes de 29 % de large : la suivante n'est jamais cachée par la carte choisie.
-  $('accueil').innerHTML = `<div class="haut in"><h1${solo ? ' class="long"' : ''}>${APPLI.nom}</h1>${solo ? `<div class="affiche"><svg viewBox="0 0 100 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ART[solo]}</svg></div></div>` : `<div class="eventail" role="group" aria-label="Choisir un jeu">${ORDRE.map((id, i) => `<button id="jeu-${id}" data-jeu="${id}" aria-pressed="${i === sel}" aria-label="${(EXT[id] || JEUX[id]).nom}" style="left:${i * pas + (i > sel ? 24 : 0)}%;--r:${(i - der / 2) * 20 / der}deg;--y:${((i - der / 2) * 4 / der) ** 2 * 2.4}%;z-index:${i === sel ? 9 : i}"><svg viewBox="0 0 100 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${EXT[id]?.art || ART[id]}</svg><span style="background:${EXT[id]?.fond || FONDC[id]}">${(EXT[id] || JEUX[id]).nom}</span></button>`).join('')}</div></div>`}
+  // Deux rangs de cartes, larges de 25 % : cinq au premier, le reste au second, centré.
+  const place = i => { const b = i > 4, k = b ? ORDRE.length - 5 : 5, c = (b ? i - 5 : i) - (k - 1) / 2; return `left:${37.5 + c * 18.6}%;top:${b ? 50 : 5}%;--r:${c * 3}deg;--y:${c * c * 1.2}%;z-index:${i}`; };
+  $('accueil').innerHTML = `<div class="haut in"><h1${solo ? ' class="long"' : ''}>${APPLI.nom}</h1>${solo ? `<div class="affiche"><svg viewBox="0 0 100 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ART[solo]}</svg></div></div>` : `<div class="eventail" role="group" aria-label="Choisir un jeu">${ORDRE.map((id, i) => `<button id="jeu-${id}" data-jeu="${id}" aria-pressed="${i === sel}" aria-label="${(EXT[id] || JEUX[id]).nom}" style="${place(i)}"><svg viewBox="0 0 100 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${EXT[id]?.art || ART[id]}</svg><span style="background:${EXT[id]?.fond || FONDC[id]}">${(EXT[id] || JEUX[id]).nom}</span></button>`).join('')}</div></div>`}
 ${x ? ailleurs(x) : `<div class="bas"><div class="in"><div>${solo ? '' : `<h2>${j.nom}</h2>`}<p class="sm">Avec les règles du ${j.esprit}</p></div><p class="acc">${j.accroche}</p>
 <button class="vert reglage" id="reglages"><span>${S.mode ? `${Math.min(S.nbh, R.n)} amis${R.n > S.nbh ? ` et ${R.n - S.nbh} robot${R.n - S.nbh > 1 ? 's' : ''}` : ''}, un seul téléphone` : `Seul contre ${R.n - 1} robot${R.n > 2 ? 's' : ''}`}, partie en ${libFin(j.fins[R.f], S.jeu)}</span><b>Changer</b></button>
 ${enCours ? `<button class="go" id="reprendre">Reprendre, manche ${enCours.manche}</button>` : ''}${S.ligne ? '<button class="go" id="retourLigne">Revenir à la partie en ligne</button>' : ''}<div class="duo egal"><button class="${enCours ? 'vert' : 'go'}" id="nouvelle">${enCours ? 'Nouvelle partie' : S.mode ? 'Jouer' : 'Jouer seul'}</button><button class="blanc" id="creer">Inviter des amis</button></div>
@@ -406,7 +407,7 @@ const demarre = d => {
 const hot = window.claude?.hot;
 hot?.snapshot(() => ({ S, enJeu: ecran === 'jeu' }));
 hot?.ready ? hot.ready(demarre) : demarre(hot?.data);
-addEventListener('pageshow', e => { if (e.persisted && ecran === 'accueil' && S.ext) accueil(); }); // Retour d'Au Bercail ou de Volte-Mots.
+addEventListener('pageshow', e => { if (e.persisted && ecran === 'accueil' && S.ext) accueil(); }); // Retour d'un jeu qui a sa propre page.
 // Une nouvelle version s'affiche d'elle-même au retour sur l'accueil, sans fermer le jeu.
 const neuve = async () => {
   if (document.visibilityState !== 'visible' || ecran !== 'accueil' || pause() || codeTape) return;

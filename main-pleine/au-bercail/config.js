@@ -1,1 +1,1 @@
-const VERSION = '9eb31594', ADRESSE = 'https://pierreyvesmk-ops.github.io/volte-mots/quinte-folle/au-bercail/';
+const VERSION = '17354a0a', ADRESSE = 'https://pierreyvesmk-ops.github.io/volte-mots/quinte-folle/au-bercail/';
